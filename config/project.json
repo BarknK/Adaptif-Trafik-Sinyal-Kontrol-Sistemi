@@ -1,0 +1,33 @@
+{
+  "project_slug": "adaptive-traffic-control",
+  "services": {
+    "sumo": "sumo",
+    "producer": "traffic-producer",
+    "streaming": "traffic-streaming",
+    "controller": "traffic-controller",
+    "kafka": "kafka",
+    "spark": "spark",
+    "clickhouse": "clickhouse",
+    "grafana": "grafana"
+  },
+  "kafka_topics": {
+    "raw_telemetry": "traffic.telemetry.raw",
+    "intersection_metrics": "traffic.intersection.metrics",
+    "control_events": "traffic.control.events"
+  },
+  "simulation": {
+    "study_area": null,
+    "network_file": null,
+    "intersection_ids": null,
+    "step_seconds": null
+  },
+  "streaming": {
+    "window_seconds": null
+  },
+  "control": {
+    "congestion_levels": ["low", "medium", "high"],
+    "thresholds": null,
+    "consecutive_high_windows": null,
+    "signal_plans": null
+  }
+}

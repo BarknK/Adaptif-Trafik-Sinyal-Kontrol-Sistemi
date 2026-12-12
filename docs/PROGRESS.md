@@ -1,0 +1,28 @@
+# İş paketi takibi
+
+WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan iş paketlerini işaretler. İlerideki paketlerin kapsamı kendi talimatlarında belirlenecek.
+
+- [x] WP01 — Depo yapısı, yapılandırma temeli ve belgeler tamamlandı.
+- [ ] WP02 — Bekliyor.
+- [ ] WP03 — Bekliyor.
+- [ ] WP04 — Bekliyor.
+- [ ] WP05 — Bekliyor.
+- [ ] WP06 — Bekliyor.
+- [ ] WP07 — Bekliyor.
+- [ ] WP08 — Bekliyor.
+- [ ] WP09 — Bekliyor.
+- [ ] WP10 — Bekliyor.
+- [ ] WP11 — Bekliyor.
+- [ ] WP12 — Bekliyor.
+- [ ] WP13 — Bekliyor.
+- [ ] WP14 — Bekliyor.
+- [ ] WP15 — Bekliyor.
+- [ ] WP16 — Bekliyor.
+- [ ] WP17 — Bekliyor.
+- [ ] WP18 — Bekliyor.
+- [ ] WP19 — Bekliyor.
+- [ ] WP20 — Bekliyor.
+- [ ] WP21 — Bekliyor.
+- [ ] WP22 — Bekliyor.
+- [ ] WP23 — Bekliyor.
+- [ ] WP24 — Bekliyor.

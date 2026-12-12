@@ -1,0 +1,31 @@
+# Gerçek Zamanlı Büyük Veri Tabanlı Adaptif Trafik Sinyal Kontrol Sistemi
+
+Proje, gerçek bir kentsel yol ağında birbirini etkileyen en az üç sinyalize kavşağı simüle etmeyi ve trafik yoğunluğuna göre önceden tanımlı sinyal planları arasında geçiş yapmayı amaçlar. Eşik tabanlı adaptif kontrol, aynı senaryolarda sabit zamanlı kontrolle karşılaştırılacaktır. Makine öğrenmesi ve pekiştirmeli öğrenme kapsam dışıdır.
+
+**Durum.** WP01 ile depo yapısı, yapılandırma şablonları ve ön mimari hazırlandı. Sistem henüz çalıştırılabilir durumda değil. Hizmet kodu, simülasyon ağı ve Docker Compose dağıtımı sonraki iş paketlerinde geliştirilecek.
+
+## Teknoloji ve mimari
+
+- **OpenStreetMap ve SUMO** gerçek yol geometrisini ve trafik simülasyonunu sağlar.
+- **Python, TraCI ve Kafka** simülasyon verisini aktarır. **Spark Structured Streaming** kavşak bazında pencere metriklerini üretir.
+- **Karar servisi** metrikleri değerlendirip uygun planı seçer ve kontrolü TraCI üzerinden SUMO’ya geri besler.
+- **ClickHouse ve Grafana** metrikleri ve kontrol olaylarını saklar ve görselleştirir.
+- **Docker Compose** servisleri birlikte başlatmak, **Git ve GitHub** ortak sürüm takibi için kullanılacaktır.
+
+Servis sorumlulukları, önerilen Kafka topic adları ve yapılandırma kuralları [ön mimari belgesinde](docs/ARCHITECTURE.md) yer alır.
+
+## Depo yapısı
+
+| Dizin | İçerik |
+| --- | --- |
+| `config/` | Paylaşılan proje ayarları ve önerilen adlar |
+| `simulation/` | SUMO ağı, rotalar ve senaryo tanımları |
+| `services/` | Veri üretimi, akış analizi ve kontrol |
+| `infrastructure/` | Kafka, Spark, ClickHouse ve Grafana yapılandırmaları |
+| `experiments/`, `results/` | Deney tanımları ve sürümlenecek nihai sonuçlar |
+| `scripts/`, `tests/` | Yardımcı komut dosyaları ve doğrulama |
+| `docs/` | Mimari ve [iş paketi takibi](docs/PROGRESS.md) |
+
+## Planlanan çalıştırma
+
+Temel servisler Docker Compose ile birlikte başlatılacak. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.
