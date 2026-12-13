@@ -3,7 +3,7 @@
 WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan iş paketlerini işaretler. İlerideki paketlerin kapsamı kendi talimatlarında belirlenecek.
 
 - [x] WP01 — Depo yapısı, yapılandırma temeli ve belgeler tamamlandı.
-- [ ] WP02 — Bekliyor.
+- [x] WP02 — Gölcük D-130 koridorunda üç ayrı sinyalize kavşak ve araç bağlantıları doğrulandı. Ham OSM verisi eklendi (02-R1).
 - [ ] WP03 — Bekliyor.
 - [ ] WP04 — Bekliyor.
 - [ ] WP05 — Bekliyor.

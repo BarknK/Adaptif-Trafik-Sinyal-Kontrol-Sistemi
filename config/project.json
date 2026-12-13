@@ -16,7 +16,42 @@
     "control_events": "traffic.control.events"
   },
   "simulation": {
-    "study_area": null,
+    "study_area": {
+      "country": "Türkiye",
+      "city": "Kocaeli",
+      "district": "Gölcük",
+      "description": "Gölcük merkezinde D-130 üzerindeki İskele Yolu, Belediye Önü ve Donanma kavşaklarını içeren kent geçişi.",
+      "bounding_box": {
+        "west": 29.8115,
+        "south": 40.7138,
+        "east": 29.833,
+        "north": 40.72
+      },
+      "intersections": [
+        {
+          "name": "İskele Yolu Kavşağı",
+          "latitude": 40.715672,
+          "longitude": 29.8299069,
+          "osm_node_id": 1625834504
+        },
+        {
+          "name": "Belediye Önü Kavşağı",
+          "latitude": 40.7167253,
+          "longitude": 29.8245066,
+          "osm_node_id": 5553356464
+        },
+        {
+          "name": "Donanma Kavşağı",
+          "latitude": 40.7170877,
+          "longitude": 29.8148256,
+          "osm_node_id": 5569156222
+        }
+      ],
+      "osm_corridor_way_ids": [1348494725, 1348687013, 579827755],
+      "raw_osm_file": "simulation/network/kocaeli-golcuk-d130.osm",
+      "osm_source_url": "https://api.openstreetmap.org/api/0.6/map?bbox=29.8115,40.7138,29.8330,40.7200",
+      "osm_retrieved_at": "2026-12-10T18:25:50+03:00"
+    },
     "network_file": null,
     "intersection_ids": null,
     "step_seconds": null

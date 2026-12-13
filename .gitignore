@@ -1,0 +1,51 @@
+# Python önbellekleri ve sanal ortamlar
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+virtualenv/
+
+# Yerel yapılandırma ve gizli bilgiler
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE, işletim sistemi, geçici dosyalar ve günlükler
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+/tmp/
+*.log
+/logs/
+
+# Simülasyon çıktıları, ham koşu verileri ve yerel servis verileri
+/simulation/output/
+/results/raw/
+/.local/
+/infrastructure/kafka/data/
+/infrastructure/spark/checkpoints/
+/infrastructure/clickhouse/data/
+/infrastructure/grafana/data/
+
+# Derleme ve paketleme çıktıları
+build/
+dist/
+*.egg-info/
