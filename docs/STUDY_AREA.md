@@ -106,4 +106,4 @@ PY
 
 - Sahada sinyal fazı, manevra ve trafik hacmi ölçümü yapılmadı. Doğrulanan araç geçişleri OSM anlık görüntüsünde bulunur. OSM eksik veya güncel olmayan etiketler içerebilir.
 - API, kutuyu kesen yolların kutu dışında kalan düğümlerini de döndürebilir. Bazı ilişki üyeleri kutu dışında kalabilir. Üç seçili sinyal ve aralarındaki batı yönlü D-130 kesimi kutunun içindedir.
-- SUMO ağ dosyası ve trafik ışığı kimlikleri WP03’e kadar `null` olarak bekliyor. OSM sinyal düğümleri SUMO kimliği olarak kullanılmadı.
+- SUMO ağ dosyası ve üç kavşağın dönüşüm sonrası doğrulanan denetleyici kimlikleri [SUMO ağı belgesinde](SUMO_NETWORK.md) bulunur.

@@ -52,8 +52,28 @@
       "osm_source_url": "https://api.openstreetmap.org/api/0.6/map?bbox=29.8115,40.7138,29.8330,40.7200",
       "osm_retrieved_at": "2026-12-10T18:25:50+03:00"
     },
-    "network_file": null,
-    "intersection_ids": null,
+    "network_file": "simulation/network/kocaeli-golcuk-d130.net.xml",
+    "intersection_ids": ["1625834504", "5553356464", "5569156222"],
+    "intersection_mapping": [
+      {
+        "name": "İskele Yolu Kavşağı",
+        "osm_node_id": 1625834504,
+        "sumo_junction_id": "1625834504",
+        "sumo_traffic_light_id": "1625834504"
+      },
+      {
+        "name": "Belediye Önü Kavşağı",
+        "osm_node_id": 5553356464,
+        "sumo_junction_id": "5553356464",
+        "sumo_traffic_light_id": "5553356464"
+      },
+      {
+        "name": "Donanma Kavşağı",
+        "osm_node_id": 5569156222,
+        "sumo_junction_id": "5569156222",
+        "sumo_traffic_light_id": "5569156222"
+      }
+    ],
     "step_seconds": null
   },
   "streaming": {

@@ -2,9 +2,11 @@
 
 Proje, gerçek bir kentsel yol ağında birbirini etkileyen en az üç sinyalize kavşağı simüle etmeyi ve trafik yoğunluğuna göre önceden tanımlı sinyal planları arasında geçiş yapmayı amaçlar. Eşik tabanlı adaptif kontrol, aynı senaryolarda sabit zamanlı kontrolle karşılaştırılacaktır. Makine öğrenmesi ve pekiştirmeli öğrenme kapsam dışıdır.
 
-**Durum.** WP01 ile depo yapısı, yapılandırma şablonları ve ön mimari hazırlandı. WP02 çalışma alanı, Kocaeli’nin Gölcük ilçesindeki D-130 kent geçişidir. İskele Yolu, Belediye Önü ve Donanma kavşaklarının sinyal düğümleri ve araç bağlantıları doğrulandı. Ham OpenStreetMap verisi depoda bulunuyor. Sistem henüz çalıştırılabilir durumda değil. Hizmet kodu, SUMO ağı ve Docker Compose dağıtımı sonraki iş paketlerinde geliştirilecek.
+**Durum.** WP01 ile depo yapısı, yapılandırma şablonları ve ön mimari hazırlandı. WP02’de Kocaeli’nin Gölcük ilçesindeki D-130 kent geçişi seçildi ve ham OpenStreetMap verisi eklendi. WP03’te SUMO ağı üretildi. İskele Yolu, Belediye Önü ve Donanma kavşaklarının denetleyicileri ve araç bağlantıları doğrulandı. Trafik talebi, hizmet kodu ve Docker Compose dağıtımı sonraki iş paketlerinde geliştirilecek.
 
 Kavşaklar, yol bağlantıları, sınır kutusu ve harita atfı [çalışma alanı belgesinde](docs/STUDY_AREA.md) yer alır.
+
+Ağı yeniden üretme, doğrulama ve SUMO-GUI ile açma adımları [SUMO ağı belgesinde](docs/SUMO_NETWORK.md) yer alır.
 
 ## Teknoloji ve mimari
 
