@@ -1,7 +1,9 @@
 """Regenerate the SUMO road network from the saved OSM extract."""
 
 import argparse
+from importlib.util import find_spec
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -20,6 +22,20 @@ OPTIONS = (
 )
 
 
+def default_osm_typemap(netconvert):
+    homes = [Path(netconvert).resolve().parent.parent, Path("/usr/share/sumo")]
+    if os.environ.get("SUMO_HOME"):
+        homes.insert(0, Path(os.environ["SUMO_HOME"]))
+    package = find_spec("sumo")
+    if package and package.origin:
+        homes.append(Path(package.origin).parent)
+    for home in homes:
+        typemap = home / "data/typemap/osmNetconvert.typ.xml"
+        if typemap.is_file():
+            return typemap
+    raise FileNotFoundError("SUMO's OSM typemap was not found. Set SUMO_HOME to the SUMO installation.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write to a different .net.xml file.")
@@ -32,16 +48,24 @@ def main():
     config = json.loads((ROOT / "config/project.json").read_text(encoding="utf-8"))
     simulation = config["simulation"]
     source = ROOT / simulation["study_area"]["raw_osm_file"]
+    speed_types = ROOT / simulation["osm_speed_type_file"]
     output = args.output.resolve() if args.output else ROOT / simulation["network_file"]
     if not source.is_file():
         parser.error(f"OSM source was not found: {source}")
     if not output.name.endswith(".net.xml") or output.resolve() == source.resolve():
         parser.error("The output must be a .net.xml file separate from the OSM source.")
+    if not speed_types.is_file():
+        parser.error(f"Speed typemap was not found: {speed_types}")
+    try:
+        type_files = f"{default_osm_typemap(netconvert)},{speed_types}"
+    except FileNotFoundError as error:
+        parser.error(str(error))
 
     with tempfile.TemporaryDirectory(prefix=".netconvert-", dir=output.parent) as directory:
         generated = Path(directory) / "network.net.xml"
         subprocess.run(
-            [netconvert, "--osm-files", str(source), "--output-file", str(generated), *OPTIONS],
+            [netconvert, "--osm-files", str(source), "--type-files", type_files,
+             "--output-file", str(generated), *OPTIONS],
             check=True,
         )
         # Drop the timestamp and absolute paths from the generated XML comment.

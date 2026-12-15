@@ -22,7 +22,7 @@ Bu belge WP01’de önerilen bileşenleri ve veri akışını tanımlar. Servisl
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
 4. Grafana pencere metriklerini ve kontrol olaylarını ClickHouse’tan okur. Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
 
-Kontrol kuralları düşük, orta ve yüksek yoğunluğu ayırt eder. Ardışık pencere sayısı, eşikler ve sinyal planları henüz belirlenmedi. Histerezis ve minimum kontrol aralığı şartnamenin izin verdiği seçeneklerdir. TraCI oturum yönetimi, olay şemaları ve ClickHouse’a olay yazan bileşen ilgili iş paketlerinde kararlaştırılacak.
+Planlanan kontrol kuralları düşük, orta ve yüksek yoğunluğu ayırt eder. WP04’te temel ve alternatif sinyal programları hazırlandı. Eşikler, ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturum yönetimi, olay şemaları ve ClickHouse’a olay yazan bileşen ilgili iş paketlerinde kararlaştırılacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md)
 
 ## Yapılandırma kuralları
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<types xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/types_file.xsd">
+    <!-- Simulation defaults in m/s for OSM roads without a speed tag. -->
+    <type id="highway.trunk" speed="13.888889"/>
+    <type id="highway.trunk_link" speed="11.111111"/>
+    <type id="highway.secondary" speed="11.111111"/>
+    <type id="highway.tertiary" speed="11.111111"/>
+</types>

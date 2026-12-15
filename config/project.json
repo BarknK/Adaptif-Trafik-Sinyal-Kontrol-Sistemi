@@ -53,6 +53,7 @@
       "osm_retrieved_at": "2026-12-10T18:25:50+03:00"
     },
     "network_file": "simulation/network/kocaeli-golcuk-d130.net.xml",
+    "osm_speed_type_file": "simulation/network/osm-urban-speeds.typ.xml",
     "intersection_ids": ["1625834504", "5553356464", "5569156222"],
     "intersection_mapping": [
       {
@@ -83,6 +84,10 @@
     "congestion_levels": ["low", "medium", "high"],
     "thresholds": null,
     "consecutive_high_windows": null,
-    "signal_plans": null
+    "signal_plans": {
+      "file": "simulation/network/traffic-lights.add.xml",
+      "baseline_program": "fixed_normal",
+      "alternative_programs": ["adaptive_low", "adaptive_medium", "adaptive_high"]
+    }
   }
 }

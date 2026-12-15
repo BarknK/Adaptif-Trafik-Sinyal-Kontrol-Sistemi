@@ -5,7 +5,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP01 — Depo yapısı, yapılandırma temeli ve belgeler tamamlandı.
 - [x] WP02 — Gölcük D-130 koridorunda üç ayrı sinyalize kavşak ve araç bağlantıları doğrulandı. Ham OSM verisi eklendi (02-R1).
 - [x] WP03 — Gölcük D-130 SUMO ağı üretildi, üç kavşak eşleştirildi, yönlü taşıt bağlantıları ve OSM dönüş kısıtı doğrulandı.
-- [ ] WP04 — Bekliyor.
+- [x] WP04 — Üç kavşakta toplam 12 sabit süreli sinyal programı, çakışma kuralları ve araçsız SUMO yüklemesi doğrulandı.
 - [ ] WP05 — Bekliyor.
 - [ ] WP06 — Bekliyor.
 - [ ] WP07 — Bekliyor.
