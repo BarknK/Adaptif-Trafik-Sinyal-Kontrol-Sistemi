@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Keep the original eight signal indices on the composed movements. -->
+<tlLogics>
+    <connection from="149630492#9" to="579827755#11" fromLane="0" toLane="0" tl="donanma_joined" linkIndex="0" />
+    <connection from="149630492#9" to="579861508#5" fromLane="0" toLane="1" tl="donanma_joined" linkIndex="1" />
+    <connection from="579827755#10" to="-149630492#9" fromLane="0" toLane="0" tl="donanma_joined" linkIndex="2" />
+    <connection from="579827755#10" to="579827755#11" fromLane="0" toLane="0" tl="donanma_joined" linkIndex="3" />
+    <connection from="579827755#10" to="579827755#11" fromLane="1" toLane="1" tl="donanma_joined" linkIndex="4" />
+    <connection from="579827755#10" to="579861508#5" fromLane="1" toLane="1" tl="donanma_joined" linkIndex="5" />
+    <connection from="579861508#4" to="-149630492#9" fromLane="1" toLane="0" tl="donanma_joined" linkIndex="6" />
+    <connection from="579861508#4" to="579827755#11" fromLane="1" toLane="1" tl="donanma_joined" linkIndex="7" />
+</tlLogics>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Preserve the original approach/destination lanes. Eastbound through lanes remain unsignalized. -->
+<connections>
+    <connection from="149630492#9" to="579827755#11" fromLane="0" toLane="0" />
+    <connection from="149630492#9" to="579861508#5" fromLane="0" toLane="1" contPos="14.86" shape="1209.07,890.96 1203.54,877.39 1203.47,877.20 1203.48,876.13 1204.49,875.27 1206.49,874.62 1209.48,874.19 1214.93,873.68" />
+    <connection from="579827755#10" to="-149630492#9" fromLane="0" toLane="0" />
+    <connection from="579827755#10" to="579827755#11" fromLane="0" toLane="0" />
+    <connection from="579827755#10" to="579827755#11" fromLane="1" toLane="1" />
+    <connection from="579827755#10" to="579861508#5" fromLane="1" toLane="1" />
+    <connection from="579861508#4" to="579861508#5" fromLane="0" toLane="0" uncontrolled="true" />
+    <connection from="579861508#4" to="579861508#5" fromLane="1" toLane="1" uncontrolled="true" />
+    <connection from="579861508#4" to="-149630492#9" fromLane="1" toLane="0" contPos="0" shape="1200.27,875.02 1202.50,874.92 1204.49,875.04 1205.80,875.39 1206.43,875.99 1206.51,876.18 1212.04,889.75" />
+    <connection from="579861508#4" to="579827755#11" fromLane="1" toLane="1" contPos="0" />
+</connections>

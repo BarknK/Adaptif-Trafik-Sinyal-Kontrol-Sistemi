@@ -1,0 +1,4 @@
+<!-- Join only the two adjacent Donanma junctions. -->
+<nodes>
+    <join nodes="5569156222 1625789642" id="donanma_joined" type="traffic_light" tl="donanma_joined"/>
+</nodes>

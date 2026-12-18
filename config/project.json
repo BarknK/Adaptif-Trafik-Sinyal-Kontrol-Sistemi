@@ -54,7 +54,12 @@
     },
     "network_file": "simulation/network/kocaeli-golcuk-d130.net.xml",
     "osm_speed_type_file": "simulation/network/osm-urban-speeds.typ.xml",
-    "intersection_ids": ["1625834504", "5553356464", "5569156222"],
+    "network_patches": {
+      "nodes": "simulation/network/donanma-r1.nod.xml",
+      "connections": "simulation/network/donanma-r1.con.xml",
+      "traffic_light_links": "simulation/network/donanma-r1.tll.xml"
+    },
+    "intersection_ids": ["1625834504", "5553356464", "donanma_joined"],
     "intersection_mapping": [
       {
         "name": "İskele Yolu Kavşağı",
@@ -71,8 +76,8 @@
       {
         "name": "Donanma Kavşağı",
         "osm_node_id": 5569156222,
-        "sumo_junction_id": "5569156222",
-        "sumo_traffic_light_id": "5569156222"
+        "sumo_junction_id": "donanma_joined",
+        "sumo_traffic_light_id": "donanma_joined"
       }
     ],
     "step_seconds": 1,

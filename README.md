@@ -12,6 +12,8 @@ Gölcük’teki kavşakların fazları, programların yüklenmesi ve doğrulama 
 
 Talep oranları, rota üretimi ve kısa SUMO doğrulaması [trafik senaryoları belgesinde](docs/TRAFFIC_SCENARIOS.md) yer alır.
 
+WP06 tamamlandı. R1’de Donanma’daki iki araçlı blokaj giderildi. Üç sabit zamanlı senaryo seed 42 ile 1.800 saniye boyunca tekrar doğrulandı. [Tanı, ölçümler ve komutlar](docs/SIMULATION_VALIDATION.md)
+
 ## Teknoloji ve mimari
 
 - **OpenStreetMap ve SUMO** gerçek yol geometrisini ve trafik simülasyonunu sağlar.

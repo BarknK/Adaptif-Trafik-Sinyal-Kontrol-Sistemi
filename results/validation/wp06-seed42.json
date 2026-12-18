@@ -1,0 +1,784 @@
+{
+  "purpose": "preliminary_fixed_time_validation",
+  "runs": [
+    {
+      "scenario": "normal",
+      "seed": 42,
+      "sumo_version": "Eclipse SUMO sumo 1.26.0",
+      "duration_s": 1800,
+      "step_s": 1,
+      "control": "fixed_normal",
+      "warnings": [],
+      "errors": [],
+      "end_time_s": 1800.0,
+      "vehicles": {
+        "planned": 756,
+        "departed": 756,
+        "arrived": 749,
+        "remaining": 7,
+        "could_not_depart": 0,
+        "teleports": 0,
+        "collision_events": 0,
+        "reported_collisions": 0,
+        "completion_percent": 99.07,
+        "arrived_by_flow": {
+          "belediye_entry": 54,
+          "belediye_exit": 27,
+          "donanma_entry": 54,
+          "donanma_exit": 26,
+          "iskele_entry": 27,
+          "iskele_exit": 27,
+          "main_east": 270,
+          "main_west": 264
+        },
+        "remaining_depart_range_s": [
+          1584.0,
+          1620.0
+        ]
+      },
+      "completed_trip_metrics": {
+        "arrived_trips": 749,
+        "mean_waiting_s": 19.7,
+        "mean_travel_s": 196.04,
+        "mean_trip_speed_kmh": 40.25,
+        "stop_episodes": 617
+      },
+      "signals": {
+        "initial_states": {
+          "1625834504": "GGGrr",
+          "5553356464": "rGGG",
+          "5569156222": "rrGGGGrr"
+        },
+        "programs_observed": [
+          "fixed_normal"
+        ],
+        "samples": 5400,
+        "phase_or_program_mismatches": 0,
+        "complete_coverage": true,
+        "vehicles_inserted_at_zero": 0
+      },
+      "movement": {
+        "recorded_vehicles": 756,
+        "route_disagreements": 0,
+        "passages_by_tls_and_state": {
+          "1625834504": {
+            "G": 375,
+            "y": 3
+          },
+          "5569156222": {
+            "G": 425
+          },
+          "5553356464": {
+            "G": 402,
+            "y": 3
+          }
+        },
+        "passages_by_tls_and_flow": {
+          "1625834504": {
+            "iskele_exit": 27,
+            "belediye_exit": 27,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 270
+          },
+          "5569156222": {
+            "donanma_entry": 54,
+            "belediye_entry": 54,
+            "iskele_entry": 27,
+            "donanma_exit": 26,
+            "main_west": 264
+          },
+          "5553356464": {
+            "belediye_exit": 27,
+            "belediye_entry": 54,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 270
+          }
+        },
+        "movement_passages": {
+          "1625834504": {
+            "1348687013 -> 1348494727": 27,
+            "1348687013 -> 579827755#0": 324,
+            "1348494724 -> 579827755#0": 27
+          },
+          "5569156222": {
+            "149630492#9 -> 579827755#11": 54,
+            "579827755#10 -> 579827755#11": 345,
+            "579827755#10 -> -149630492#9": 26
+          },
+          "5553356464": {
+            "579827755#1 -> 579970635#0": 27,
+            "-579970635#0 -> 579827755#2": 54,
+            "579827755#1 -> 579827755#2": 324
+          }
+        },
+        "short_edges_traversed": {
+          "-579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 54
+          },
+          "114345535#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "114345535#3": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348494724": {
+            "min_lane_length_m": 0.34,
+            "exits": 27
+          },
+          "1348494725#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 351
+          },
+          "1348687014": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348687015#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579827755#0": {
+            "min_lane_length_m": 0.31,
+            "exits": 351
+          },
+          "579827755#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 378
+          },
+          "579861508#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 27
+          },
+          ":697743549_0": {
+            "min_lane_length_m": 0.29,
+            "exits": 270
+          }
+        },
+        "vehicles_seen_stopped_on_red_then_crossing": {
+          "5569156222": 102,
+          "1625834504": 147,
+          "5553356464": 120
+        }
+      },
+      "queue_edges": {
+        "west_corridor": [
+          "1348687013",
+          "579827755#1",
+          "579827755#10"
+        ],
+        "target_side_roads": [
+          "-579970635#0",
+          "-579970635#1",
+          "149630492#7",
+          "149630492#8",
+          "149630492#9"
+        ]
+      },
+      "windows": {
+        "before": {
+          "begin_s": 0,
+          "end_s": 600,
+          "arrivals": 194,
+          "arrivals_per_hour": 1164.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 277,
+            "mean_waiting_s": 18.87,
+            "mean_travel_s": 195.63,
+            "mean_trip_speed_kmh": 40.4,
+            "stop_episodes": 232
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 26.58,
+            "peak": 129.05
+          },
+          "target_side_roads_queue_m": {
+            "mean": 6.93,
+            "peak": 30.94
+          }
+        },
+        "during": {
+          "begin_s": 600,
+          "end_s": 1200,
+          "arrivals": 273,
+          "arrivals_per_hour": 1638.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 282,
+            "mean_waiting_s": 21.78,
+            "mean_travel_s": 198.46,
+            "mean_trip_speed_kmh": 39.93,
+            "stop_episodes": 242
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 45.99,
+            "peak": 144.04
+          },
+          "target_side_roads_queue_m": {
+            "mean": 6.4,
+            "peak": 30.95
+          }
+        },
+        "after": {
+          "begin_s": 1200,
+          "end_s": 1800,
+          "arrivals": 282,
+          "arrivals_per_hour": 1692.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 190,
+            "mean_waiting_s": 17.84,
+            "mean_travel_s": 193.03,
+            "mean_trip_speed_kmh": 40.49,
+            "stop_episodes": 143
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 33.17,
+            "peak": 141.01
+          },
+          "target_side_roads_queue_m": {
+            "mean": 8.03,
+            "peak": 23.45
+          }
+        }
+      },
+      "checks": {
+        "full_duration": true,
+        "vehicle_accounting": true,
+        "fixed_time_before_departure": true,
+        "valid_routes_and_signal_response": true,
+        "collision_and_teleport_free": true
+      },
+      "status": "passed"
+    },
+    {
+      "scenario": "main_road_surge",
+      "seed": 42,
+      "sumo_version": "Eclipse SUMO sumo 1.26.0",
+      "duration_s": 1800,
+      "step_s": 1,
+      "control": "fixed_normal",
+      "warnings": [],
+      "errors": [],
+      "end_time_s": 1800.0,
+      "vehicles": {
+        "planned": 906,
+        "departed": 906,
+        "arrived": 899,
+        "remaining": 7,
+        "could_not_depart": 0,
+        "teleports": 0,
+        "collision_events": 0,
+        "reported_collisions": 0,
+        "completion_percent": 99.23,
+        "arrived_by_flow": {
+          "belediye_entry": 54,
+          "belediye_exit": 27,
+          "donanma_entry": 54,
+          "donanma_exit": 26,
+          "iskele_entry": 27,
+          "iskele_exit": 27,
+          "main_east": 270,
+          "main_west": 414
+        },
+        "remaining_depart_range_s": [
+          1584.0,
+          1620.0
+        ]
+      },
+      "completed_trip_metrics": {
+        "arrived_trips": 899,
+        "mean_waiting_s": 28.74,
+        "mean_travel_s": 213.77,
+        "mean_trip_speed_kmh": 38.44,
+        "stop_episodes": 1029
+      },
+      "signals": {
+        "initial_states": {
+          "1625834504": "GGGrr",
+          "5553356464": "rGGG",
+          "5569156222": "rrGGGGrr"
+        },
+        "programs_observed": [
+          "fixed_normal"
+        ],
+        "samples": 5400,
+        "phase_or_program_mismatches": 0,
+        "complete_coverage": true,
+        "vehicles_inserted_at_zero": 0
+      },
+      "movement": {
+        "recorded_vehicles": 906,
+        "route_disagreements": 0,
+        "passages_by_tls_and_state": {
+          "1625834504": {
+            "G": 522,
+            "y": 6
+          },
+          "5569156222": {
+            "G": 569,
+            "y": 6
+          },
+          "5553356464": {
+            "G": 548,
+            "y": 7
+          }
+        },
+        "passages_by_tls_and_flow": {
+          "1625834504": {
+            "iskele_exit": 27,
+            "belediye_exit": 27,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 420
+          },
+          "5569156222": {
+            "donanma_entry": 54,
+            "belediye_entry": 54,
+            "iskele_entry": 27,
+            "donanma_exit": 26,
+            "main_west": 414
+          },
+          "5553356464": {
+            "belediye_exit": 27,
+            "belediye_entry": 54,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 420
+          }
+        },
+        "movement_passages": {
+          "1625834504": {
+            "1348687013 -> 1348494727": 27,
+            "1348687013 -> 579827755#0": 474,
+            "1348494724 -> 579827755#0": 27
+          },
+          "5569156222": {
+            "149630492#9 -> 579827755#11": 54,
+            "579827755#10 -> 579827755#11": 495,
+            "579827755#10 -> -149630492#9": 26
+          },
+          "5553356464": {
+            "579827755#1 -> 579970635#0": 27,
+            "-579970635#0 -> 579827755#2": 54,
+            "579827755#1 -> 579827755#2": 474
+          }
+        },
+        "short_edges_traversed": {
+          "-579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 54
+          },
+          "114345535#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "114345535#3": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348494724": {
+            "min_lane_length_m": 0.34,
+            "exits": 27
+          },
+          "1348494725#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 501
+          },
+          "1348687014": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348687015#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579827755#0": {
+            "min_lane_length_m": 0.31,
+            "exits": 501
+          },
+          "579827755#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 528
+          },
+          "579861508#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 27
+          },
+          ":697743549_0": {
+            "min_lane_length_m": 0.29,
+            "exits": 270
+          }
+        },
+        "vehicles_seen_stopped_on_red_then_crossing": {
+          "5569156222": 102,
+          "1625834504": 170,
+          "5553356464": 249
+        }
+      },
+      "queue_edges": {
+        "west_corridor": [
+          "1348687013",
+          "579827755#1",
+          "579827755#10"
+        ],
+        "target_side_roads": [
+          "-579970635#0",
+          "-579970635#1",
+          "149630492#7",
+          "149630492#8",
+          "149630492#9"
+        ]
+      },
+      "windows": {
+        "before": {
+          "begin_s": 0,
+          "end_s": 600,
+          "arrivals": 194,
+          "arrivals_per_hour": 1164.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 277,
+            "mean_waiting_s": 18.91,
+            "mean_travel_s": 195.66,
+            "mean_trip_speed_kmh": 40.39,
+            "stop_episodes": 233
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 26.58,
+            "peak": 129.05
+          },
+          "target_side_roads_queue_m": {
+            "mean": 6.93,
+            "peak": 30.94
+          }
+        },
+        "during": {
+          "begin_s": 600,
+          "end_s": 1200,
+          "arrivals": 341,
+          "arrivals_per_hour": 2046.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 431,
+            "mean_waiting_s": 38.32,
+            "mean_travel_s": 232.45,
+            "mean_trip_speed_kmh": 36.62,
+            "stop_episodes": 630
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 115.68,
+            "peak": 313.54
+          },
+          "target_side_roads_queue_m": {
+            "mean": 6.56,
+            "peak": 30.99
+          }
+        },
+        "after": {
+          "begin_s": 1200,
+          "end_s": 1800,
+          "arrivals": 364,
+          "arrivals_per_hour": 2184.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 191,
+            "mean_waiting_s": 21.38,
+            "mean_travel_s": 197.9,
+            "mean_trip_speed_kmh": 39.73,
+            "stop_episodes": 166
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 49.32,
+            "peak": 291.07
+          },
+          "target_side_roads_queue_m": {
+            "mean": 7.91,
+            "peak": 23.44
+          }
+        }
+      },
+      "checks": {
+        "full_duration": true,
+        "vehicle_accounting": true,
+        "fixed_time_before_departure": true,
+        "valid_routes_and_signal_response": true,
+        "collision_and_teleport_free": true
+      },
+      "status": "passed"
+    },
+    {
+      "scenario": "side_road_surge",
+      "seed": 42,
+      "sumo_version": "Eclipse SUMO sumo 1.26.0",
+      "duration_s": 1800,
+      "step_s": 1,
+      "control": "fixed_normal",
+      "warnings": [],
+      "errors": [],
+      "end_time_s": 1800.0,
+      "vehicles": {
+        "planned": 836,
+        "departed": 836,
+        "arrived": 829,
+        "remaining": 7,
+        "could_not_depart": 0,
+        "teleports": 0,
+        "collision_events": 0,
+        "reported_collisions": 0,
+        "completion_percent": 99.16,
+        "arrived_by_flow": {
+          "belediye_entry": 94,
+          "belediye_exit": 27,
+          "donanma_entry": 94,
+          "donanma_exit": 26,
+          "iskele_entry": 27,
+          "iskele_exit": 27,
+          "main_east": 270,
+          "main_west": 264
+        },
+        "remaining_depart_range_s": [
+          1584.0,
+          1620.0
+        ]
+      },
+      "completed_trip_metrics": {
+        "arrived_trips": 829,
+        "mean_waiting_s": 27.98,
+        "mean_travel_s": 197.39,
+        "mean_trip_speed_kmh": 38.05,
+        "stop_episodes": 774
+      },
+      "signals": {
+        "initial_states": {
+          "1625834504": "GGGrr",
+          "5553356464": "rGGG",
+          "5569156222": "rrGGGGrr"
+        },
+        "programs_observed": [
+          "fixed_normal"
+        ],
+        "samples": 5400,
+        "phase_or_program_mismatches": 0,
+        "complete_coverage": true,
+        "vehicles_inserted_at_zero": 0
+      },
+      "movement": {
+        "recorded_vehicles": 836,
+        "route_disagreements": 0,
+        "passages_by_tls_and_state": {
+          "1625834504": {
+            "G": 373,
+            "y": 5
+          },
+          "5569156222": {
+            "G": 501,
+            "y": 4
+          },
+          "5553356464": {
+            "G": 442,
+            "y": 3
+          }
+        },
+        "passages_by_tls_and_flow": {
+          "1625834504": {
+            "iskele_exit": 27,
+            "belediye_exit": 27,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 270
+          },
+          "5569156222": {
+            "donanma_entry": 94,
+            "belediye_entry": 94,
+            "iskele_entry": 27,
+            "donanma_exit": 26,
+            "main_west": 264
+          },
+          "5553356464": {
+            "belediye_exit": 27,
+            "belediye_entry": 94,
+            "iskele_entry": 27,
+            "donanma_exit": 27,
+            "main_west": 270
+          }
+        },
+        "movement_passages": {
+          "1625834504": {
+            "1348687013 -> 1348494727": 27,
+            "1348687013 -> 579827755#0": 324,
+            "1348494724 -> 579827755#0": 27
+          },
+          "5569156222": {
+            "149630492#9 -> 579827755#11": 94,
+            "579827755#10 -> 579827755#11": 385,
+            "579827755#10 -> -149630492#9": 26
+          },
+          "5553356464": {
+            "579827755#1 -> 579970635#0": 27,
+            "-579970635#0 -> 579827755#2": 94,
+            "579827755#1 -> 579827755#2": 324
+          }
+        },
+        "short_edges_traversed": {
+          "-579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 94
+          },
+          "114345535#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "114345535#3": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348494724": {
+            "min_lane_length_m": 0.34,
+            "exits": 27
+          },
+          "1348494725#2": {
+            "min_lane_length_m": 0.2,
+            "exits": 351
+          },
+          "1348687014": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "1348687015#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579827755#0": {
+            "min_lane_length_m": 0.31,
+            "exits": 351
+          },
+          "579827755#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 418
+          },
+          "579861508#6": {
+            "min_lane_length_m": 0.2,
+            "exits": 270
+          },
+          "579970635#0": {
+            "min_lane_length_m": 0.2,
+            "exits": 27
+          },
+          ":697743549_0": {
+            "min_lane_length_m": 0.29,
+            "exits": 270
+          }
+        },
+        "vehicles_seen_stopped_on_red_then_crossing": {
+          "5569156222": 147,
+          "1625834504": 148,
+          "5553356464": 120
+        }
+      },
+      "queue_edges": {
+        "west_corridor": [
+          "1348687013",
+          "579827755#1",
+          "579827755#10"
+        ],
+        "target_side_roads": [
+          "-579970635#0",
+          "-579970635#1",
+          "149630492#7",
+          "149630492#8",
+          "149630492#9"
+        ]
+      },
+      "windows": {
+        "before": {
+          "begin_s": 0,
+          "end_s": 600,
+          "arrivals": 194,
+          "arrivals_per_hour": 1164.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 277,
+            "mean_waiting_s": 18.87,
+            "mean_travel_s": 195.66,
+            "mean_trip_speed_kmh": 40.39,
+            "stop_episodes": 232
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 26.58,
+            "peak": 129.05
+          },
+          "target_side_roads_queue_m": {
+            "mean": 6.93,
+            "peak": 30.94
+          }
+        },
+        "during": {
+          "begin_s": 600,
+          "end_s": 1200,
+          "arrivals": 321,
+          "arrivals_per_hour": 1926.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 357,
+            "mean_waiting_s": 36.62,
+            "mean_travel_s": 198.42,
+            "mean_trip_speed_kmh": 35.68,
+            "stop_episodes": 383
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 46.56,
+            "peak": 144.05
+          },
+          "target_side_roads_queue_m": {
+            "mean": 68.59,
+            "peak": 134.35
+          }
+        },
+        "after": {
+          "begin_s": 1200,
+          "end_s": 1800,
+          "arrivals": 314,
+          "arrivals_per_hour": 1884.0,
+          "completed_departure_cohort": {
+            "arrived_trips": 195,
+            "mean_waiting_s": 25.13,
+            "mean_travel_s": 197.94,
+            "mean_trip_speed_kmh": 39.06,
+            "stop_episodes": 159
+          },
+          "queue_samples": 60,
+          "west_corridor_queue_m": {
+            "mean": 33.63,
+            "peak": 141.01
+          },
+          "target_side_roads_queue_m": {
+            "mean": 40.0,
+            "peak": 133.93
+          }
+        }
+      },
+      "checks": {
+        "full_duration": true,
+        "vehicle_accounting": true,
+        "fixed_time_before_departure": true,
+        "valid_routes_and_signal_response": true,
+        "collision_and_teleport_free": true
+      },
+      "status": "passed"
+    }
+  ]
+}

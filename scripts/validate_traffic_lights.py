@@ -12,7 +12,7 @@ import sys
 import tempfile
 from xml.etree import ElementTree as ET
 
-from validate_sumo_network import ROOT, allows, osm_tags, osm_way_id, require
+from validate_sumo_network import ROOT, allows, movement_key, osm_tags, osm_way_id, require
 
 
 MIN_GREEN_SECONDS = 10
@@ -48,7 +48,7 @@ def check_speed_assumptions(network, simulation):
     print(f"Speed checks: {len(explicit_ways)} tagged OSM ways preserved, {assumed_edges} edges use urban defaults")
 
 
-def controlled_conflicts(network, junction_id, tls_id):
+def controlled_conflicts(network, junction_id, tls_id, allowed_uncontrolled):
     junction = network.find(f"junction[@id='{junction_id}']")
     require(junction is not None and junction.get("type", "").startswith("traffic_light"),
             f"Missing signalized junction {junction_id}")
@@ -61,16 +61,23 @@ def controlled_conflicts(network, junction_id, tls_id):
     # The junction request matrix follows incoming-lane order, then connection order.
     # Its indices are distinct from TLS phase-string indices in the general case.
     ordered = [link for lane in junction.attrib["incLanes"].split() for link in by_incoming[lane]]
-    requests = {int(request.attrib["index"]): request.attrib["foes"][::-1]
-                for request in junction.findall("request")}
+    requests = {int(request.attrib["index"]): request for request in junction.findall("request")}
     require(ordered and set(requests) == set(range(len(ordered))), f"Incomplete request matrix at {tls_id}")
-    require(all(len(bits) == len(ordered) and set(bits) <= {"0", "1"} for bits in requests.values()),
-            f"Invalid conflict bits at {tls_id}")
+    matrices = [{i: entry.attrib[key][::-1] for i, entry in requests.items()} for key in ("foes", "response")]
+    foes, responses = matrices
+    require(all(len(bits) == len(ordered) and set(bits) <= {"0", "1"}
+                for matrix in matrices for bits in matrix.values()), f"Invalid conflict bits at {tls_id}")
 
-    tls_links = [link for link in network.findall("connection") if link.get("tl") == tls_id]
-    require(set(tls_links) == set(ordered), f"Uncontrolled or externally controlled movement at {tls_id}")
-    indices = [int(link.attrib["linkIndex"]) for link in ordered]
-    require(set(indices) == set(range(len(indices))), f"Duplicate or missing controlled index at {tls_id}")
+    indices = {i: int(link.attrib["linkIndex"]) for i, link in enumerate(ordered) if link.get("tl") == tls_id}
+    tls_links = {link for link in network.findall("connection") if link.get("tl") == tls_id}
+    require(tls_links == {ordered[i] for i in indices}, f"Externally controlled movement at {tls_id}")
+    require(set(indices.values()) == set(range(len(indices))), f"Duplicate or missing controlled index at {tls_id}")
+    for i, link in enumerate(ordered):
+        if i not in indices:
+            require(not link.get("tl") and movement_key(link) in allowed_uncontrolled,
+                    f"Unexpected uncontrolled movement at {tls_id}")
+            require(all(responses[i][j] == "1" for j in indices if foes[i][j] == "1"),
+                    f"Uncontrolled flow lacks a yield rule at {tls_id}")
 
     for link in ordered:
         origin = f"{link.attrib['from']}_{link.attrib['fromLane']}"
@@ -83,8 +90,8 @@ def controlled_conflicts(network, junction_id, tls_id):
                 f"Invalid passenger lanes for {tls_id} link {link.get('linkIndex')}")
 
     conflicts = {tuple(sorted((indices[i], indices[j])))
-                 for i, j in combinations(range(len(indices)), 2)
-                 if requests[i][j] == "1" or requests[j][i] == "1"}
+                 for i, j in combinations(indices, 2)
+                 if foes[i][j] == "1" or foes[j][i] == "1"}
     return len(indices), conflicts
 
 
@@ -191,9 +198,13 @@ def main():
         require(loaded[-1] == program_ids[0], f"{tls}: baseline must be the last loaded program")
 
     check_speed_assumptions(network, sim)
+    allowed_uncontrolled = set()
+    if sim.get("network_patches"):
+        connections = ET.parse(ROOT / sim["network_patches"]["connections"]).getroot().findall("connection")
+        allowed_uncontrolled = {movement_key(link) for link in connections if link.get("uncontrolled") == "true"}
     results = {}
     for tls, junction in mappings.items():
-        link_count, conflicts = controlled_conflicts(network, junction, tls)
+        link_count, conflicts = controlled_conflicts(network, junction, tls, allowed_uncontrolled)
         for program_id in program_ids:
             results[tls, program_id] = check_program(programs[tls, program_id], link_count, conflicts)
         baseline = results[tls, program_ids[0]][0]

@@ -34,7 +34,7 @@
       "required_tls": [
         "1625834504",
         "5553356464",
-        "5569156222"
+        "donanma_joined"
       ],
       "normal_vehicles_per_hour": 600
     },
@@ -58,7 +58,7 @@
       ],
       "required_tls": [
         "5553356464",
-        "5569156222"
+        "donanma_joined"
       ],
       "normal_vehicles_per_hour": 120
     },
@@ -70,7 +70,7 @@
         "579827755#11"
       ],
       "required_tls": [
-        "5569156222"
+        "donanma_joined"
       ],
       "normal_vehicles_per_hour": 120
     },
@@ -84,7 +84,7 @@
       "required_tls": [
         "1625834504",
         "5553356464",
-        "5569156222"
+        "donanma_joined"
       ],
       "normal_vehicles_per_hour": 60
     },
@@ -125,7 +125,7 @@
       "required_tls": [
         "1625834504",
         "5553356464",
-        "5569156222"
+        "donanma_joined"
       ],
       "normal_vehicles_per_hour": 60
     }

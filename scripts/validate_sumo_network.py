@@ -32,6 +32,41 @@ def allows(lane, vehicle_class):
     )
 
 
+def movement_key(connection):
+    return tuple(connection.attrib[key] for key in ("from", "to", "fromLane", "toLane"))
+
+
+def check_local_patches(simulation, network, junctions):
+    patches = simulation.get("network_patches")
+    if not patches:
+        return {}
+    joins = ET.parse(ROOT / patches["nodes"]).getroot().findall("join")
+    joined_ids = {join.attrib["id"] for join in joins}
+    aliases = {source: join.attrib["id"] for join in joins for source in join.attrib["nodes"].split()}
+    require(joined_ids <= junctions.keys() and not aliases.keys() & junctions.keys(),
+            "Missing join or surviving source junction after merge")
+    edges = {edge.attrib["id"]: edge for edge in network.findall("edge")}
+    lanes = {lane.attrib["id"]: lane for edge in edges.values() for lane in edge.findall("lane")}
+    observed = {movement_key(link): link for link in network.findall("connection")
+                if edges[link.attrib["from"]].get("to") in joined_ids}
+    expected = ET.parse(ROOT / patches["connections"]).getroot().findall("connection")
+    require(observed.keys() == {movement_key(link) for link in expected},
+            "Missing or added movement at the joined junction")
+    for link in expected:
+        actual = observed[movement_key(link)]
+        require(bool(actual.get("tl")) == (link.get("uncontrolled") != "true"),
+                f"Changed signal coverage on {movement_key(link)}")
+        require(float(lanes[actual.attrib["via"]].attrib["length"]) >= 1,
+                f"Truncated internal lane on {movement_key(link)}")
+    indexed = ET.parse(ROOT / patches["traffic_light_links"]).getroot().findall("connection")
+    for link in indexed:
+        actual = observed[movement_key(link)]
+        require(all(actual.get(key) == link.attrib[key] for key in ("tl", "linkIndex")),
+                f"Wrong signal mapping on {movement_key(link)}")
+    print(f"Local join: {len(observed)} preserved lane movements, {len(indexed)} indexed signals")
+    return aliases
+
+
 def check_connections(network, edges, lanes, junctions):
     by_id = {lane.attrib["id"]: lane for lane in lanes.values()}
     require(len(by_id) == len(lanes), "Duplicate SUMO lane ID")
@@ -61,12 +96,13 @@ def check_connections(network, edges, lanes, junctions):
     return links, traffic_lights
 
 
-def corridor(way_ids, osm_ways, road_edges, lanes, links):
+def corridor(way_ids, osm_ways, road_edges, lanes, links, aliases):
     route = []
     for way_id in way_ids:
         osm_way = osm_ways[int(way_id)]
         tags = osm_tags(osm_way)
-        osm_order = {node.attrib["ref"]: i for i, node in enumerate(osm_way.findall("nd"))}
+        osm_order = {aliases.get(node.attrib["ref"], node.attrib["ref"]): i
+                     for i, node in enumerate(osm_way.findall("nd"))}
         sections = [edge for edge in road_edges if osm_way_id(edge.attrib["id"]) == int(way_id)]
         require(sections, f"Missing corridor OSM way {way_id}")
         for edge in sections:
@@ -114,7 +150,8 @@ def check_traffic_lights(simulation, west, programs, signals, junctions, lanes):
         require(indices and min(indices) >= 0, f"Invalid link indices at {controller}")
         for program in programs[controller]:
             states = [phase.attrib["state"] for phase in program.findall("phase")]
-            require(states and all(len(state) > max(indices) for state in states), f"Invalid signal states at {controller}")
+            require(states and all(len(state) == max(indices) + 1 for state in states),
+                    f"Invalid signal states at {controller}")
             require(all(any(state[i] in "Gg" for state in states) for i in indices), f"Missing green at {controller}")
         passenger_movements = {
             (link.attrib["from"], link.attrib["to"]) for link in movements
@@ -182,8 +219,9 @@ def main():
                 f"Missing source OSM signal at {location['name']}")
 
     links, signals = check_connections(net, edges, lanes, junctions)
-    west = corridor(area["osm_corridor_way_ids"], osm_ways, road_edges, lanes, links)
-    east = corridor(EAST_WAY_IDS, osm_ways, road_edges, lanes, links)
+    aliases = check_local_patches(simulation, net, junctions)
+    west = corridor(area["osm_corridor_way_ids"], osm_ways, road_edges, lanes, links, aliases)
+    east = corridor(EAST_WAY_IDS, osm_ways, road_edges, lanes, links, aliases)
     check_traffic_lights(simulation, west, programs, signals, junctions, lanes)
     check_turn_restrictions(osm, road_edges, net.findall("connection"))
 

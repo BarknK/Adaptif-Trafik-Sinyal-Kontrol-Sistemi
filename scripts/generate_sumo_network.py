@@ -8,17 +8,21 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OPTIONS = (
-    "--osm.turn-lanes", "true",
-    "--osm.lane-access", "true",
-    "--osm.bike-access", "true",
+LOCAL_OPTIONS = (
     "--no-turnarounds", "true",
     "--junctions.join", "false",
     "--tls.guess", "false",
     "--tls.join", "false",
+)
+OPTIONS = (
+    "--osm.turn-lanes", "true",
+    "--osm.lane-access", "true",
+    "--osm.bike-access", "true",
+    *LOCAL_OPTIONS,
 )
 
 
@@ -34,6 +38,35 @@ def default_osm_typemap(netconvert):
         if typemap.is_file():
             return typemap
     raise FileNotFoundError("SUMO's OSM typemap was not found. Set SUMO_HOME to the SUMO installation.")
+
+
+def apply_network_patches(netconvert, simulation, base, generated):
+    patches = {key: ROOT / value for key, value in simulation["network_patches"].items()}
+    joined = base.with_name("joined.net.xml")
+    subprocess.run(
+        [netconvert, "--sumo-net-file", str(base), "--node-files", str(patches["nodes"]),
+         "--output-file", str(joined), *LOCAL_OPTIONS],
+        check=True,
+    )
+
+    # Keep the original signal index order and use the existing baseline as the
+    # corrected node's default. The canonical timing lives in the additional file.
+    logic = ET.parse(patches["traffic_light_links"])
+    controllers = {link.attrib["tl"] for link in logic.getroot().findall("connection")}
+    baseline = ET.parse(ROOT / simulation["baseline_additional_file"])
+    for tls in sorted(controllers):
+        program = baseline.getroot().find(f"tlLogic[@id='{tls}']")
+        if program is None:
+            raise ValueError(f"Missing baseline program for patched signal {tls}")
+        program.set("programID", "0")
+        logic.getroot().insert(0, program)
+    logic_path = base.with_name("resolved.tll.xml")
+    logic.write(logic_path, encoding="utf-8", xml_declaration=True)
+    subprocess.run(
+        [netconvert, "--sumo-net-file", str(joined), "--connection-files", str(patches["connections"]),
+         "--tllogic-files", str(logic_path), "--output-file", str(generated), *LOCAL_OPTIONS],
+        check=True,
+    )
 
 
 def main():
@@ -63,11 +96,14 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix=".netconvert-", dir=output.parent) as directory:
         generated = Path(directory) / "network.net.xml"
+        base = generated.with_name("base.net.xml") if simulation.get("network_patches") else generated
         subprocess.run(
             [netconvert, "--osm-files", str(source), "--type-files", type_files,
-             "--output-file", str(generated), *OPTIONS],
+             "--output-file", str(base), *OPTIONS],
             check=True,
         )
+        if base != generated:
+            apply_network_patches(netconvert, simulation, base, generated)
         # Drop the timestamp and absolute paths from the generated XML comment.
         _, marker, network = generated.read_bytes().partition(b"\n<net ")
         if not marker:

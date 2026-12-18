@@ -7,7 +7,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP03 — Gölcük D-130 SUMO ağı üretildi, üç kavşak eşleştirildi, yönlü taşıt bağlantıları ve OSM dönüş kısıtı doğrulandı.
 - [x] WP04 — Üç kavşakta toplam 12 sabit süreli sinyal programı, çakışma kuralları ve araçsız SUMO yüklemesi doğrulandı.
 - [x] WP05 — Üç sentetik trafik senaryosu ve üç tohum için dokuz rota, taşınabilir SUMO ayarları ve sabit zamanlı başlangıç doğrulandı.
-- [ ] WP06 — Bekliyor.
+- [x] WP06 — Donanma blokajı R1’de giderildi. Altı tanı, 12 sinyal programı ve üç seed 42 tam süreli sabit zamanlı koşu doğrulandı.
 - [ ] WP07 — Bekliyor.
 - [ ] WP08 — Bekliyor.
 - [ ] WP09 — Bekliyor.

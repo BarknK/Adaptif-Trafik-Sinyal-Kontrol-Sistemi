@@ -16,7 +16,7 @@
         <phase duration="4" state="yrrr" name="Sarı" />
         <phase duration="3" state="rrrr" name="Tüm kırmızı" />
     </tlLogic>
-    <tlLogic id="5569156222" type="static" programID="fixed_normal" offset="0">
+    <tlLogic id="donanma_joined" type="static" programID="fixed_normal" offset="0">
         <phase duration="49" state="rrGGGGrr" name="D-130" />
         <phase duration="4" state="rryyyyrr" name="Sarı" />
         <phase duration="3" state="rrrrrrrr" name="Tüm kırmızı" />

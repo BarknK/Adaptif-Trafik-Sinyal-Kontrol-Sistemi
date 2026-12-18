@@ -1,0 +1,288 @@
+{
+  "purpose": "Donanma two-vehicle regression",
+  "seed": 42,
+  "duration_s": 420,
+  "sumo_version": "Eclipse SUMO sumo 1.26.0",
+  "tls": "donanma_joined",
+  "junction_collision_check": true,
+  "cases": [
+    {
+      "case": "probe_north",
+      "program": "fixed_normal",
+      "planned": 1,
+      "warnings": [],
+      "errors": [],
+      "arrived": 1,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "north_straight",
+          "route_edges": [
+            "149630492#9",
+            "579861508#5"
+          ],
+          "trajectory_edges": [
+            "149630492#9",
+            ":donanma_joined_1",
+            ":donanma_joined_10",
+            "579861508#5"
+          ],
+          "link_index": 1,
+          "entered_signal_s": 56.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 59.0,
+          "arrived_s": 62.0,
+          "waiting_s": 46.0
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "probe_south",
+      "program": "fixed_normal",
+      "planned": 1,
+      "warnings": [],
+      "errors": [],
+      "arrived": 1,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "south_left",
+          "route_edges": [
+            "579861508#4",
+            "579827755#11",
+            "579827755#12"
+          ],
+          "trajectory_edges": [
+            "579861508#4",
+            ":donanma_joined_9",
+            "579827755#11",
+            ":5678928924_0",
+            "579827755#12"
+          ],
+          "link_index": 7,
+          "entered_signal_s": 82.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 85.0,
+          "arrived_s": 131.0,
+          "waiting_s": 81.0
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "probe_joint",
+      "program": "fixed_normal",
+      "planned": 2,
+      "warnings": [],
+      "errors": [],
+      "arrived": 2,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "south_left",
+          "route_edges": [
+            "579861508#4",
+            "579827755#11",
+            "579827755#12"
+          ],
+          "trajectory_edges": [
+            "579861508#4",
+            ":donanma_joined_9",
+            "579827755#11",
+            ":5678928924_0",
+            "579827755#12"
+          ],
+          "link_index": 7,
+          "entered_signal_s": 82.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 85.0,
+          "arrived_s": 131.0,
+          "waiting_s": 81.0
+        },
+        {
+          "id": "north_straight",
+          "route_edges": [
+            "149630492#9",
+            "579861508#5"
+          ],
+          "trajectory_edges": [
+            "149630492#9",
+            ":donanma_joined_1",
+            ":donanma_joined_10",
+            "579861508#5"
+          ],
+          "link_index": 1,
+          "entered_signal_s": 56.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 59.0,
+          "arrived_s": 62.0,
+          "waiting_s": 46.0
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "probe_joint",
+      "program": "adaptive_low",
+      "planned": 2,
+      "warnings": [],
+      "errors": [],
+      "arrived": 2,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "south_left",
+          "route_edges": [
+            "579861508#4",
+            "579827755#11",
+            "579827755#12"
+          ],
+          "trajectory_edges": [
+            "579861508#4",
+            ":donanma_joined_9",
+            "579827755#11",
+            ":5678928924_0",
+            "579827755#12"
+          ],
+          "link_index": 7,
+          "entered_signal_s": 78.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 81.0,
+          "arrived_s": 127.0,
+          "waiting_s": 77.0
+        },
+        {
+          "id": "north_straight",
+          "route_edges": [
+            "149630492#9",
+            "579861508#5"
+          ],
+          "trajectory_edges": [
+            "149630492#9",
+            ":donanma_joined_1",
+            ":donanma_joined_10",
+            "579861508#5"
+          ],
+          "link_index": 1,
+          "entered_signal_s": 48.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 51.0,
+          "arrived_s": 54.0,
+          "waiting_s": 38.0
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "probe_joint",
+      "program": "adaptive_medium",
+      "planned": 2,
+      "warnings": [],
+      "errors": [],
+      "arrived": 2,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "south_left",
+          "route_edges": [
+            "579861508#4",
+            "579827755#11",
+            "579827755#12"
+          ],
+          "trajectory_edges": [
+            "579861508#4",
+            ":donanma_joined_9",
+            "579827755#11",
+            ":5678928924_0",
+            "579827755#12"
+          ],
+          "link_index": 7,
+          "entered_signal_s": 85.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 88.0,
+          "arrived_s": 134.0,
+          "waiting_s": 84.0
+        },
+        {
+          "id": "north_straight",
+          "route_edges": [
+            "149630492#9",
+            "579861508#5"
+          ],
+          "trajectory_edges": [
+            "149630492#9",
+            ":donanma_joined_1",
+            ":donanma_joined_10",
+            "579861508#5"
+          ],
+          "link_index": 1,
+          "entered_signal_s": 62.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 65.0,
+          "arrived_s": 68.0,
+          "waiting_s": 52.0
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "probe_joint",
+      "program": "adaptive_high",
+      "planned": 2,
+      "warnings": [],
+      "errors": [],
+      "arrived": 2,
+      "teleports": 0,
+      "collisions": 0,
+      "vehicles": [
+        {
+          "id": "south_left",
+          "route_edges": [
+            "579861508#4",
+            "579827755#11",
+            "579827755#12"
+          ],
+          "trajectory_edges": [
+            "579861508#4",
+            ":donanma_joined_9",
+            "579827755#11",
+            ":5678928924_0",
+            "579827755#12"
+          ],
+          "link_index": 7,
+          "entered_signal_s": 88.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 91.0,
+          "arrived_s": 137.0,
+          "waiting_s": 87.0
+        },
+        {
+          "id": "north_straight",
+          "route_edges": [
+            "149630492#9",
+            "579861508#5"
+          ],
+          "trajectory_edges": [
+            "149630492#9",
+            ":donanma_joined_1",
+            ":donanma_joined_10",
+            "579861508#5"
+          ],
+          "link_index": 1,
+          "entered_signal_s": 68.0,
+          "entry_state": "G",
+          "left_first_internal_edge_s": 71.0,
+          "arrived_s": 74.0,
+          "waiting_s": 58.0
+        }
+      ],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Gölcük D-130 trafik talebi ve senaryoları
 
-Bu paket, sekiz tanımlı başlangıç-hedef çifti üzerinde sentetik binek araç talebi üretir. Hacimler belediye ölçümüne dayanmaz. Artışlar zamanlanan kalkış sayısını değiştirir. Kuyruk, seyahat süresi ve fiilen oluşan sıkışıklık WP06’da araçlı doğrulamayla değerlendirilecek.
+Bu paket, sekiz tanımlı başlangıç-hedef çifti üzerinde sentetik binek araç talebi üretir. Hacimler belediye ölçümüne dayanmaz. Artışlar zamanlanan kalkış sayısını değiştirir. Kuyruk, seyahat süresi ve oluşan sıkışıklık seed 42 ile WP06 ve R1’de ölçüldü. [Koşu sonuçları](SIMULATION_VALIDATION.md)
 
 ## Ortak başlangıç ve zaman çizelgesi
 
@@ -22,7 +22,7 @@ Tek binek araç tipi 5 m uzunluk, 2,5 m asgari boşluk, 2,6 m/s² hızlanma, 4,5
 
 ## Rotalar ve OD talebi
 
-Şerit bağlantıları WP04 ağına aittir. `duarouter` rotaları doğrudan bu ağ üzerinden üretir. Güzergâhın doğru kolu takip etmesi için zorunlu ara kenarlar senaryo ayarlarında kayıtlıdır. Yalova yönü rotası üç seçili denetleyiciye uğrar. İzmit yönü, seçili üç denetleyicinin kontrol etmediği karşı taşıt yolunu kullanır. İskele Yolu güney bağlantısındaki kısa şeride araç yerleştirmek yerine yaklaşım doğu yönündeki üst kesimden başlar.
+`duarouter` rotaları güncel SUMO ağı üzerinden üretir. WP06-R1’de Donanma denetleyicisi `donanma_joined` oldu. Dokuz rota dosyasının kenar dizileri ve kalkışları değişmedi. Güzergâhın doğru kolu takip etmesi için zorunlu ara kenarlar senaryo ayarlarında kayıtlıdır. Yalova yönü rotası üç seçili denetleyiciye uğrar. İzmit yönü, seçili üç denetleyicinin kontrol etmediği karşı taşıt yolunu kullanır. İskele Yolu güney bağlantısındaki kısa şeride araç yerleştirmek yerine yaklaşım doğu yönündeki üst kesimden başlar.
 
 | Akış | Başlangıç kenarı | Hedef kenar | Normal araç/saat | Denetleyiciler, geçiş sırasıyla |
 | --- | --- | --- | ---: | --- |
@@ -41,7 +41,7 @@ Tek binek araç tipi 5 m uzunluk, 2,5 m asgari boşluk, 2,6 m/s² hızlanma, 4,5
 | `main_road_surge` | D-130 Yalova yönü `main_west` | 2,5 | 600 → 1.500 araç/saat |
 | `side_road_surge` | Belediye Önü ve Donanma kuzey kollarından D-130’a izinli sağa katılımlar | 3 | Her kolda 120 → 360 araç/saat |
 
-Artış dışındaki pencere ve akışlarda normal kalkışlar birebir korunur. Talep oranları WP06 doğrulamasına kadar geçici varsayımlardır. Kısa İskele Yolu ve Belediye Önü bağlantılarında sıra birikmesi ve araç yerleştirme kapasitesi WP06 doğrulamasının konusudur.
+Artış dışındaki pencere ve akışlarda normal kalkışlar birebir korunur. Talep oranları sentetik varsayımlardır. WP06-R1’de İskele Yolu ve Belediye Önü’ndeki kısa bağlantılardan geçen mevcut araç rotaları tekrar doğrulandı.
 
 ## Beklenen ve üretilen araç sayıları
 
