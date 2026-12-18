@@ -1,0 +1,159 @@
+{
+  "duration_seconds": 1800,
+  "step_seconds": 1,
+  "demand_interval_seconds": 60,
+  "departure_end_seconds": 1620,
+  "random_seeds": [
+    42,
+    123,
+    456
+  ],
+  "route_output_pattern": "simulation/routes/{scenario}-seed{seed}.rou.xml",
+  "sumo_config_pattern": "simulation/scenarios/{scenario}-seed{seed}.sumocfg",
+  "vehicle_type": {
+    "id": "passenger",
+    "vClass": "passenger",
+    "length": 5,
+    "minGap": 2.5,
+    "accel": 2.6,
+    "decel": 4.5,
+    "sigma": 0.5,
+    "maxSpeed": 16.67,
+    "speedFactor": 1,
+    "speedDev": 0
+  },
+  "flows": {
+    "main_west": {
+      "from_edge": "1348494725#0",
+      "to_edge": "579827755#12",
+      "via_edges": [
+        "1348687013",
+        "579827755#1",
+        "579827755#10"
+      ],
+      "required_tls": [
+        "1625834504",
+        "5553356464",
+        "5569156222"
+      ],
+      "normal_vehicles_per_hour": 600
+    },
+    "main_east": {
+      "from_edge": "579861508#0",
+      "to_edge": "1348687015#5",
+      "via_edges": [
+        "114345535#0",
+        "114345535#7",
+        "1348687014"
+      ],
+      "required_tls": [],
+      "normal_vehicles_per_hour": 600
+    },
+    "belediye_entry": {
+      "from_edge": "-579970635#1",
+      "to_edge": "579827755#12",
+      "via_edges": [
+        "-579970635#0",
+        "579827755#2"
+      ],
+      "required_tls": [
+        "5553356464",
+        "5569156222"
+      ],
+      "normal_vehicles_per_hour": 120
+    },
+    "donanma_entry": {
+      "from_edge": "149630492#7",
+      "to_edge": "579827755#12",
+      "via_edges": [
+        "149630492#9",
+        "579827755#11"
+      ],
+      "required_tls": [
+        "5569156222"
+      ],
+      "normal_vehicles_per_hour": 120
+    },
+    "iskele_entry": {
+      "from_edge": "114345535#10",
+      "to_edge": "579827755#12",
+      "via_edges": [
+        "1348494724",
+        "579827755#0"
+      ],
+      "required_tls": [
+        "1625834504",
+        "5553356464",
+        "5569156222"
+      ],
+      "normal_vehicles_per_hour": 60
+    },
+    "iskele_exit": {
+      "from_edge": "1348494725#0",
+      "to_edge": "1348494727",
+      "via_edges": [
+        "1348687013"
+      ],
+      "required_tls": [
+        "1625834504"
+      ],
+      "normal_vehicles_per_hour": 60
+    },
+    "belediye_exit": {
+      "from_edge": "1348494725#0",
+      "to_edge": "579970635#1",
+      "via_edges": [
+        "1348687013",
+        "579827755#1",
+        "579970635#0"
+      ],
+      "required_tls": [
+        "1625834504",
+        "5553356464"
+      ],
+      "normal_vehicles_per_hour": 60
+    },
+    "donanma_exit": {
+      "from_edge": "1348494725#0",
+      "to_edge": "-149630492#7",
+      "via_edges": [
+        "1348687013",
+        "579827755#1",
+        "579827755#10",
+        "-149630492#9"
+      ],
+      "required_tls": [
+        "1625834504",
+        "5553356464",
+        "5569156222"
+      ],
+      "normal_vehicles_per_hour": 60
+    }
+  },
+  "scenarios": {
+    "normal": {
+      "surge": null
+    },
+    "main_road_surge": {
+      "surge": {
+        "flow_ids": [
+          "main_west"
+        ],
+        "begin_seconds": 600,
+        "end_seconds": 1200,
+        "multiplier": 2.5
+      }
+    },
+    "side_road_surge": {
+      "surge": {
+        "flow_ids": [
+          "belediye_entry",
+          "donanma_entry"
+        ],
+        "begin_seconds": 600,
+        "end_seconds": 1200,
+        "multiplier": 3
+      }
+    }
+  }
+}

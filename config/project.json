@@ -75,7 +75,14 @@
         "sumo_traffic_light_id": "5569156222"
       }
     ],
-    "step_seconds": null
+    "step_seconds": 1,
+    "duration_seconds": 1800,
+    "scenario_ids": ["normal", "main_road_surge", "side_road_surge"],
+    "scenario_config": "simulation/scenarios/traffic-demand.json",
+    "random_seeds": [42, 123, 456],
+    "route_output_pattern": "simulation/routes/{scenario}-seed{seed}.rou.xml",
+    "sumo_config_pattern": "simulation/scenarios/{scenario}-seed{seed}.sumocfg",
+    "baseline_additional_file": "simulation/scenarios/fixed-normal.add.xml"
   },
   "streaming": {
     "window_seconds": null
