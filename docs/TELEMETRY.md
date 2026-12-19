@@ -83,11 +83,13 @@ Varlık anahtarı araçta araç kimliği, şeritte kavşak ve şerit kimlikleri,
 | `edge_id`, `lane_id` | Dize | Aracın güncel kenar ve şerit kimlikleri. |
 | `lane_position_m` | Sayı, m | Şerit başlangıcından aracın önüne olan konum, `getLanePosition()`. |
 | `speed_mps` | Sayı, m/sn | `getSpeed()` ile okunan anlık hız. |
-| `acceleration_mps2` | Sayı, m/sn² | `getAcceleration()` ile okunan son adım ivmesi. |
+| `acceleration_mps2` | Sayı veya `null`, m/sn² | `getAcceleration()` ile okunan son adım ivmesi. Ölçüm yoksa `null`. |
 | `waiting_time_s` | Sayı, sn | SUMO'nun mevcut kesintisiz bekleme süresi, `getWaitingTime()`. |
 | `accumulated_waiting_time_s` | Sayı veya `null`, sn | `getAccumulatedWaitingTime()` ile okunan son bellek aralığındaki bekleme toplamı. Ölçüm mevcut değilse `null`. |
 | `distance_traveled_m` | Sayı, m | `getDistance()` ile okunan kat edilen mesafe. |
-| `position_x_m`, `position_y_m` | Sayı, m | `getPosition()` ile okunan SUMO ağ koordinatları. |
+| `position_x_m`, `position_y_m` | Sayı veya `null`, m | `getPosition()` ile okunan SUMO ağ koordinatları. Bir eksenin ölçümü yoksa o alan `null`. |
+
+WP09, bu üç alan için toplayıcı ile doğrulayıcıyı uyumlu hale getirdi. Alan anahtarları zorunlu, ölçüm yoksa değer `null`. Sonlu sayısal WP08 kayıtları ve `schema_version=1` geçerliliğini korur. `event_id` ve `run_id` hesabı değişmedi. İvme veya koordinatların her zaman sayı olacağını varsayan tüketiciler `null` değerini ele almalı. `NaN`, sonsuzluk, yanlış tip ve eksik anahtar reddedilir.
 
 Güncel bekleme, hız 0,1 m/sn'nin altında kaldıkça artar ve araç tekrar hareket edince sıfırlanır. Planlı duruşlar bekleme süresine eklenmez. Birikimli bekleme, `--waiting-time-memory` ile ayarlanan son zaman aralığını kullanır. Mevcut senaryolar SUMO'nun **100 sn** varsayılanını kullanır. [SUMO araç verileri](https://eclipse.dev/sumo/docs/TraCI/Vehicle_Value_Retrieval.html) · [SUMO çalışma ayarları](https://eclipse.dev/sumo/docs/sumo.html)
 

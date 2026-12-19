@@ -18,6 +18,8 @@ WP07 tamamlandı. Python istemcisi SUMO'yu TraCI ile başlatır, adım adım ile
 
 WP08 tamamlandı. Araç, şerit, kavşak ve simülasyon telemetrisi yapılandırılabilir aralıklarla, mevcut SUMO oturumu üzerinden okunuyor. [Telemetri kurulumu, komutlar ve örnek kayıtlar](docs/TELEMETRY.md)
 
+WP09’da Kafka yapılandırması ve üç telemetri alanının `null` düzeltmesi hazırlandı. Yerel Kafka 4.1.2 broker’ında konu, mesaj ve yeniden başlatma testleri geçti. Docker ağı ve volume doğrulaması bekliyor. [Kafka kurulumu ve doğrulama](docs/KAFKA.md)
+
 ## Teknoloji ve mimari
 
 - **OpenStreetMap ve SUMO** gerçek yol geometrisini ve trafik simülasyonunu sağlar.
@@ -57,6 +59,19 @@ python -m services.producer.run_telemetry --scenario normal --seed 42 --max-step
 
 Ek seçenekler arasında `--sample-interval`, `--types` ve isteğe bağlı `--jsonl` bulunur. Kafka yayını, Spark pencere analizi ve adaptif kontrol sonraki iş paketlerinde eklenecek.
 
+## Kafka’yı yerelde çalıştırma
+
+Docker Compose v2 ve etkin Python 3.12 sanal ortamıyla proje kökünden çalıştır.
+
+```bash
+python -m pip install -r infrastructure/kafka/requirements.txt
+docker compose up -d --wait --wait-timeout 150 kafka
+python -m infrastructure.kafka.init_topics
+python -m infrastructure.kafka.smoke_test
+```
+
+[Windows ve Linux komutları ile yeniden başlatma deneyi](docs/KAFKA.md)
+
 ## Planlanan çalıştırma
 
-Temel servisler Docker Compose ile birlikte başlatılacak. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.
+Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

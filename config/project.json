@@ -15,6 +15,13 @@
     "intersection_metrics": "traffic.intersection.metrics",
     "control_events": "traffic.control.events"
   },
+  "kafka": {
+    "topic_settings": {
+      "raw_telemetry": {"partitions": 3, "replication_factor": 1, "retention_ms": 86400000},
+      "intersection_metrics": {"partitions": 3, "replication_factor": 1, "retention_ms": 259200000},
+      "control_events": {"partitions": 1, "replication_factor": 1, "retention_ms": 604800000}
+    }
+  },
   "simulation": {
     "study_area": {
       "country": "Türkiye",

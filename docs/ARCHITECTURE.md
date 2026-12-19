@@ -19,6 +19,10 @@ Bu belge hedef bileşenleri ve veri akışını tanımlar. WP08 ile üretici kat
 
 SUMO çalıştırıcısı simülasyonu ilerletir ve adım bilgilerini salt okunur WP08 toplayıcısına iletir. Toplayıcı yapılandırılmış aralıkta sürümlü kayıtlar üretir. Yerel gösterim komutu bunları sayar ve istendiğinde JSON Lines olarak yazar. [Kayıt sözleşmesi ve doğrulama](TELEMETRY.md)
 
+## Yerel Kafka altyapısı
+
+Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu tanımlar. Host istemcileri `localhost:9092`, gelecekteki Compose servisleri `kafka:29092` üzerinden bağlanır. Üç konu proje yapılandırmasından okunur, eksik olanlar başlangıç komutuyla oluşturulur. Altyapı testi proje konularından ayrı bir deneme konusu kullanır. [Konu ayarları, çalışma ve doğrulama](KAFKA.md)
+
 ## Planlanan uçtan uca veri akışı
 
 1. Üretici SUMO’dan aldığı gözlemleri `traffic.telemetry.raw` topic’ine yayınlar.

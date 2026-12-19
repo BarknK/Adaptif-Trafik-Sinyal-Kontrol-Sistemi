@@ -28,9 +28,9 @@ APPROACH = {"approach_group": "id", "approach_direction": "id", "lane_count": "c
 PAYLOADS = {
     "vehicle": {
         "vehicle_id": "id", "vehicle_type_id": "id", "edge_id": "id", "lane_id": "id",
-        "lane_position_m": "nonnegative", "speed_mps": "nonnegative", "acceleration_mps2": "number",
+        "lane_position_m": "nonnegative", "speed_mps": "nonnegative", "acceleration_mps2": "number?",
         "waiting_time_s": "nonnegative", "accumulated_waiting_time_s": "nonnegative?",
-        "distance_traveled_m": "nonnegative", "position_x_m": "number", "position_y_m": "number",
+        "distance_traveled_m": "nonnegative", "position_x_m": "number?", "position_y_m": "number?",
     },
     "lane": {
         "lane_id": "id", "intersection_id": "id", "edge_id": "id",

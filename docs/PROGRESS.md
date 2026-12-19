@@ -10,7 +10,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP06 — Donanma blokajı R1’de giderildi. Altı tanı, 12 sinyal programı ve üç seed 42 tam süreli sabit zamanlı koşu doğrulandı.
 - [x] WP07 — Python TraCI istemcisi ve komut satırı çalıştırıcısı hazır. Üç seed 42 kısa koşusu, WP06-R1 ile eşleşen 1.800 sn normal koşu ve TraCI bağlantı kapanışı doğrulandı. [Kurulum ve testler](TRACI_INTEGRATION.md)
 - [x] WP08 — Araç, şerit, kavşak ve simülasyon telemetrisi doğrulandı. Üç 120 sn koşusu, iki 960 sn artış senaryosu ve telemetri açık/kapalı eşdeğerliği geçti. [Kayıt sözleşmesi ve testler](TELEMETRY.md)
-- [ ] WP09 — Bekliyor.
+- [ ] WP09 — Kısmen tamamlandı. Telemetri nullable alanları düzeltildi. Doğrudan Kafka 4.1.2 üzerinde üç konu, mesaj gidiş-dönüşü ve yeniden başlatma sonrası okuma doğrulandı. Compose container, ağı ve named volume çalışma doğrulaması bekliyor. [Kafka doğrulaması](KAFKA.md)
 - [ ] WP10 — Bekliyor.
 - [ ] WP11 — Bekliyor.
 - [ ] WP12 — Bekliyor.
