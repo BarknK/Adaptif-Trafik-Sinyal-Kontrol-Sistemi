@@ -14,6 +14,8 @@ Talep oranları, rota üretimi ve kısa SUMO doğrulaması [trafik senaryoları 
 
 WP06 tamamlandı. R1’de Donanma’daki iki araçlı blokaj giderildi. Üç sabit zamanlı senaryo seed 42 ile 1.800 saniye boyunca tekrar doğrulandı. [Tanı, ölçümler ve komutlar](docs/SIMULATION_VALIDATION.md)
 
+WP07 tamamlandı. Python istemcisi SUMO'yu TraCI ile başlatır, adım adım ilerletir ve araç ile trafik ışığı bilgilerini okur. Üç kısa koşu geçti. Tam normal koşu, WP06-R1 ile aynı kalkış ve varış sayılarını verdi. Kafka yayını, akış analizi ve adaptif kontrol henüz geliştirilmedi. [TraCI kurulumu, komutlar ve testler](docs/TRACI_INTEGRATION.md)
+
 ## Teknoloji ve mimari
 
 - **OpenStreetMap ve SUMO** gerçek yol geometrisini ve trafik simülasyonunu sağlar.
@@ -35,6 +37,15 @@ Servis sorumlulukları, önerilen Kafka topic adları ve yapılandırma kurallar
 | `experiments/`, `results/` | Deney tanımları ve sürümlenecek nihai sonuçlar |
 | `scripts/`, `tests/` | Yardımcı komut dosyaları ve doğrulama |
 | `docs/` | Mimari ve [iş paketi takibi](docs/PROGRESS.md) |
+
+## SUMO'yu Python ile çalıştırma
+
+Python 3.12 ve SUMO 1.26.0 kuruluyken sanal ortamı etkinleştir ve proje kökünde aşağıdaki komutları çalıştır.
+
+```bash
+python -m pip install -r services/producer/requirements.txt
+python -m services.producer.run_simulation --scenario normal --seed 42
+```
 
 ## Planlanan çalıştırma
 

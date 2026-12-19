@@ -1,13 +1,13 @@
 # Ön mimari
 
-Bu belge WP01’de önerilen bileşenleri ve veri akışını tanımlar. Servisler ve Kafka topic’leri henüz oluşturulmadı.
+Bu belge hedef bileşenleri ve veri akışını tanımlar. WP07 ile üretici katmanındaki bağımsız Python TraCI istemcisi çalışır durumda. Kafka yayını, akış analizi ve adaptif kontrol henüz geliştirilmedi.
 
 ## Bileşen sorumlulukları
 
 | Bileşen | Önerilen ad | Sorumluluk |
 | --- | --- | --- |
 | SUMO | `sumo` | OpenStreetMap tabanlı yol ağında trafik ve sinyal durumlarını simüle eder. |
-| Python veri üreticisi | `traffic-producer` | Araç ve kavşak gözlemlerini TraCI ile okuyup zaman damgasıyla Kafka’ya yayınlar. |
+| Python veri üreticisi | `traffic-producer` | WP07 istemcisi TraCI oturumunu yönetir ve araç ile kavşak gözlemlerini okur. Kafka yayını sonraki iş paketlerinde eklenecek. |
 | Kafka | `kafka` | Ham gözlemleri, pencere metriklerini ve kontrol olaylarını taşır. |
 | Spark | `spark` | Structured Streaming işini yürütmek için kullanılacak işlem altyapısıdır. |
 | Akış analizi | `traffic-streaming` | Kuyruk uzunluğu, ortalama bekleme süresi, ortalama hız ve doluluğu kısa pencerelerde kavşak bazında hesaplar. |
@@ -22,7 +22,7 @@ Bu belge WP01’de önerilen bileşenleri ve veri akışını tanımlar. Servisl
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
 4. Grafana pencere metriklerini ve kontrol olaylarını ClickHouse’tan okur. Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
 
-Planlanan kontrol kuralları düşük, orta ve yüksek yoğunluğu ayırt eder. WP04’te temel ve alternatif sinyal programları hazırlandı. Eşikler, ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturum yönetimi, olay şemaları ve ClickHouse’a olay yazan bileşen ilgili iş paketlerinde kararlaştırılacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md)
+Planlanan kontrol kuralları düşük, orta ve yüksek yoğunluğu ayırt eder. WP04’te temel ve alternatif sinyal programları hazırlandı. Eşikler, ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
 
 ## Yapılandırma kuralları
 

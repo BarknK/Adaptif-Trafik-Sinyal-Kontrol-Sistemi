@@ -87,7 +87,13 @@
     "random_seeds": [42, 123, 456],
     "route_output_pattern": "simulation/routes/{scenario}-seed{seed}.rou.xml",
     "sumo_config_pattern": "simulation/scenarios/{scenario}-seed{seed}.sumocfg",
-    "baseline_additional_file": "simulation/scenarios/fixed-normal.add.xml"
+    "baseline_additional_file": "simulation/scenarios/fixed-normal.add.xml",
+    "traci_runner": {
+      "default_gui": false,
+      "sumo_executable": null,
+      "sumo_gui_executable": null,
+      "log_level": "WARNING"
+    }
   },
   "streaming": {
     "window_seconds": null
