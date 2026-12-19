@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "sample_interval_s": 1,
+  "event_types": {
+    "vehicle": true,
+    "lane": true,
+    "intersection": true,
+    "simulation": true
+  },
+  "vehicle_scope": "controlled_lanes",
+  "approaches": {
+    "1348687013": {"group": "d130", "direction": "toward_yalova"},
+    "1348494724": {"group": "side_road", "direction": "from_south"},
+    "579827755#1": {"group": "d130", "direction": "toward_yalova"},
+    "-579970635#0": {"group": "side_road", "direction": "from_north"},
+    "579827755#10": {"group": "d130", "direction": "toward_yalova"},
+    "149630492#9": {"group": "side_road", "direction": "from_north"},
+    "579861508#4": {"group": "d130", "direction": "toward_izmit"}
+  }
+}

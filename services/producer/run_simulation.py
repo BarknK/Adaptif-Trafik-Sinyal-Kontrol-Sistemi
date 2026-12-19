@@ -1,10 +1,12 @@
 """Run one existing fixed-time SUMO scenario using TraCI."""
 
 import argparse
+from collections.abc import Callable
+from dataclasses import dataclass
 import logging
 import sys
 
-from .sumo_client import SumoClient, SumoError, TRACI_ERRORS, load_project_config
+from .sumo_client import SimulationInfo, SumoClient, SumoError, TRACI_ERRORS, load_project_config
 
 LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
@@ -17,6 +19,40 @@ def positive_int(value: str) -> int:
     if number < 1:
         raise argparse.ArgumentTypeError("expected a positive integer")
     return number
+
+
+@dataclass(frozen=True)
+class RunResult:
+    start: float
+    end: float
+    steps: int
+    departed: int
+    arrived: int
+    status: str
+
+
+def run_steps(
+    simulation: SumoClient,
+    max_steps: int | None,
+    observe: Callable[[int, SimulationInfo, str], None] | None = None,
+) -> RunResult:
+    start = end = simulation.simulation_time()
+    steps = departed = arrived = 0
+    status = "completed" if simulation.is_complete() else "running"
+    while status == "running":
+        simulation.step()
+        info = simulation.simulation_info()
+        steps += 1
+        end = info.time
+        departed += info.departed_count
+        arrived += info.arrived_count
+        if simulation.is_complete():
+            status = "completed"
+        elif max_steps is not None and steps >= max_steps:
+            status = "step_limit_reached"
+        if observe is not None:
+            observe(steps, info, status)
+    return RunResult(start, end, steps, departed, arrived, status)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,21 +71,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=args.log_level, format="%(levelname)s: %(message)s")
 
-    steps = departed = arrived = 0
     try:
         with SumoClient(config, args.scenario, args.seed, gui=args.gui) as simulation:
             version = simulation.version()
-            start = simulation.simulation_time()
-            while not simulation.is_complete():
-                if args.max_steps is not None and steps >= args.max_steps:
-                    break
-                simulation.step()
-                info = simulation.simulation_info()
-                steps += 1
-                departed += info.departed_count
-                arrived += info.arrived_count
-            end = simulation.simulation_time()
-            status = "completed" if simulation.is_complete() else "step limit reached"
+            result = run_steps(simulation, args.max_steps)
             programs = simulation.target_programs()
     except KeyboardInterrupt:
         print(f"Status: interrupted ({args.scenario}, seed {args.seed})", file=sys.stderr)
@@ -60,10 +85,10 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"Scenario: {args.scenario} (seed {args.seed})")
     print(f"SUMO: {version}")
-    print(f"Simulation time: {start:g} -> {end:g} s ({steps} steps)")
-    print(f"Vehicles: {departed} departed, {arrived} arrived")
+    print(f"Simulation time: {result.start:g} -> {result.end:g} s ({result.steps} steps)")
+    print(f"Vehicles: {result.departed} departed, {result.arrived} arrived")
     print("Target traffic lights: " + ", ".join(f"{tls_id}={program}" for tls_id, program in programs.items()))
-    print(f"Status: {status}")
+    print("Status: " + result.status.replace("_", " "))
     return 0
 
 

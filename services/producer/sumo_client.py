@@ -37,6 +37,8 @@ class ProjectConfig:
     sumo_executable: str | None
     sumo_gui_executable: str | None
     log_level: str
+    network_file: Path
+    step_seconds: float
 
     def scenario_file(self, scenario: str, seed: int) -> Path:
         if scenario not in self.scenario_ids:
@@ -66,6 +68,8 @@ def load_project_config(path: Path = PROJECT_ROOT / "config/project.json") -> Pr
             sumo_executable=runner.get("sumo_executable"),
             sumo_gui_executable=runner.get("sumo_gui_executable"),
             log_level=runner.get("log_level", "WARNING"),
+            network_file=path.parent.parent / simulation["network_file"],
+            step_seconds=simulation["step_seconds"],
         )
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise SumoError(f"Cannot load project configuration {path}: {error}") from error
@@ -134,6 +138,32 @@ class TrafficLightInfo:
     controlled_lanes: tuple[str, ...]
     # Indexed by signal, each with (incoming, outgoing, via) lanes per link.
     controlled_links: tuple[tuple[tuple[str, str, str], ...], ...]
+
+
+@dataclass(frozen=True)
+class VehicleTelemetryInfo(VehicleInfo):
+    type_id: str
+    lane_position: float
+    acceleration: float
+    accumulated_waiting_time: float
+    distance: float
+    position: tuple[float, float]
+    length: float
+
+
+@dataclass(frozen=True)
+class SignalStatus:
+    program_id: str
+    phase_index: int
+    state: str
+    next_switch: float
+
+
+@dataclass(frozen=True)
+class StepEvents:
+    teleport_starts: int
+    teleport_ends: int
+    collisions: int
 
 
 class SumoClient:
@@ -292,4 +322,48 @@ class SumoClient:
             state=traffic_light.getRedYellowGreenState(tls_id),
             controlled_lanes=traffic_light.getControlledLanes(tls_id),
             controlled_links=tuple(tuple(group) for group in traffic_light.getControlledLinks(tls_id)),
+        )
+
+    def vehicle_telemetry_info(self, vehicle_id: str) -> VehicleTelemetryInfo:
+        vehicle = self._session.vehicle
+        basic = self.vehicle_info(vehicle_id)
+        return VehicleTelemetryInfo(
+            speed=basic.speed,
+            edge_id=basic.edge_id,
+            lane_id=basic.lane_id,
+            waiting_time=basic.waiting_time,
+            type_id=vehicle.getTypeID(vehicle_id),
+            lane_position=vehicle.getLanePosition(vehicle_id),
+            acceleration=vehicle.getAcceleration(vehicle_id),
+            accumulated_waiting_time=vehicle.getAccumulatedWaitingTime(vehicle_id),
+            distance=vehicle.getDistance(vehicle_id),
+            position=vehicle.getPosition(vehicle_id),
+            length=vehicle.getLength(vehicle_id),
+        )
+
+    def lane_geometry(self, lane_id: str) -> tuple[str, float]:
+        lane = self._session.lane
+        return lane.getEdgeID(lane_id), lane.getLength(lane_id)
+
+    def lane_vehicle_ids(self, lane_id: str) -> tuple[str, ...]:
+        return self._session.lane.getLastStepVehicleIDs(lane_id)
+
+    def lane_occupancy_ratio(self, lane_id: str) -> float:
+        return self._session.lane.getLastStepOccupancy(lane_id)
+
+    def signal_status(self, tls_id: str) -> SignalStatus:
+        signal = self._session.trafficlight
+        return SignalStatus(
+            program_id=signal.getProgram(tls_id),
+            phase_index=signal.getPhase(tls_id),
+            state=signal.getRedYellowGreenState(tls_id),
+            next_switch=signal.getNextSwitch(tls_id),
+        )
+
+    def step_events(self) -> StepEvents:
+        simulation = self._session.simulation
+        return StepEvents(
+            teleport_starts=simulation.getStartingTeleportNumber(),
+            teleport_ends=simulation.getEndingTeleportNumber(),
+            collisions=len(simulation.getCollisions()),
         )

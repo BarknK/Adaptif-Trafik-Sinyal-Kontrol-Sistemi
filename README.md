@@ -16,6 +16,8 @@ WP06 tamamlandı. R1’de Donanma’daki iki araçlı blokaj giderildi. Üç sab
 
 WP07 tamamlandı. Python istemcisi SUMO'yu TraCI ile başlatır, adım adım ilerletir ve araç ile trafik ışığı bilgilerini okur. Üç kısa koşu geçti. Tam normal koşu, WP06-R1 ile aynı kalkış ve varış sayılarını verdi. Kafka yayını, akış analizi ve adaptif kontrol henüz geliştirilmedi. [TraCI kurulumu, komutlar ve testler](docs/TRACI_INTEGRATION.md)
 
+WP08 tamamlandı. Araç, şerit, kavşak ve simülasyon telemetrisi yapılandırılabilir aralıklarla, mevcut SUMO oturumu üzerinden okunuyor. [Telemetri kurulumu, komutlar ve örnek kayıtlar](docs/TELEMETRY.md)
+
 ## Teknoloji ve mimari
 
 - **OpenStreetMap ve SUMO** gerçek yol geometrisini ve trafik simülasyonunu sağlar.
@@ -46,6 +48,14 @@ Python 3.12 ve SUMO 1.26.0 kuruluyken sanal ortamı etkinleştir ve proje kökü
 python -m pip install -r services/producer/requirements.txt
 python -m services.producer.run_simulation --scenario normal --seed 42
 ```
+
+## Yerel telemetri
+
+```bash
+python -m services.producer.run_telemetry --scenario normal --seed 42 --max-steps 120
+```
+
+Ek seçenekler arasında `--sample-interval`, `--types` ve isteğe bağlı `--jsonl` bulunur. Kafka yayını, Spark pencere analizi ve adaptif kontrol sonraki iş paketlerinde eklenecek.
 
 ## Planlanan çalıştırma
 

@@ -120,3 +120,7 @@ Dört koşuda da `1625834504`, `5553356464` ve `donanma_joined` denetleyicilerin
 ## Sınırlamalar
 
 Çalıştırma ve testler grafik arayüzsüz Linux ortamında doğrulandı. Windows ve SUMO-GUI adımları bu ortamda denenemedi. Kafka yayını, akış analizi ve çalışma anında adaptif sinyal kontrolü henüz geliştirilmedi.
+
+## WP08 telemetri gözlemcisi
+
+`run_simulation.py` içindeki `run_steps()` ortak simülasyon döngüsüdür. WP08 gösterim komutu, bu döngünün adım sonrası gözlemcisi olarak salt okunur toplayıcıyı ekler. İkisi bir TraCI bağlantısını paylaşır. [Telemetri ayarları ve yerel gösterim](TELEMETRY.md)
