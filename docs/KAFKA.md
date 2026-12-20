@@ -92,18 +92,24 @@ docker compose -p yazlab-wp09-check exec -T kafka /opt/kafka/bin/kafka-topics.sh
 docker compose -p yazlab-wp09-check down
 ```
 
-## WP10 için ön yönlendirme
+## WP10 telemetri üreticisi
 
-`traffic.telemetry.raw` konusu mevcut dört WP08 JSON kayıt türünü alacak. Önerilen anahtar, koşuyu, kayıt türünü ve ilgili varlığı taşıyan kompakt bir JSON dizisidir.
+Konuları yukarıdaki komutlarla hazırladıktan sonra proje kökünde çalıştır:
 
-| Kayıt türü | Önerilen anahtar bileşenleri |
-| --- | --- |
-| `vehicle` | `run_id, event_type, vehicle_id` |
-| `lane` | `run_id, event_type, intersection_id, lane_id` |
-| `intersection` | `run_id, event_type, intersection_id` |
-| `simulation` | `run_id, event_type` |
+```bash
+python -m pip install -r services/producer/requirements.txt -r infrastructure/kafka/requirements.txt
+python -m services.producer.run_telemetry --scenario normal --seed 42 --max-steps 120 --sample-interval 5 --kafka --jsonl run.jsonl
+```
 
-Koşu kimliği farklı çalıştırmaları ayırır. Araç, şerit ve kavşak kimlikleri kayıtların bölümlere dağılmasını sağlar. Aynı anahtar, aynı bölümleme düzeninde aynı bölüme yönlenir. Kafka’nın sıralaması bölüm içindedir. Gelecekteki tüketiciler tekrar gönderimleri `event_id` ile ayıklayabilir. Üretim telemetrisi yayını, Spark işleme ve adaptif kontrol sonraki iş paketlerindedir.
+WP10 yalnızca proje yapılandırmasındaki `kafka_topics.raw_telemetry` hedefine (`traffic.telemetry.raw`) yazar. `--kafka` verilmediğinde yerel kullanım sürer. `--jsonl` yeni bir dosya gerektirir. Host için `--bootstrap-servers` veya `KAFKA_BOOTSTRAP_SERVERS`, Compose ağı için `--internal` ve gerekirse `KAFKA_INTERNAL_BOOTSTRAP_SERVERS` kullanılır. Açıkça verilen adres önceliklidir. Kafka proje ayar dosyası `TRAFFIC_CONFIG_PATH` ile seçilebilir.
+
+Her mesajın değeri UTF-8 JSON biçiminde tek bir doğrulanmış [v1 telemetri kaydıdır](TELEMETRY.md). Nullable ölçüler JSON null olarak kalır. Üretici kaynak zamanını yenilemez. WP19 duvar saati gecikmesi için senkronize UTC saatleriyle `produced_at_utc` kullanabilir. `simulation_time_s` simülasyon saniyesidir. Yeniden gönderilen aynı kayıt aynı `event_id` taşır.
+
+UTF-8 anahtarları sırasıyla `vehicle:<vehicle_id>`, `lane:<lane_id>`, `intersection:<intersection_id>` ve `simulation:<run_id>` biçimindedir. Sabit bölüm sayısında aynı anahtar aynı bölüme gider. Kavşak kayıtları koşular arasında da aynı anahtarı kullanır. Eşzamanlı koşuları `run_id` ile ayır. Kafka sıra garantisi bölüm içindedir.
+
+İstemci idempotent gönderim ve tüm eşzamanlı replikaların onayıyla çalışır. Geçici hatalarda teslim süresi mesaj başına 10 saniyedir. Kuyruk en fazla 10.000 mesaj veya 8 MiB tutar. Dolu kuyruğa yer açılması için en fazla 5 saniye beklenir. Kapanışta tek flush için 12 saniye ayrılır. Teslim hatası veya bekleyen mesaj varsa komut başarısız çıkar. Kesilmiş bir koşuda JSONL, brokerın onaylamadığı gözlemleri de içerebilir.
+
+WP10 doğrulamasında Kafka 4.1.2 ve SUMO 1.26.0 ile yukarıdaki koşunun 448 canlı kaydı bağımsız tüketicide JSONL değerleri ve anahtarlarıyla eşleşti (112 araç, 240 şerit, 72 kavşak, 24 simülasyon). Ayrıca dört WP08 örneği yeniden yayımlanıp ayrı ayrı doğrulandı. WP09 Docker kontrolleri açıktır. `command -v docker` sonuç vermedi. En geç WP20 entegrasyonunda Docker bulunan ortamda yukarıdaki host, iç listener ve named volume adımlarını çalıştır.
 
 ## Doğrulama sonuçları
 

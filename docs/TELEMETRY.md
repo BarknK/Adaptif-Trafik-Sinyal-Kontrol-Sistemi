@@ -1,6 +1,6 @@
 # Araç ve kavşak telemetrisi
 
-WP08, mevcut sabit zamanlı SUMO oturumundan araç, şerit, kavşak ve simülasyon kayıtları üretir. Her örnek anlık bir gözlemdir. Kafka yayını, Spark pencere analizi ve adaptif kontrol sonraki iş paketlerindedir.
+WP08, mevcut sabit zamanlı SUMO oturumundan araç, şerit, kavşak ve simülasyon kayıtları üretir. Her örnek anlık bir gözlemdir. WP10 kayıtları isteğe bağlı olarak Kafka’ya gönderir.
 
 | Dosya | Sorumluluk |
 | --- | --- |
@@ -10,7 +10,8 @@ WP08, mevcut sabit zamanlı SUMO oturumundan araç, şerit, kavşak ve simülasy
 | `services/producer/telemetry_schema.py` | Sürüm 1 kayıtlarını oluşturur, doğrular ve tekrar kullanılabilir kayıt kimlikleri verir. |
 | `services/producer/run_telemetry.py` | Senaryoyu seçer, toplayıcıyı bağlar, kısa bir özet ve istenirse yerel JSON Lines dosyası üretir. |
 
-Gelecekte Kafka yayıncısı doğrulanmış kayıtları toplayıcının çıktısından alabilir. Spark, şerit ve araç düzeyindeki örnekleri zamana göre gruplayarak pencere metrikleri hesaplayabilir. Kafka konu yönlendirmesi ve Spark şemaları ilgili iş paketlerine bırakıldı.
+[Kafka yayın sözleşmesi ve çalıştırma komutu](KAFKA.md#wp10-telemetri-üreticisi)
+
 
 ## Yerel kurulum ve çalıştırma
 

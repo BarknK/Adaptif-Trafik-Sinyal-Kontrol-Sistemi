@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from xml.etree.ElementTree import ParseError
 
+from .kafka_publisher import PublishError, open_publisher
 from .run_simulation import positive_int, run_steps
 from .sumo_client import SumoClient, SumoError, TRACI_ERRORS, load_project_config
 from .telemetry_collector import TelemetryCollector, load_telemetry_settings
@@ -29,6 +30,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--types", choices=EVENT_TYPES, nargs="+")
     parser.add_argument("--telemetry", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--jsonl", type=Path, help="Write records to a new local JSON Lines file.")
+    parser.add_argument("--kafka", action="store_true", help="Publish raw telemetry to Kafka.")
+    parser.add_argument("--bootstrap-servers", help="Kafka bootstrap endpoint override.")
+    parser.add_argument("--internal", action="store_true", help="Use the Compose-network endpoint.")
     args = parser.parse_args(argv)
     try:
         settings = load_telemetry_settings(
@@ -43,7 +47,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with SumoClient(project, args.scenario, args.seed, gui=False) as simulation:
             output = args.jsonl.open("x", encoding="utf-8") if args.jsonl else nullcontext()
-            with output as stream:
+            with output as stream, (
+                open_publisher(project.root, args.bootstrap_servers, args.internal)
+                if args.kafka and settings.enabled and settings.event_types else nullcontext()
+            ) as publisher:
                 if settings.enabled and settings.event_types:
                     collector = TelemetryCollector(simulation, project, settings, run)
 
@@ -54,12 +61,16 @@ def main(argv: list[str] | None = None) -> int:
                         for row in records:
                             stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
 
+                    if publisher is not None:
+                        for row in records:
+                            publisher.publish(row)
+
                 result = run_steps(simulation, args.max_steps, observe if collector else None)
             programs = simulation.target_programs()
     except KeyboardInterrupt:
         print("Status: interrupted", file=sys.stderr)
         return 130
-    except (SumoError, OSError, ValueError, ParseError, *TRACI_ERRORS) as error:
+    except (PublishError, SumoError, OSError, ValueError, ParseError, *TRACI_ERRORS) as error:
         print(f"Status: failed ({error})", file=sys.stderr)
         return 1
 

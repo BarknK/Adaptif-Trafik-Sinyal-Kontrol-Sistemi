@@ -57,7 +57,7 @@ python -m services.producer.run_simulation --scenario normal --seed 42
 python -m services.producer.run_telemetry --scenario normal --seed 42 --max-steps 120
 ```
 
-Ek seçenekler arasında `--sample-interval`, `--types` ve isteğe bağlı `--jsonl` bulunur. Kafka yayını, Spark pencere analizi ve adaptif kontrol sonraki iş paketlerinde eklenecek.
+Ek seçenekler arasında `--sample-interval`, `--types` ve isteğe bağlı `--jsonl` bulunur. Kafka yayını için `--kafka` ekle. [Kurulum, broker seçimi ve örnek çalıştırma](docs/KAFKA.md#wp10-telemetri-üreticisi)
 
 ## Kafka’yı yerelde çalıştırma
 
