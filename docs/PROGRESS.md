@@ -12,8 +12,8 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP08 — Araç, şerit, kavşak ve simülasyon telemetrisi doğrulandı. Üç 120 sn koşusu, iki 960 sn artış senaryosu ve telemetri açık/kapalı eşdeğerliği geçti. [Kayıt sözleşmesi ve testler](TELEMETRY.md)
 - [ ] WP09 — Kısmen tamamlandı. Telemetri nullable alanları düzeltildi. Doğrudan Kafka 4.1.2 üzerinde üç konu, mesaj gidiş-dönüşü ve yeniden başlatma sonrası okuma doğrulandı. Compose container, ağı ve named volume çalışma doğrulaması bekliyor. [Kafka doğrulaması](KAFKA.md)
 - [x] WP10 — İsteğe bağlı Python→Kafka yayını tamamlandı. Gerçek brokerdan 448 canlı kayıt ve dört yeniden yayımlanan örnek doğrulandı. [Komutlar ve açık WP09 Docker kontrolleri](KAFKA.md)
-- [ ] WP11 — Bekliyor.
-- [ ] WP12 — Bekliyor.
+- [x] WP11 — Spark Structured Streaming Kafka kaynağı doğrulandı. Canlı 82 kayıt, checkpoint ile dört yeni kayıt ve bozuk JSON hatası sınandı. [Kurulum ve testler](SPARK_INGESTION.md)
+- [x] WP12 — Spark kavşak pencere metriklerini Kafka’ya yazıyor. Beş deterministik ve 33 canlı pencere, geç veri ve checkpoint devamı doğrulandı. [Metrik sözleşmesi ve testler](WINDOW_METRICS.md)
 - [ ] WP13 — Bekliyor.
 - [ ] WP14 — Bekliyor.
 - [ ] WP15 — Bekliyor.

@@ -103,7 +103,8 @@
     }
   },
   "streaming": {
-    "window_seconds": null
+    "window_seconds": 10,
+    "lateness_seconds": 30
   },
   "control": {
     "congestion_levels": ["low", "medium", "high"],

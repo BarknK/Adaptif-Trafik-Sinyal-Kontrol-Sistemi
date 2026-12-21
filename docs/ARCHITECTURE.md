@@ -1,13 +1,13 @@
 # Ön mimari
 
-Bu belge hedef bileşenleri ve veri akışını tanımlar. WP08 ile üretici katmanı, mevcut Python TraCI oturumundan yapılandırılabilir aralıklarla yerel telemetri kayıtları üretiyor. Kafka yayını, Spark pencere analizi ve adaptif kontrol sonraki iş paketlerinde eklenecek.
+Bu belge hedef bileşenleri ve veri akışını tanımlar. WP08 ile üretici katmanı, mevcut Python TraCI oturumundan yapılandırılabilir aralıklarla yerel telemetri kayıtları üretiyor. WP10 bu kayıtları isteğe bağlı olarak Kafka’ya yayımlar. WP11 Spark ile ham telemetriyi okur. WP12 simülasyon zamanına göre kavşak pencerelerini hesaplar. [Pencere sözleşmesi](WINDOW_METRICS.md)
 
 ## Bileşen sorumlulukları
 
 | Bileşen | Önerilen ad | Sorumluluk |
 | --- | --- | --- |
 | SUMO | `sumo` | OpenStreetMap tabanlı yol ağında trafik ve sinyal durumlarını simüle eder. |
-| Python veri üreticisi | `traffic-producer` | TraCI istemcisi SUMO oturumunu yönetir. WP08 toplayıcısı araç, şerit, kavşak ve simülasyon kayıtları üretir. Kafka yayını sonraki iş paketlerinde eklenecek. |
+| Python veri üreticisi | `traffic-producer` | TraCI istemcisi SUMO oturumunu yönetir. WP08 toplayıcısı araç, şerit, kavşak ve simülasyon kayıtları üretir. WP10 isteğe bağlı Kafka yayını sağlar. |
 | Kafka | `kafka` | Ham gözlemleri, pencere metriklerini ve kontrol olaylarını taşır. |
 | Spark | `spark` | Structured Streaming işini yürütmek için kullanılacak işlem altyapısıdır. |
 | Akış analizi | `traffic-streaming` | Kuyruk uzunluğu, ortalama bekleme süresi, ortalama hız ve doluluğu kısa pencerelerde kavşak bazında hesaplar. |
@@ -26,7 +26,7 @@ Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu ta
 ## Planlanan uçtan uca veri akışı
 
 1. Üretici SUMO’dan aldığı gözlemleri `traffic.telemetry.raw` topic’ine yayınlar.
-2. Spark akış işi bu gözlemleri pencerelere alır, hesaplanan göstergeleri `traffic.intersection.metrics` topic’ine yayınlar ve ClickHouse’a kaydeder.
+2. Spark akış işi bu gözlemleri pencerelere alır, hesaplanan göstergeleri `traffic.intersection.metrics` topic’ine yayınlar. ClickHouse’a kayıt sonraki pakette eklenir.
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
 4. Grafana pencere metriklerini ve kontrol olaylarını ClickHouse’tan okur. Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
 

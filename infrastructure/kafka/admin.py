@@ -10,6 +10,8 @@ import time
 from confluent_kafka import KafkaError, KafkaException
 from confluent_kafka.admin import AdminClient, ConfigResource, NewTopic, ResourceType
 
+from .connection import bootstrap_servers
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TOPIC_KEYS = {"raw_telemetry", "intersection_metrics", "control_events"}
 RPC_TIMEOUT_S = 8
@@ -59,14 +61,6 @@ def add_connection_arguments(parser) -> None:
     parser.add_argument("--internal", action="store_true", help="Use the Compose-network bootstrap endpoint.")
     parser.add_argument("--timeout", type=float, default=os.environ.get("KAFKA_READY_TIMEOUT_SECONDS") or "45",
                         help="Readiness deadline in seconds (default: 45).")
-
-
-def bootstrap_servers(explicit: str | None, internal: bool) -> str:
-    if explicit:
-        return explicit
-    if internal:
-        return os.environ.get("KAFKA_INTERNAL_BOOTSTRAP_SERVERS") or f"kafka:{os.environ.get('KAFKA_INTERNAL_PORT') or 29092}"
-    return os.environ.get("KAFKA_BOOTSTRAP_SERVERS") or f"localhost:{os.environ.get('KAFKA_HOST_PORT') or 9092}"
 
 
 def connect_settings(args) -> tuple[dict, tuple[TopicSpec, ...]]:

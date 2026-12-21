@@ -72,6 +72,12 @@ python -m infrastructure.kafka.smoke_test
 
 [Windows ve Linux komutları ile yeniden başlatma deneyi](docs/KAFKA.md)
 
+## Spark ile telemetri okuma
+
+[WP11 kurulumu, Kafka kaynağı ve checkpoint ile yeniden başlatma](docs/SPARK_INGESTION.md)
+
+[WP12 kavşak pencere metrikleri ve Kafka çıktı sözleşmesi](docs/WINDOW_METRICS.md)
+
 ## Planlanan çalıştırma
 
 Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.
