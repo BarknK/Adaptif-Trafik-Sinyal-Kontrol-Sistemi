@@ -15,7 +15,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP11 — Spark Structured Streaming Kafka kaynağı doğrulandı. Canlı 82 kayıt, checkpoint ile dört yeni kayıt ve bozuk JSON hatası sınandı. [Kurulum ve testler](SPARK_INGESTION.md)
 - [x] WP12 — Spark kavşak pencere metriklerini Kafka’ya yazıyor. Beş deterministik ve 33 canlı pencere, geç veri ve checkpoint devamı doğrulandı. [Metrik sözleşmesi ve testler](WINDOW_METRICS.md)
 - [x] WP13 — Yapılandırılabilir yoğunluk sınıflandırması tamamlandı. Gerçek Kafka pencereleri, üç sınıf, eksik ve bozuk veri doğrulandı. [Sınıflandırma sözleşmesi](CONGESTION.md)
-- [ ] WP14 — Bekliyor.
+- [x] WP14 — Ardışık pencerelere dayalı program öneri motoru tamamlandı. Gerçek WP13 çıktısı, kontrollü toparlanma ve bekleme süresi doğrulandı. [Kurallar ve WP15 arayüzü](DECISION_ENGINE.md)
 - [ ] WP15 — Bekliyor.
 - [ ] WP16 — Bekliyor.
 - [ ] WP17 — Bekliyor.

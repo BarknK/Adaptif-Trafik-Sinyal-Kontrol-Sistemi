@@ -89,17 +89,13 @@ def identity_error(row):
     return None
 
 
-def metadata_error(row):
-    fields = (*COUNTS, "first_simulation_step", "last_simulation_step")
-    if any(type(row.get(field)) is not int or row[field] < 0 for field in fields):
+def summary_error(row):
+    if any(type(row.get(field)) is not int or row[field] < 0 for field in COUNTS):
         return "invalid_sample_metadata"
     if not (0 <= row["populated_sample_count"] <= row["sample_count"]
             and row["populated_sample_count"] <= row["vehicle_observation_count"]
             and bool(row["populated_sample_count"]) == bool(row["vehicle_observation_count"])):
         return "inconsistent_sample_counts"
-    step_span = row["last_simulation_step"] - row["first_simulation_step"] + 1
-    if not 1 <= row["sample_count"] <= step_span:
-        return "invalid_sample_extent"
     try:
         first, last = (datetime.fromisoformat(row.get(name)) for name in SOURCE_TIMES)
     except (ValueError, TypeError):
@@ -109,19 +105,43 @@ def metadata_error(row):
     return None
 
 
+def metadata_error(row):
+    issue = summary_error(row)
+    if issue:
+        return issue
+    steps = ("first_simulation_step", "last_simulation_step")
+    if any(type(row.get(field)) is not int or row[field] < 0 for field in steps):
+        return "invalid_sample_metadata"
+    step_span = row["last_simulation_step"] - row["first_simulation_step"] + 1
+    if not 1 <= row["sample_count"] <= step_span:
+        return "invalid_sample_extent"
+    return None
+
+
 def classify_window(record, policy):
     """Classify one metric using a policy returned by load_policy()."""
     row = record if isinstance(record, dict) else {}
-    indicators = {name: row.get(name) if number(row.get(name)) else None for name in INDICATORS}
     output = {"schema_version": 1, "source_metric_id": safe_scalar(row.get("metric_id")),
               **{name: safe_scalar(row.get(name)) for name in (*IDENTITY, *COUNTS, *SOURCE_TIMES)},
-              "indicators": indicators, "congestion_level": None, "disposition": "invalid",
+              "indicators": observed_indicators(row), "congestion_level": None, "disposition": "invalid",
               "reason": {}, "policy": deepcopy(policy)}
     issue = (identity_error(row) or metadata_error(row)) if isinstance(record, dict) else "invalid_metric_object"
     if issue:
         output["reason"] = {"code": issue}
         return output
 
+    output.update(evaluate_indicators(row, policy))
+    return output
+
+
+def observed_indicators(row):
+    return {name: row.get(name) if number(row.get(name)) else None for name in INDICATORS}
+
+
+def evaluate_indicators(row, policy):
+    """Evaluate indicator evidence after validating the window summary."""
+    indicators = observed_indicators(row)
+    output = {"congestion_level": None, "disposition": "invalid"}
     empty = row["vehicle_observation_count"] == 0
     missing = []
     invalid = []

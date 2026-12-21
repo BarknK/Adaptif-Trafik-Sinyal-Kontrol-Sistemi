@@ -32,7 +32,7 @@ Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu ta
 
 WP13 karar katmanında her kapanmış pencereyi düşük, orta veya yüksek yoğunluk olarak değerlendirir. [Eşikler ve sınıflandırma sözleşmesi](CONGESTION.md)
 
-WP04’te temel ve alternatif sinyal programları hazırlandı. Ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
+WP04’te temel ve alternatif sinyal programları hazırlandı. WP14 ardışık pencereler, toparlanma ve minimum aralık üzerinden program önerir. Çalışma anında program uygulama sonraki pakettedir. [Öneri motoru](DECISION_ENGINE.md) TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
 
 ## Yapılandırma kuralları
 

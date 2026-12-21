@@ -115,7 +115,9 @@
       "mean_speed_mps": {"medium": 8, "high": 4},
       "mean_occupancy_pct": {"medium": 20, "high": 40}
     },
-    "consecutive_high_windows": null,
+    "consecutive_high_windows": 3,
+    "recovery_windows": 2,
+    "min_control_interval_seconds": 30,
     "signal_plans": {
       "file": "simulation/network/traffic-lights.add.xml",
       "baseline_program": "fixed_normal",
