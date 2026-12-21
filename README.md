@@ -78,6 +78,10 @@ python -m infrastructure.kafka.smoke_test
 
 [WP12 kavşak pencere metrikleri ve Kafka çıktı sözleşmesi](docs/WINDOW_METRICS.md)
 
+## Kavşak yoğunluğunu sınıflandırma
+
+[WP13 eşikleri, sınıflandırma sözleşmesi ve Kafka okuma komutu](docs/CONGESTION.md)
+
 ## Planlanan çalıştırma
 
 Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

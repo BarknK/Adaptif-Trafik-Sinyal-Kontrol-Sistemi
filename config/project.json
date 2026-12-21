@@ -108,7 +108,13 @@
   },
   "control": {
     "congestion_levels": ["low", "medium", "high"],
-    "thresholds": null,
+    "thresholds": {
+      "min_samples": 2,
+      "mean_queue_length_m": {"medium": 35, "high": 80},
+      "mean_waiting_time_s": {"medium": 15, "high": 35},
+      "mean_speed_mps": {"medium": 8, "high": 4},
+      "mean_occupancy_pct": {"medium": 20, "high": 40}
+    },
     "consecutive_high_windows": null,
     "signal_plans": {
       "file": "simulation/network/traffic-lights.add.xml",

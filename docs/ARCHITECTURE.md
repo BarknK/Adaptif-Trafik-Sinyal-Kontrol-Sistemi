@@ -30,7 +30,9 @@ Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu ta
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
 4. Grafana pencere metriklerini ve kontrol olaylarını ClickHouse’tan okur. Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
 
-Planlanan kontrol kuralları düşük, orta ve yüksek yoğunluğu ayırt eder. WP04’te temel ve alternatif sinyal programları hazırlandı. Eşikler, ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
+WP13 karar katmanında her kapanmış pencereyi düşük, orta veya yüksek yoğunluk olarak değerlendirir. [Eşikler ve sınıflandırma sözleşmesi](CONGESTION.md)
+
+WP04’te temel ve alternatif sinyal programları hazırlandı. Ardışık pencere sayısı, histerezis, minimum kontrol aralığı ve çalışma anında program değiştirme mantığı bekliyor. TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
 
 ## Yapılandırma kuralları
 
