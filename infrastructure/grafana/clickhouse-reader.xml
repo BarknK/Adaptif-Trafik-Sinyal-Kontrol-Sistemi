@@ -1,0 +1,33 @@
+<clickhouse>
+    <access_control_improvements>
+        <settings_constraints_replace_previous>true</settings_constraints_replace_previous>
+    </access_control_improvements>
+    <profiles>
+        <grafana_reader>
+            <readonly>1</readonly>
+            <max_execution_time>10</max_execution_time>
+            <constraints>
+                <max_execution_time>
+                    <min>1</min>
+                    <max>30</max>
+                    <changeable_in_readonly/>
+                </max_execution_time>
+            </constraints>
+        </grafana_reader>
+    </profiles>
+    <users>
+        <grafana_reader>
+            <password_sha256_hex from_env="GRAFANA_CLICKHOUSE_PASSWORD_SHA256"/>
+            <networks><ip>127.0.0.1</ip></networks>
+            <profile>grafana_reader</profile>
+            <quota>default</quota>
+            <grants>
+                <query>GRANT SELECT ON traffic_analytics.intersection_metrics_unique</query>
+                <query>GRANT SELECT ON traffic_analytics.control_events_unique</query>
+                <!-- WP16 normal views execute with the reader's permissions. -->
+                <query>GRANT SELECT ON traffic_analytics.intersection_metrics</query>
+                <query>GRANT SELECT ON traffic_analytics.control_events</query>
+            </grants>
+        </grafana_reader>
+    </users>
+</clickhouse>

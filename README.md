@@ -92,6 +92,14 @@ python -m infrastructure.kafka.smoke_test
 
 [WP16 kurulumu, Kafka aktarımı ve analiz sorguları](docs/CLICKHOUSE.md)
 
+## Grafana veri kaynağı
+
+[WP17 Grafana kurulumu, salt okunur erişim ve örnek sorgular](docs/GRAFANA_DATASOURCE.md)
+
+## Gölcük D-130 trafik panosu
+
+[WP18 pano kullanımı, filtreler ve doğrulama](docs/GRAFANA_DASHBOARD.md)
+
 ## Planlanan çalıştırma
 
 Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

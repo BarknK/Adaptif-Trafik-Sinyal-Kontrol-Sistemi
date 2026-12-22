@@ -1,0 +1,52 @@
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+GRAFANA = ROOT / "infrastructure/grafana"
+
+
+class GrafanaDashboardTests(unittest.TestCase):
+    def setUp(self):
+        self.dashboard = json.loads((GRAFANA / "dashboards/golcuk-d130.json").read_text(encoding="utf-8"))
+
+    def test_stable_panel_ids_and_datasource(self):
+        panels = self.dashboard["panels"]
+        self.assertEqual(self.dashboard["uid"], "golcuk-d130-traffic")
+        self.assertEqual([p["id"] for p in panels], [1, 2, 3, 4, 5, 6])
+        self.assertEqual(self.dashboard["timezone"], "utc")
+        for panel in panels:
+            with self.subTest(panel=panel["id"]):
+                self.assertEqual(panel["datasource"]["uid"], "traffic-clickhouse")
+                for target in panel["targets"]:
+                    self.assertEqual(target["datasource"]["uid"], "traffic-clickhouse")
+                    sql = target["rawSql"]
+                    self.assertIn("toUUIDOrNull(${run_id:sqlstring})", sql)
+                    self.assertIn("IN (${intersection:sqlstring})", sql)
+                    self.assertIn("$__timeFilter_ms(", sql)
+
+    def test_intersection_options_match_the_simulation(self):
+        config = json.loads((ROOT / "config/project.json").read_text(encoding="utf-8"))
+        run, intersection = self.dashboard["templating"]["list"]
+        self.assertFalse(run["multi"])
+        self.assertFalse(run["includeAll"])
+        self.assertFalse(run["allowCustomValue"])
+        self.assertTrue(run["skipUrlSync"])
+        self.assertEqual([x["value"] for x in intersection["options"]], config["simulation"]["intersection_ids"])
+        self.assertEqual(intersection["current"]["value"], ["$__all"])
+        self.assertTrue(intersection["skipUrlSync"])
+
+    def test_verified_program_and_nullable_metrics_are_distinct(self):
+        overview, queue, waiting, speed, occupancy, timeline = self.dashboard["panels"]
+        overview_sql = overview["targets"][0]["rawSql"]
+        self.assertIn("status = 'applied' AND applied_at_utc <= $__toTime_ms", overview_sql)
+        self.assertIn("'Doğrulanmadı'", overview_sql)
+        self.assertNotIn("'fixed_normal'", overview_sql)
+        for panel in (queue, waiting, speed, occupancy):
+            self.assertFalse(panel["fieldConfig"]["defaults"]["custom"]["spanNulls"])
+            self.assertIn("FROM intersection_metrics_unique", panel["targets"][0]["rawSql"])
+            self.assertNotIn("coalesce", panel["targets"][0]["rawSql"].lower())
+        event_sql = timeline["targets"][0]["rawSql"]
+        self.assertIn("FROM control_events_unique", event_sql)
+        for label in ("Uygulandı", "Önerildi", "Başarısız"):
+            self.assertIn(label, event_sql)

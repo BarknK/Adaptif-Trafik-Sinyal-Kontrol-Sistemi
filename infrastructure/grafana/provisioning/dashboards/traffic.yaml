@@ -1,0 +1,12 @@
+apiVersion: 1
+providers:
+  - name: golcuk-traffic
+    orgId: 1
+    folder: Trafik İzleme
+    folderUid: traffic-monitoring
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: $GRAFANA_TRAFFIC_DASHBOARDS_PATH

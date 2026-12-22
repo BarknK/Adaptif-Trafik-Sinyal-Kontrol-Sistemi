@@ -18,8 +18,8 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP14 — Ardışık pencerelere dayalı program öneri motoru tamamlandı. Gerçek WP13 çıktısı, kontrollü toparlanma ve bekleme süresi doğrulandı. [Kurallar ve WP15 arayüzü](DECISION_ENGINE.md)
 - [x] WP15 — TraCI program uygulaması tamamlandı. Altı kontrollü ve üç canlı program değişikliği, Kafka olayları ve sabit zamanlı koşu doğrulandı. [Kurulum ve faz izleri](ADAPTIVE_ACTUATION.md)
 - [x] WP16 — Kafka pencere metrikleri ve kontrol olayları ClickHouse’a aktarılıyor. 39 pencere, 38 olay, null alanlar, yeniden başlatma ve yeniden teslim doğrulandı. [Kurulum ve SQL](CLICKHOUSE.md)
-- [ ] WP17 — Bekliyor.
-- [ ] WP18 — Bekliyor.
+- [x] WP17 — Grafana veri kaynağı kuruldu. Provisioning API ve gerçek ClickHouse sorguları doğrulandı. Eklenti sağlık/sorgu kontrolü Unix soketi destekleyen ortamda açık. [Kurulum ve kontrol](GRAFANA_DATASOURCE.md)
+- [x] WP18 — Üç kavşak için altı Grafana paneli eklendi. Pano provisioning’i ve gerçek ClickHouse SQL’i doğrulandı. Grafana eklentisi üzerinden görsel kontrol açık. [Pano ve testler](GRAFANA_DASHBOARD.md)
 - [ ] WP19 — Bekliyor.
 - [ ] WP20 — Bekliyor.
 - [ ] WP21 — Bekliyor.
