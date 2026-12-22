@@ -37,7 +37,9 @@ class Publisher:
             raise PublishError(f"Kafka delivery failed: {self.error}")
 
     def publish(self, row):
-        key, value = encode_record(row)
+        self.publish_bytes(*encode_record(row))
+
+    def publish_bytes(self, key, value):
         deadline = monotonic() + 5
         self.client.poll(0)
         while True:
@@ -62,7 +64,6 @@ class Publisher:
 
 def open_publisher(root, explicit, internal):
     try:
-        from confluent_kafka import Producer
         from infrastructure.kafka.admin import bootstrap_servers
     except ImportError as error:
         raise PublishError("Install infrastructure/kafka/requirements.txt for --kafka") from error
@@ -73,8 +74,16 @@ def open_publisher(root, explicit, internal):
         raise PublishError(f"Missing raw telemetry topic in {path}") from error
     if topic != "traffic.telemetry.raw":
         raise PublishError(f"Unexpected raw telemetry topic in {path}")
+    return open_topic_publisher(bootstrap_servers(explicit, internal), topic)
+
+
+def open_topic_publisher(brokers, topic):
+    try:
+        from confluent_kafka import Producer
+    except ImportError as error:
+        raise PublishError("Install infrastructure/kafka/requirements.txt for Kafka output") from error
     return Publisher(Producer({
-        "bootstrap.servers": bootstrap_servers(explicit, internal),
+        "bootstrap.servers": brokers,
         "enable.idempotence": True, "acks": "all", "delivery.timeout.ms": 10000,
         "queue.buffering.max.messages": 10000, "queue.buffering.max.kbytes": 8192,
         "allow.auto.create.topics": False,

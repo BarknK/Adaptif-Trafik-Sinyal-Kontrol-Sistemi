@@ -169,7 +169,9 @@ class StepEvents:
 class SumoClient:
     """Use as a context manager, or pair start() with close() in a finally block."""
 
-    def __init__(self, config: ProjectConfig, scenario: str, seed: int, *, gui: bool | None = None):
+    def __init__(self, config: ProjectConfig, scenario: str, seed: int, *, gui: bool | None = None,
+                 additional_files: tuple[Path, ...] = ()):
+        self._additional_files = additional_files
         self.config_file = config.scenario_file(scenario, seed)
         self.target_traffic_lights = config.target_traffic_lights
         self.baseline_program = config.baseline_program
@@ -206,6 +208,8 @@ class SumoClient:
             executable, "-c", str(self.config_file), "--remote-port", str(port),
             "--no-step-log", "true", "--duration-log.disable", "true",
         ]
+        if self._additional_files:
+            command.extend(("--additional-files", ",".join(str(path) for path in self._additional_files)))
         if self.gui:
             command.append("--start")
 
@@ -359,6 +363,12 @@ class SumoClient:
             state=signal.getRedYellowGreenState(tls_id),
             next_switch=signal.getNextSwitch(tls_id),
         )
+
+    def signal_program_logics(self, tls_id: str):
+        return self._session.trafficlight.getAllProgramLogics(tls_id)
+
+    def set_signal_program(self, tls_id: str, program_id: str) -> None:
+        self._session.trafficlight.setProgram(tls_id, program_id)
 
     def step_events(self) -> StepEvents:
         simulation = self._session.simulation

@@ -16,8 +16,8 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP12 — Spark kavşak pencere metriklerini Kafka’ya yazıyor. Beş deterministik ve 33 canlı pencere, geç veri ve checkpoint devamı doğrulandı. [Metrik sözleşmesi ve testler](WINDOW_METRICS.md)
 - [x] WP13 — Yapılandırılabilir yoğunluk sınıflandırması tamamlandı. Gerçek Kafka pencereleri, üç sınıf, eksik ve bozuk veri doğrulandı. [Sınıflandırma sözleşmesi](CONGESTION.md)
 - [x] WP14 — Ardışık pencerelere dayalı program öneri motoru tamamlandı. Gerçek WP13 çıktısı, kontrollü toparlanma ve bekleme süresi doğrulandı. [Kurallar ve WP15 arayüzü](DECISION_ENGINE.md)
-- [ ] WP15 — Bekliyor.
-- [ ] WP16 — Bekliyor.
+- [x] WP15 — TraCI program uygulaması tamamlandı. Altı kontrollü ve üç canlı program değişikliği, Kafka olayları ve sabit zamanlı koşu doğrulandı. [Kurulum ve faz izleri](ADAPTIVE_ACTUATION.md)
+- [x] WP16 — Kafka pencere metrikleri ve kontrol olayları ClickHouse’a aktarılıyor. 39 pencere, 38 olay, null alanlar, yeniden başlatma ve yeniden teslim doğrulandı. [Kurulum ve SQL](CLICKHOUSE.md)
 - [ ] WP17 — Bekliyor.
 - [ ] WP18 — Bekliyor.
 - [ ] WP19 — Bekliyor.

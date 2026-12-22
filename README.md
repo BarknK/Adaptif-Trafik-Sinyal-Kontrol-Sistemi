@@ -84,6 +84,14 @@ python -m infrastructure.kafka.smoke_test
 
 [WP14 program önerileri, çevrimdışı çalıştırma ve WP15 arayüzü](docs/DECISION_ENGINE.md)
 
+## Adaptif SUMO koşusu
+
+[WP15 canlı döngü, güvenli uygulama ve geçiş izleri](docs/ADAPTIVE_ACTUATION.md)
+
+## ClickHouse analitik depolama
+
+[WP16 kurulumu, Kafka aktarımı ve analiz sorguları](docs/CLICKHOUSE.md)
+
 ## Planlanan çalıştırma
 
 Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

@@ -118,6 +118,11 @@
     "consecutive_high_windows": 3,
     "recovery_windows": 2,
     "min_control_interval_seconds": 30,
+    "actuation": {
+      "max_metric_age_seconds": 45,
+      "request_ttl_seconds": 120,
+      "max_records_per_step": 256
+    },
     "signal_plans": {
       "file": "simulation/network/traffic-lights.add.xml",
       "baseline_program": "fixed_normal",

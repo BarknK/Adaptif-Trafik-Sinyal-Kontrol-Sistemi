@@ -26,13 +26,13 @@ Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu ta
 ## Planlanan uçtan uca veri akışı
 
 1. Üretici SUMO’dan aldığı gözlemleri `traffic.telemetry.raw` topic’ine yayınlar.
-2. Spark akış işi bu gözlemleri pencerelere alır, hesaplanan göstergeleri `traffic.intersection.metrics` topic’ine yayınlar. ClickHouse’a kayıt sonraki pakette eklenir.
+2. Spark akış işi bu gözlemleri pencerelere alır, hesaplanan göstergeleri `traffic.intersection.metrics` topic’ine yayınlar. WP16 Kafka’dan kapanmış pencereleri okuyup ClickHouse’a aktarır. [Analitik depolama](CLICKHOUSE.md)
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
 4. Grafana pencere metriklerini ve kontrol olaylarını ClickHouse’tan okur. Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
 
 WP13 karar katmanında her kapanmış pencereyi düşük, orta veya yüksek yoğunluk olarak değerlendirir. [Eşikler ve sınıflandırma sözleşmesi](CONGESTION.md)
 
-WP04’te temel ve alternatif sinyal programları hazırlandı. WP14 ardışık pencereler, toparlanma ve minimum aralık üzerinden program önerir. Çalışma anında program uygulama sonraki pakettedir. [Öneri motoru](DECISION_ENGINE.md) TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. Olay şemaları ve ClickHouse’a olay yazan bileşen sonraki iş paketlerinde tanımlanacak. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
+WP04’te temel ve alternatif sinyal programları hazırlandı. WP14 ardışık pencereler, toparlanma ve minimum aralık üzerinden program önerir. WP15 programı güvenli çevrim sınırında TraCI üzerinden doğrulayarak uygular. [Öneri motoru](DECISION_ENGINE.md) · [Uygulama ve olay kaydı](ADAPTIVE_ACTUATION.md) TraCI oturumunu WP07 istemcisi yönetir. Senaryo ayarları mevcut sabit zaman planını yükler ve istemci ilk adımdan önce doğrular. WP16, WP15 kontrol olaylarını ve kaynak zamanlarını ClickHouse’ta saklar. [Trafik ışığı programları](TRAFFIC_LIGHTS.md) · [TraCI entegrasyonu](TRACI_INTEGRATION.md)
 
 ## Yapılandırma kuralları
 
