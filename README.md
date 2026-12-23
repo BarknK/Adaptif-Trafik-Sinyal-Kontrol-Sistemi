@@ -100,6 +100,10 @@ python -m infrastructure.kafka.smoke_test
 
 [WP18 pano kullanımı, filtreler ve doğrulama](docs/GRAFANA_DASHBOARD.md)
 
+## Gecikme ve akış ölçümü
+
+[WP19 ölçüm komutu, süreklilik ve rapor sözleşmesi](docs/PIPELINE_MEASUREMENT.md)
+
 ## Planlanan çalıştırma
 
 Temel servisler tamamlandığında mevcut Kafka Compose dosyasına eklenecek. Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

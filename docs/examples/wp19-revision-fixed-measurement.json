@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "run_id": "b20359c3-0413-49d6-90b0-4f7f0b15953c",
+  "control_mode": "fixed_time",
+  "scenario_id": "normal",
+  "seed": 42,
+  "observation": {
+    "from_utc": "2026-12-19T15:54:25.233475+00:00",
+    "to_utc": "2026-12-19T15:55:01.575296+00:00",
+    "wall_seconds": 36.341821,
+    "first_step": 1,
+    "last_step": 145,
+    "sample_every_steps": 5,
+    "include_final_step": true
+  },
+  "rates": {
+    "raw": {
+      "records": 585,
+      "records_per_wall_second": 16.097157046698346
+    },
+    "metrics": {
+      "records": 42,
+      "records_per_wall_second": 1.155693326429625
+    },
+    "control": {
+      "records": 0,
+      "records_per_wall_second": 0.0
+    }
+  },
+  "raw_by_type": {
+    "lane": 290,
+    "simulation": 29,
+    "vehicle": 179,
+    "intersection": 87
+  },
+  "control_by_status": {},
+  "non_applied_control_records": 0,
+  "published_metric_ids_without_matched_verified_application": 42,
+  "continuity": {
+    "1625834504": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    },
+    "5553356464": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    },
+    "donanma_joined": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    }
+  },
+  "latency_s": {
+    "max_accepted_earliest_elapsed_s": 120,
+    "from_earliest": {
+      "n": 0,
+      "min": null,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "from_newest": {
+      "n": 0,
+      "min": null,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "by_disposition": {},
+    "events": []
+  },
+  "diagnostics": {
+    "raw": {},
+    "metrics": {},
+    "control": {}
+  },
+  "conflicting_record_ids": [],
+  "raw_reconciliation": {
+    "matches": true,
+    "source_records": 585,
+    "valid_kafka_records": 585,
+    "matched": 585,
+    "missing": 0,
+    "unexpected": 0,
+    "different_payload": 0,
+    "invalid_expected": 0,
+    "conflicting_ids_in_capture": 0,
+    "first_ids": {
+      "missing": [],
+      "unexpected": [],
+      "different_payload": [],
+      "invalid_expected": [],
+      "conflicting": []
+    }
+  },
+  "window_publication_latency_s": {
+    "latest_sample_to_metric_kafka_timestamp": {
+      "n": 42,
+      "min": 18.422782,
+      "mean": 18.781336928571427,
+      "p50": 18.799241,
+      "p95": 19.053535,
+      "max": 19.079844
+    },
+    "excluded": {}
+  }
+}

@@ -20,7 +20,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP16 — Kafka pencere metrikleri ve kontrol olayları ClickHouse’a aktarılıyor. 39 pencere, 38 olay, null alanlar, yeniden başlatma ve yeniden teslim doğrulandı. [Kurulum ve SQL](CLICKHOUSE.md)
 - [x] WP17 — Grafana veri kaynağı kuruldu. Provisioning API ve gerçek ClickHouse sorguları doğrulandı. Eklenti sağlık/sorgu kontrolü Unix soketi destekleyen ortamda açık. [Kurulum ve kontrol](GRAFANA_DATASOURCE.md)
 - [x] WP18 — Üç kavşak için altı Grafana paneli eklendi. Pano provisioning’i ve gerçek ClickHouse SQL’i doğrulandı. Grafana eklentisi üzerinden görsel kontrol açık. [Pano ve testler](GRAFANA_DASHBOARD.md)
-- [ ] WP19 — Bekliyor.
+- [x] WP19 — Özgün gecikme raporu korundu. Ham olay mutabakatı, pencere yayım gecikmesi ve sabit koşu pano denetimi eklendi. Docker ve Grafana eklenti çalıştırması açık. [Ölçüm ve kanıt](PIPELINE_MEASUREMENT.md)
 - [ ] WP20 — Bekliyor.
 - [ ] WP21 — Bekliyor.
 - [ ] WP22 — Bekliyor.

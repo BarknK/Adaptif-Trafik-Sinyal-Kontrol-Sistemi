@@ -74,6 +74,8 @@ python -m infrastructure.grafana.smoke \
   --intersection 1625834504 --intersection 5553356464 --intersection donanma_joined
 ```
 
+Sabit veya uygulama olayı oluşmayan bir koşuyu sınarken aynı komuta `--expect-no-applied` ekle. Veri kaynağı sağlığı ve pencere sorgusu bu modda da zorunludur. Uygulanmış olay sorgusu çalıştırılır ve sıfır satır beklenir. Varsayılan kontrol adaptif örnekte en az bir uygulama satırı bekler.
+
 ## Doğrulama sonuçları
 
 - Grafana OSS 13.4.0 ve resmî ClickHouse eklentisi 4.25.0 bağımsız Linux paketlerinden başlatıldı. Grafana `/api/health` yanıt verdi. Veri kaynağı sorgu API’sinden ayrı olarak provisioning API’sinde UID, native port, veritabanı adı, düzenleme kilidi ve şifreli parola alanı doğrulandı.

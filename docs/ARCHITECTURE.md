@@ -28,7 +28,7 @@ Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu ta
 1. Üretici SUMO’dan aldığı gözlemleri `traffic.telemetry.raw` topic’ine yayınlar.
 2. Spark akış işi bu gözlemleri pencerelere alır, hesaplanan göstergeleri `traffic.intersection.metrics` topic’ine yayınlar. WP16 Kafka’dan kapanmış pencereleri okuyup ClickHouse’a aktarır. [Analitik depolama](CLICKHOUSE.md)
 3. Ayrı karar servisi pencere metriklerini tüketir ve gerekli plan değişikliğini TraCI üzerinden SUMO’da uygular. Uygulama olayları `traffic.control.events` topic’i üzerinden ClickHouse’a aktarılır.
-4. WP17 Grafana için tekil ClickHouse görünümlerine salt okunur veri kaynağı tanımlar. [Grafana veri kaynağı](GRAFANA_DATASOURCE.md) WP18 üç kavşağın gözlemlerini ve kontrol olaylarını panoda gösterir. [Trafik panosu](GRAFANA_DASHBOARD.md) Uçtan uca gecikme, SUMO gözleminin üretilmesi ile o gözleme dayanan kararın fiilen uygulanması arasında ölçülür.
+4. WP17 Grafana için tekil ClickHouse görünümlerine salt okunur veri kaynağı tanımlar. [Grafana veri kaynağı](GRAFANA_DATASOURCE.md) WP18 üç kavşağın gözlemlerini ve kontrol olaylarını panoda gösterir. [Trafik panosu](GRAFANA_DASHBOARD.md) WP19, kaynak SUMO gözlemi ile doğrulanmış TraCI uygulaması arasındaki duvar saati farkını ve akış çıktı hızlarını raporlar. [Ölçüm](PIPELINE_MEASUREMENT.md)
 
 WP13 karar katmanında her kapanmış pencereyi düşük, orta veya yüksek yoğunluk olarak değerlendirir. [Eşikler ve sınıflandırma sözleşmesi](CONGESTION.md)
 
