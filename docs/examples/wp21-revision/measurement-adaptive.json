@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "run_id": "fe6d1274-bf44-42bf-9e0e-a0f308e221e2",
+  "control_mode": "adaptive",
+  "scenario_id": "normal",
+  "seed": 42,
+  "observation": {
+    "from_utc": "2026-12-19T16:06:39.006789+00:00",
+    "to_utc": "2026-12-19T16:09:30.833396+00:00",
+    "wall_seconds": 171.826607,
+    "first_step": 1,
+    "last_step": 145,
+    "sample_every_steps": 5,
+    "include_final_step": false
+  },
+  "rates": {
+    "raw": {
+      "records": 592,
+      "records_per_wall_second": 3.4453337020150787
+    },
+    "metrics": {
+      "records": 42,
+      "records_per_wall_second": 0.2444324585889076
+    },
+    "control": {
+      "records": 38,
+      "records_per_wall_second": 0.22115317681853544
+    }
+  },
+  "raw_by_type": {
+    "lane": 290,
+    "simulation": 29,
+    "vehicle": 186,
+    "intersection": 87
+  },
+  "control_by_status": {
+    "proposed": 8,
+    "refreshed": 18,
+    "declined": 5,
+    "applying": 3,
+    "applied": 3,
+    "finished": 1
+  },
+  "non_applied_control_records": 35,
+  "published_metric_ids_without_matched_verified_application": 39,
+  "continuity": {
+    "1625834504": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    },
+    "5553356464": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    },
+    "donanma_joined": {
+      "expected_samples": 29,
+      "observed_samples": 29,
+      "missing_samples": 0,
+      "coverage_fraction": 1.0,
+      "missing_steps_first_50": [],
+      "longest_missing_streak": 0,
+      "off_schedule_samples": 0,
+      "finalized_metric_records": 14
+    }
+  },
+  "latency_s": {
+    "max_accepted_earliest_elapsed_s": 120,
+    "from_earliest": {
+      "n": 3,
+      "min": 10.595157,
+      "mean": 11.610422333333332,
+      "p50": 10.596829,
+      "p95": 13.639281,
+      "max": 13.639281
+    },
+    "from_newest": {
+      "n": 3,
+      "min": 8.078833,
+      "mean": 9.093282333333333,
+      "p50": 8.080505,
+      "p95": 11.120509,
+      "max": 11.120509
+    },
+    "by_disposition": {
+      "measured": 3
+    },
+    "events": [
+      {
+        "event_id": "8b9eb0c2-5faf-5e1b-8343-f75c25dbfd29",
+        "metric_id": "a59948300591b3769330b6ba5a0aa58f49b401ab186e53c4133f4379589d602a",
+        "intersection_id": "1625834504",
+        "verified_applied_at_utc": "2026-12-19T16:09:00.819435+00:00",
+        "earliest_sample_utc": "2026-12-19T16:08:50.224278+00:00",
+        "newest_sample_utc": "2026-12-19T16:08:52.740602+00:00",
+        "window_end_s": 80,
+        "applied_simulation_time_s": 91.0,
+        "earliest_elapsed_s": 10.595157,
+        "newest_elapsed_s": 8.078833,
+        "disposition": "measured"
+      },
+      {
+        "event_id": "a7323a0e-b83c-525d-8d49-a264d777a8d3",
+        "metric_id": "4d0c1f36ddd126512396e4324d67058e550be4d59ade3e673ec41b7cd8978c37",
+        "intersection_id": "5553356464",
+        "verified_applied_at_utc": "2026-12-19T16:09:00.821107+00:00",
+        "earliest_sample_utc": "2026-12-19T16:08:50.224278+00:00",
+        "newest_sample_utc": "2026-12-19T16:08:52.740602+00:00",
+        "window_end_s": 80,
+        "applied_simulation_time_s": 91.0,
+        "earliest_elapsed_s": 10.596829,
+        "newest_elapsed_s": 8.080505,
+        "disposition": "measured"
+      },
+      {
+        "event_id": "1b893bb3-5ed0-5229-b26d-e9894888e8b2",
+        "metric_id": "41729004c5f919ab1c88e53e5b6c79c9fe5f5f691b306367eec3433b572cb3b1",
+        "intersection_id": "donanma_joined",
+        "verified_applied_at_utc": "2026-12-19T16:09:08.902196+00:00",
+        "earliest_sample_utc": "2026-12-19T16:08:55.262915+00:00",
+        "newest_sample_utc": "2026-12-19T16:08:57.781687+00:00",
+        "window_end_s": 90,
+        "applied_simulation_time_s": 107.0,
+        "earliest_elapsed_s": 13.639281,
+        "newest_elapsed_s": 11.120509,
+        "disposition": "measured"
+      }
+    ]
+  },
+  "diagnostics": {
+    "raw": {},
+    "metrics": {},
+    "control": {}
+  },
+  "conflicting_record_ids": []
+}

@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 from xml.etree.ElementTree import ParseError
 
 from .kafka_publisher import PublishError, open_publisher
-from .run_simulation import positive_int, run_steps
+from .run_simulation import positive_int, run_steps, step_delay_seconds
 from .sumo_client import SumoClient, SumoError, TRACI_ERRORS, load_project_config
 from .telemetry_collector import TelemetryCollector, load_telemetry_settings
 from .telemetry_schema import EVENT_TYPES, RunIdentity
@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", choices=project.seeds, type=int, default=project.seeds[0])
     parser.add_argument("--run-id", type=UUID, help="Set the run UUID used by downstream services.")
     parser.add_argument("--max-steps", type=positive_int, default=120)
+    parser.add_argument("--step-delay", type=step_delay_seconds, default=0)
     parser.add_argument("--sample-interval", type=float, metavar="SECONDS")
     parser.add_argument("--types", choices=EVENT_TYPES, nargs="+")
     parser.add_argument("--telemetry", action=argparse.BooleanOptionalAction, default=None)
@@ -67,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
                         for row in records:
                             publisher.publish(row)
 
-                result = run_steps(simulation, args.max_steps, observe if collector else None)
+                result = run_steps(simulation, args.max_steps, observe if collector else None, step_delay=args.step_delay)
             programs = simulation.target_programs()
     except KeyboardInterrupt:
         print("Status: interrupted", file=sys.stderr)

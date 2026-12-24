@@ -108,6 +108,10 @@ python -m infrastructure.kafka.smoke_test
 
 [WP20 Compose kurulumu, koşu komutları ve yerel kontrol](docs/COMPOSE_STACK.md)
 
+## Entegrasyon doğrulaması
+
+[WP21 bağımsız eşleştirme komutu, kontrol matrisi ve WP22 hazırlığı](docs/INTEGRATION_MATRIX.md)
+
 ## Planlanan deneyler
 
 Her deneyde aynı yol ağı, talep, rota dosyası, simülasyon süresi ve başlangıç koşullarıyla sabit zamanlı ve adaptif kontrol karşılaştırılacak. En az bir normal ve iki yoğunluk veya bozulma senaryosunun her biri, her iki yaklaşım için en az üç farklı tohumla çalıştırılacak. Çalıştırma komutları, ilgili servisler ve deney akışı hazır olduğunda bu belgeye eklenecek.

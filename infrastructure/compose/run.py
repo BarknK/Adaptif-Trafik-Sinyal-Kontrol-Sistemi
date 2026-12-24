@@ -25,12 +25,13 @@ def command(service, env):
         "--run-id", run_id, "--scenario", env.get("TRAFFIC_SCENARIO", "normal"),
         "--seed", env.get("TRAFFIC_SEED", "42"), "--max-steps", env.get("TRAFFIC_MAX_STEPS", "145"),
         "--sample-interval", env.get("TRAFFIC_SAMPLE_SECONDS", "5"),
+        "--step-delay", env.get("TRAFFIC_STEP_DELAY", "0.45"),
     ]
     if service == "baseline":
         return "services.producer.run_telemetry", [*arguments, "--kafka", "--jsonl", str(output / "raw.jsonl")]
     if service == "adaptive":
         return "services.controller.run_adaptive", [
-            *arguments, "--step-delay", env.get("TRAFFIC_STEP_DELAY", "0.45"),
+            *arguments,
             "--events", str(output / "control.jsonl"), "--phase-trace", str(output / "phases.jsonl"),
         ]
     raise ValueError(f"unknown service {service}")

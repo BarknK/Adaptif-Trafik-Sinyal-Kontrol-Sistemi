@@ -4,7 +4,9 @@ import argparse
 from collections.abc import Callable
 from dataclasses import dataclass
 import logging
+import math
 import sys
+from time import sleep
 
 from .sumo_client import SimulationInfo, SumoClient, SumoError, TRACI_ERRORS, load_project_config
 
@@ -21,6 +23,16 @@ def positive_int(value: str) -> int:
     return number
 
 
+def step_delay_seconds(value):
+    try:
+        delay = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("expected seconds between 0 and 2") from error
+    if not math.isfinite(delay) or not 0 <= delay <= 2:
+        raise argparse.ArgumentTypeError("expected seconds between 0 and 2")
+    return delay
+
+
 @dataclass(frozen=True)
 class RunResult:
     start: float
@@ -35,6 +47,7 @@ def run_steps(
     simulation: SumoClient,
     max_steps: int | None,
     observe: Callable[[int, SimulationInfo, str], None] | None = None,
+    *, step_delay: float = 0,
 ) -> RunResult:
     start = end = simulation.simulation_time()
     steps = departed = arrived = 0
@@ -52,6 +65,8 @@ def run_steps(
             status = "step_limit_reached"
         if observe is not None:
             observe(steps, info, status)
+        if step_delay and status == "running":
+            sleep(step_delay)
     return RunResult(start, end, steps, departed, arrived, status)
 
 

@@ -23,7 +23,7 @@ python -m infrastructure.compose.local_env init
 mkdir -p .local/compose-runs
 ```
 
-Bu dosyada ayrıca `TRAFFIC_SCENARIO`, `TRAFFIC_SEED`, `TRAFFIC_MAX_STEPS`, `TRAFFIC_SAMPLE_SECONDS`, `TRAFFIC_STEP_DELAY` ve `TRAFFIC_LATENESS_SECONDS` seçilebilir. Varsayılan koşu normal senaryo, seed 42, 145 adım ve beş saniyede bir örnektir. Varsayılan Spark lateness beş simülasyon saniyesi, adaptif adım aralığı duvar saatinde 0,45 saniyedir. Sabit zamanlı komut mevcut WP10 gibi bekleme eklemeden ilerler.
+Bu dosyada ayrıca `TRAFFIC_SCENARIO`, `TRAFFIC_SEED`, `TRAFFIC_MAX_STEPS`, `TRAFFIC_SAMPLE_SECONDS`, `TRAFFIC_STEP_DELAY` ve `TRAFFIC_LATENESS_SECONDS` seçilebilir. Varsayılan koşu normal senaryo, seed 42, 145 adım ve beş saniyede bir örnektir. Varsayılan Spark lateness beş simülasyon saniyesi, her iki koşunun adım aralığı duvar saatinde 0,45 saniyedir. Bağımsız WP10 ve WP15 komutları varsayılan olarak bekleme eklemeden ilerler.
 
 ```bash
 dc() {

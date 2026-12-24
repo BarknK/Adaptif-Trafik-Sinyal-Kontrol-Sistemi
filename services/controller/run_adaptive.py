@@ -3,11 +3,9 @@
 import argparse
 from contextlib import ExitStack
 import json
-import math
 import os
 from pathlib import Path
 import sys
-from time import sleep
 from uuid import UUID, uuid4
 from xml.etree.ElementTree import ParseError
 
@@ -16,7 +14,7 @@ from services.controller.actuation import Audit, SafeActuator, load_catalog
 from services.controller.congestion import classify_window
 from services.controller.decision import DecisionEngine, load_rules
 from services.producer.kafka_publisher import PublishError, open_publisher, open_topic_publisher
-from services.producer.run_simulation import positive_int, run_steps
+from services.producer.run_simulation import positive_int, run_steps, step_delay_seconds
 from services.producer.sumo_client import PROJECT_ROOT, SumoClient, SumoError, TRACI_ERRORS, load_project_config
 from services.producer.telemetry_collector import TelemetryCollector, load_telemetry_settings
 from services.producer.telemetry_schema import RunIdentity
@@ -115,11 +113,9 @@ def run_loop(simulation, project, run, rules, settings, args, source, audit, tra
             decision = engine.decide(classify_window(row, rules["classification_policy"]))
             actuator.offer(decision, info.time)
         actuator.advance(info.time, allow_apply=status == "running")
-        if args.step_delay and status == "running":
-            sleep(args.step_delay)
 
     try:
-        result = run_steps(simulation, args.max_steps, observe)
+        result = run_steps(simulation, args.max_steps, observe, step_delay=args.step_delay)
     except (KeyboardInterrupt, OSError, ValueError, InputError, PublishError, *TRACI_ERRORS) as error:
         # The local trail remains available even when the broker failed.
         audit.publisher = None
@@ -142,7 +138,7 @@ def main():
     parser.add_argument("--run-id", type=UUID)
     parser.add_argument("--max-steps", type=positive_int, default=180)
     parser.add_argument("--sample-interval", type=float)
-    parser.add_argument("--step-delay", type=float, default=0, help="Optional pacing in wall-clock seconds per step.")
+    parser.add_argument("--step-delay", type=step_delay_seconds, default=0, help="Optional pacing in wall-clock seconds per step.")
     parser.add_argument("--bootstrap-servers")
     parser.add_argument("--internal", action="store_true")
     parser.add_argument("--replay-metrics", type=Path, help="Timed WP12 JSONL replay. Uses only local event output.")
@@ -151,8 +147,6 @@ def main():
     args = parser.parse_args()
     if args.replay_metrics and args.run_id is None:
         parser.error("--replay-metrics requires the input run ID")
-    if not math.isfinite(args.step_delay) or not 0 <= args.step_delay <= 2:
-        parser.error("--step-delay must be between 0 and 2 seconds")
 
     try:
         config_path = PROJECT_ROOT / Path(os.environ.get("TRAFFIC_CONFIG_PATH") or "config/project.json")

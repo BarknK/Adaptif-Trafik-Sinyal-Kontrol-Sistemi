@@ -22,7 +22,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP18 — Üç kavşak için altı Grafana paneli eklendi. Pano provisioning’i ve gerçek ClickHouse SQL’i doğrulandı. Grafana eklentisi üzerinden görsel kontrol açık. [Pano ve testler](GRAFANA_DASHBOARD.md)
 - [x] WP19 — Özgün gecikme raporu korundu. Ham olay mutabakatı, pencere yayım gecikmesi ve sabit koşu pano denetimi eklendi. Docker ve Grafana eklenti çalıştırması açık. [Ölçüm ve kanıt](PIPELINE_MEASUREMENT.md)
 - [x] WP20 — Entegre Compose modeli hazırlandı. Resmî ayrıştırıcı ve bağımsız Kafka/SUMO/Spark/ClickHouse doğrulaması geçti. Docker build, konteyner ağı/kalıcılığı ve Grafana eklenti çalışma testleri açık. [Başlatma ve açık kontroller](COMPOSE_STACK.md)
-- [ ] WP21 — Bekliyor.
+- [x] WP21 — İki kolda da canlı Spark ile sabit/adaptif eşleştirme, üç güvenli uygulama, faz denetimi, tekrar ve hata kontrolleri geçti. Altı pano sorgusu salt okunur ClickHouse kullanıcısıyla doğrulandı. Docker ve Grafana eklenti çalışma testleri açık. [Kontrol matrisi ve WP22 hazırlığı](INTEGRATION_MATRIX.md)
 - [ ] WP22 — Bekliyor.
 - [ ] WP23 — Bekliyor.
 - [ ] WP24 — Bekliyor.

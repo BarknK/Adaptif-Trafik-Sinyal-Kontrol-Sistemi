@@ -1,0 +1,98 @@
+{
+  "phase_timing": {
+    "1625834504": {
+      "observed_green_phases": [
+        0,
+        3
+      ],
+      "scheduled_green_min_s": 30.0,
+      "scheduled_green_max_s": 51.0,
+      "trace_rows": 9
+    },
+    "5553356464": {
+      "observed_green_phases": [
+        0,
+        3
+      ],
+      "scheduled_green_min_s": 24.0,
+      "scheduled_green_max_s": 52.0,
+      "trace_rows": 11
+    },
+    "donanma_joined": {
+      "observed_green_phases": [
+        0,
+        3,
+        6
+      ],
+      "scheduled_green_min_s": 17.0,
+      "scheduled_green_max_s": 49.0,
+      "trace_rows": 11
+    }
+  },
+  "waiting": [
+    {
+      "mode": "adaptive",
+      "intersection_id": "1625834504",
+      "approach_group": "d130",
+      "samples": 13,
+      "mean_of_snapshot_means_s": 1.941086691086691,
+      "max_snapshot_mean_s": 7.888888888888889
+    },
+    {
+      "mode": "adaptive",
+      "intersection_id": "5553356464",
+      "approach_group": "d130",
+      "samples": 18,
+      "mean_of_snapshot_means_s": 0.06565656565656566,
+      "max_snapshot_mean_s": 1.1818181818181819
+    },
+    {
+      "mode": "adaptive",
+      "intersection_id": "donanma_joined",
+      "approach_group": "d130",
+      "samples": 1,
+      "mean_of_snapshot_means_s": 0.0,
+      "max_snapshot_mean_s": 0.0
+    },
+    {
+      "mode": "adaptive",
+      "intersection_id": "donanma_joined",
+      "approach_group": "side_road",
+      "samples": 19,
+      "mean_of_snapshot_means_s": 12.280701754385966,
+      "max_snapshot_mean_s": 27.0
+    },
+    {
+      "mode": "fixed_time",
+      "intersection_id": "1625834504",
+      "approach_group": "d130",
+      "samples": 15,
+      "mean_of_snapshot_means_s": 2.148941798941799,
+      "max_snapshot_mean_s": 7.888888888888889
+    },
+    {
+      "mode": "fixed_time",
+      "intersection_id": "5553356464",
+      "approach_group": "d130",
+      "samples": 18,
+      "mean_of_snapshot_means_s": 0.0,
+      "max_snapshot_mean_s": 0.0
+    },
+    {
+      "mode": "fixed_time",
+      "intersection_id": "donanma_joined",
+      "approach_group": "d130",
+      "samples": 1,
+      "mean_of_snapshot_means_s": 0.0,
+      "max_snapshot_mean_s": 0.0
+    },
+    {
+      "mode": "fixed_time",
+      "intersection_id": "donanma_joined",
+      "approach_group": "side_road",
+      "samples": 19,
+      "mean_of_snapshot_means_s": 12.280701754385966,
+      "max_snapshot_mean_s": 27.0
+    }
+  ]
+}

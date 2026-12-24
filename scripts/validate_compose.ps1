@@ -18,7 +18,7 @@ foreach ($Name in @('Onkosullar','Config','Derleme','Cekirdek','KafkaIc','KafkaH
                    'GrafanaAPI','GrafanaTarayici','Kapatma')) {
     $Results[$Name] = 'CALISTIRILMADI'
 }
-$ComposeArgs = @('compose', '--env-file', $EnvFile, '-p', $Project, '-f', 'compose.yaml', '-f', 'compose.stack.yaml')
+$ComposeArgs = @('--env-file', $EnvFile, '-p', $Project, '-f', 'compose.yaml', '-f', 'compose.stack.yaml')
 $Started = $false
 $Phase = 'Onkosullar'
 $SavedEnv = @{}

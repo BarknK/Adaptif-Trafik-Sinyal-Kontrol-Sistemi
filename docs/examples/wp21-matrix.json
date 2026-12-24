@@ -1,0 +1,99 @@
+[
+  {
+    "test": "kafka_standalone",
+    "status": "PASS",
+    "evidence": "KRaft, topics and independent probe round trip"
+  },
+  {
+    "test": "matched_pair",
+    "status": "PASS",
+    "evidence": {
+      "raw_counts": {
+        "fixed_time": 585,
+        "adaptive": 592
+      },
+      "metric_counts": {
+        "fixed_time": 42,
+        "adaptive": 42
+      },
+      "control_by_status": {
+        "proposed": 8,
+        "refreshed": 18,
+        "declined": 5,
+        "applying": 3,
+        "applied": 3,
+        "finished": 1
+      },
+      "applied": [
+        {
+          "event_id": "729ed120-03b1-588b-9e77-6d4ae9fd1077",
+          "metric_id": "5b6635a346ad30a1038151e4bbf1da4b720f5e6febfba5e53e1878ba6ff2606f",
+          "tls": "1625834504",
+          "time_s": 91.0,
+          "program": "adaptive_medium"
+        },
+        {
+          "event_id": "17c15cf0-902b-5079-b266-c86f8a0df79e",
+          "metric_id": "0518afd9df715c81bcf9124337b4036fa5dc245972a85bc54e5ed616e81a2a90",
+          "tls": "5553356464",
+          "time_s": 91.0,
+          "program": "adaptive_low"
+        },
+        {
+          "event_id": "d56ddba2-a85e-5177-86eb-84f5c76bc2e7",
+          "metric_id": "f7b3e19070305b73809bf67260b649b3151e3937ea44ab0a935c954470c31f09",
+          "tls": "donanma_joined",
+          "time_s": 107.0,
+          "program": "adaptive_low"
+        }
+      ],
+      "run_ids": {
+        "fixed_time": "9662c0ad-bc60-4689-9577-051009175c46",
+        "adaptive": "cc561648-63da-470d-bc3d-22cc67b4938a"
+      },
+      "input_sha256": {
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/scenarios/normal-seed42.sumocfg": "669d3a553060e932f799b1f0d5e2b241b0923e7c70fc9ee295b82452e41e3029",
+        "simulation/scenarios/../routes/normal-seed42.rou.xml": "75f116f67738d89f7b4126bfd6a75519427044be5c43928c55a93363bc354878"
+      },
+      "steps": 145,
+      "sample_every_steps": 5,
+      "step_delay": 0.5
+    }
+  },
+  {
+    "test": "measurements",
+    "status": "PASS",
+    "evidence": "29/29 samples per TLS/mode and latency only for verified adaptive applications"
+  },
+  {
+    "test": "spark_restart",
+    "status": "PASS",
+    "evidence": "same checkpoint, no new fixed-time metric offsets"
+  },
+  {
+    "test": "clickhouse_restart_input",
+    "status": "PASS",
+    "evidence": "same ingest group resumed two new messages, one rejection, logical counts unchanged"
+  },
+  {
+    "test": "grafana_provision",
+    "status": "PASS",
+    "evidence": "live API returned six panels and the configured datasource UID"
+  },
+  {
+    "test": "grafana_datasource",
+    "status": "SKIP",
+    "evidence": "standalone harness provisions the dashboard; run plugin queries on a supported host"
+  },
+  {
+    "test": "missing_broker",
+    "status": "PASS",
+    "evidence": "adaptive job failed before starting SUMO at the bounded broker deadline"
+  },
+  {
+    "test": "docker_runtime",
+    "status": "SKIP",
+    "evidence": "use docs/COMPOSE_STACK.md on a Docker host"
+  }
+]
