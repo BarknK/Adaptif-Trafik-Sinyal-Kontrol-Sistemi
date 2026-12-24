@@ -20,11 +20,17 @@ def load_project_settings():
 def create_session(name):
     from pyspark.sql import SparkSession
 
-    return (SparkSession.builder.appName(name)
-            .config("spark.sql.session.timeZone", "UTC")
-            .config("spark.jars.packages", CONNECTOR)
-            .config("spark.jars.repositories", "https://repo.maven.apache.org/maven2")
-            .getOrCreate())
+    builder = SparkSession.builder.appName(name).config("spark.sql.session.timeZone", "UTC")
+    jar_dir = os.environ.get("TRAFFIC_SPARK_KAFKA_JAR_DIR")
+    if jar_dir:
+        files = sorted(Path(jar_dir).resolve().glob("*.jar"))
+        if len(files) != 4:
+            raise ValueError("expected the four preinstalled Spark Kafka JARs")
+        builder.config("spark.jars", ",".join(str(path) for path in files))
+    else:
+        builder.config("spark.jars.packages", CONNECTOR)
+        builder.config("spark.jars.repositories", "https://repo.maven.apache.org/maven2")
+    return builder.getOrCreate()
 
 
 def kafka_source(spark, topic, brokers, starting_offsets, max_offsets):

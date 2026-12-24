@@ -95,6 +95,7 @@ def main():
     parser.add_argument("--window-seconds", type=int)
     parser.add_argument("--lateness-seconds", type=int)
     parser.add_argument("--available-now", action="store_true")
+    parser.add_argument("--ready-file", type=Path, help="Signal when the streaming query has started.")
     args = parser.parse_args()
 
     settings = load_project_settings()
@@ -115,6 +116,8 @@ def main():
 
     from pyspark.sql import functions as F
 
+    if args.ready_file:
+        args.ready_file.unlink(missing_ok=True)
     spark = create_session("WP12 intersection metrics")
     try:
         source = kafka_source(spark, raw, brokers, args.starting_offsets, args.max_offsets)
@@ -129,8 +132,13 @@ def main():
                   .option("checkpointLocation", args.checkpoint.resolve().as_uri()))
         if args.available_now:
             writer = writer.trigger(availableNow=True)
-        writer.start().awaitTermination()
+        query = writer.start()
+        if args.ready_file:
+            args.ready_file.touch()
+        query.awaitTermination()
     finally:
+        if args.ready_file:
+            args.ready_file.unlink(missing_ok=True)
         spark.stop()
 
 

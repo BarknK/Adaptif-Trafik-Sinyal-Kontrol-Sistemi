@@ -21,7 +21,7 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP17 — Grafana veri kaynağı kuruldu. Provisioning API ve gerçek ClickHouse sorguları doğrulandı. Eklenti sağlık/sorgu kontrolü Unix soketi destekleyen ortamda açık. [Kurulum ve kontrol](GRAFANA_DATASOURCE.md)
 - [x] WP18 — Üç kavşak için altı Grafana paneli eklendi. Pano provisioning’i ve gerçek ClickHouse SQL’i doğrulandı. Grafana eklentisi üzerinden görsel kontrol açık. [Pano ve testler](GRAFANA_DASHBOARD.md)
 - [x] WP19 — Özgün gecikme raporu korundu. Ham olay mutabakatı, pencere yayım gecikmesi ve sabit koşu pano denetimi eklendi. Docker ve Grafana eklenti çalıştırması açık. [Ölçüm ve kanıt](PIPELINE_MEASUREMENT.md)
-- [ ] WP20 — Bekliyor.
+- [x] WP20 — Entegre Compose modeli hazırlandı. Resmî ayrıştırıcı ve bağımsız Kafka/SUMO/Spark/ClickHouse doğrulaması geçti. Docker build, konteyner ağı/kalıcılığı ve Grafana eklenti çalışma testleri açık. [Başlatma ve açık kontroller](COMPOSE_STACK.md)
 - [ ] WP21 — Bekliyor.
 - [ ] WP22 — Bekliyor.
 - [ ] WP23 — Bekliyor.

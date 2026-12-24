@@ -130,3 +130,5 @@ WP10 doğrulamasında Kafka 4.1.2 ve SUMO 1.26.0 ile yukarıdaki koşunun 448 ca
 | `python scripts/validate_donanma_probe.py --check-alternatives` | Altı Donanma tanısı geçti. |
 
 Doğrudan JVM doğrulamasında Kafka, `kafka.tools.StorageTool format` ve `kafka.Kafka` ana sınıflarıyla çalıştırıldı. Docker katmanındaki açık doğrulama adımları yukarıdaki yerel kalıcılık prosedüründe yer alıyor. Windows Python istemcisi bu ortamda çalıştırılmadı.
+
+WP20 kapısında Docker CLI ve daemon uç noktası bulunamadı. Gerçek Compose v2.40.3 ile model doğrulandı. Konteyner başlatma, iki listener ve named-volume çalışma testleri desteklenen makinede açıktır. [WP20 çalışma zamanı komutları](COMPOSE_STACK.md)

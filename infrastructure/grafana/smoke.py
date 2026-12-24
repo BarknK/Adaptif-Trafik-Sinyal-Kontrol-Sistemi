@@ -47,7 +47,7 @@ def request(endpoint, authorization, path, payload=None):
     return json.loads(body)
 
 
-def inspect_frames(response, id_field):
+def inspect_frames(response, id_field, *, expect_empty=False):
     result = response["results"]["A"]
     if result.get("error"):
         raise ValueError(result["error"])
@@ -71,7 +71,9 @@ def inspect_frames(response, id_field):
         if id_field == "metric_id":
             null_pairs += sum(speed is None and waiting is None for speed, waiting in
                               zip(columns["mean_speed_mps"], columns["mean_waiting_time_s"], strict=True))
-    if not seen:
+    if expect_empty and seen:
+        raise ValueError(f"expected no rows for {id_field}; got {len(seen)}")
+    if not expect_empty and not seen:
         raise ValueError(f"no rows returned for {id_field}; check run, intersections and UTC range")
     return len(seen), null_pairs
 
@@ -82,6 +84,8 @@ def main():
     parser.add_argument("--from", dest="start", required=True, type=timestamp)
     parser.add_argument("--to", dest="end", required=True, type=timestamp)
     parser.add_argument("--intersection", action="append", required=True)
+    parser.add_argument("--expect-no-applied", action="store_true",
+                        help="Require window data and zero applied events for a baseline or no-change run.")
     parser.add_argument("--url", default="http://127.0.0.1:3000")
     args = parser.parse_args()
     if args.start >= args.end:
@@ -108,7 +112,9 @@ def main():
                     "queryType": "table", "editorType": "sql", "format": 1, "rawSql": sql,
                 }],
             })
-            count, null_pairs = inspect_frames(response, id_field)
+            count, null_pairs = inspect_frames(
+                response, id_field, expect_empty=args.expect_no_applied and id_field == "event_id",
+            )
             print(json.dumps({"query": file, "rows": count, "null_speed_waiting_pairs": null_pairs}
                              if id_field == "metric_id" else {"query": file, "rows": count}))
     except (ValueError, TypeError, KeyError, HTTPException, OSError) as error:

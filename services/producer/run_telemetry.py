@@ -6,6 +6,7 @@ from contextlib import nullcontext
 import json
 from pathlib import Path
 import sys
+from uuid import UUID, uuid4
 from xml.etree.ElementTree import ParseError
 
 from .kafka_publisher import PublishError, open_publisher
@@ -25,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", choices=project.scenario_ids, default=project.scenario_ids[0])
     parser.add_argument("--seed", choices=project.seeds, type=int, default=project.seeds[0])
+    parser.add_argument("--run-id", type=UUID, help="Set the run UUID used by downstream services.")
     parser.add_argument("--max-steps", type=positive_int, default=120)
     parser.add_argument("--sample-interval", type=float, metavar="SECONDS")
     parser.add_argument("--types", choices=EVENT_TYPES, nargs="+")
@@ -41,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as error:
         parser.error(str(error))
 
-    run = RunIdentity(args.scenario, args.seed)
+    run = RunIdentity(args.scenario, args.seed, run_id=args.run_id or uuid4())
     counts = Counter()
     collector = None
     try:
