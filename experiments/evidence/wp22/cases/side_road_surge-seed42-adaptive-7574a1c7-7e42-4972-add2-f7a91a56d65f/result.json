@@ -1,0 +1,513 @@
+{
+  "traffic": {
+    "arrived": 818,
+    "running_at_end": 18,
+    "undeparted_in_tripinfo": 0,
+    "pending_insertion_at_end": 0,
+    "removed_after_departure": 0,
+    "discarded_at_end": 0,
+    "departed": 836,
+    "network_arrivals_per_sim_hour": 1636.0,
+    "mean_arrived_trip_time_s": 201.05012224938875,
+    "mean_arrived_waiting_time_s": 29.61369193154034,
+    "mean_arrived_stops": 0.9095354523227384,
+    "mean_arrived_trip_speed_mps": 10.616162595835025,
+    "arrived_trips_with_speed": 818,
+    "teleports": 0,
+    "collisions": 0
+  },
+  "intersections": {
+    "1625834504": {
+      "samples": 360,
+      "mean_queue_m": 11.65378886813473,
+      "peak_queue_m": 79.52740281634328,
+      "vehicle_observations": 1011,
+      "mean_waiting_s": 7.869436201780416,
+      "mean_speed_mps": 3.2587972484803718
+    },
+    "5553356464": {
+      "samples": 360,
+      "mean_queue_m": 14.645316267466429,
+      "peak_queue_m": 94.51362963043317,
+      "vehicle_observations": 3283,
+      "mean_waiting_s": 3.3816631130063968,
+      "mean_speed_mps": 9.636173750920946
+    },
+    "donanma_joined": {
+      "samples": 360,
+      "mean_queue_m": 39.72267499010698,
+      "peak_queue_m": 83.65824230559025,
+      "vehicle_observations": 2412,
+      "mean_waiting_s": 29.601990049751244,
+      "mean_speed_mps": 1.0594165029337839
+    }
+  },
+  "pipeline": {
+    "schema_version": 1,
+    "run_id": "7574a1c7-7e42-4972-add2-f7a91a56d65f",
+    "control_mode": "adaptive",
+    "scenario_id": "side_road_surge",
+    "seed": 42,
+    "observation": {
+      "from_utc": "2026-12-13T08:46:07.525293+00:00",
+      "to_utc": "2026-12-13T08:54:00.917049+00:00",
+      "wall_seconds": 473.391756,
+      "first_step": 1,
+      "last_step": 1800,
+      "sample_every_steps": 5,
+      "include_final_step": false
+    },
+    "rates": {
+      "raw": {
+        "records": 11746,
+        "records_per_wall_second": 24.812430404892815
+      },
+      "metrics": {
+        "records": 537,
+        "records_per_wall_second": 1.1343670294080914
+      },
+      "control": {
+        "records": 314,
+        "records_per_wall_second": 0.66329841198164
+      }
+    },
+    "raw_by_type": {
+      "intersection": 1080,
+      "lane": 3600,
+      "simulation": 360,
+      "vehicle": 6706
+    },
+    "control_by_status": {
+      "proposed": 62,
+      "refreshed": 164,
+      "declined": 37,
+      "applying": 25,
+      "applied": 25,
+      "finished": 1
+    },
+    "non_applied_control_records": 289,
+    "published_metric_ids_without_matched_verified_application": 512,
+    "continuity": {
+      "1625834504": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      },
+      "5553356464": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      },
+      "donanma_joined": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      }
+    },
+    "latency_s": {
+      "max_accepted_earliest_elapsed_s": 120,
+      "from_earliest": {
+        "n": 25,
+        "min": 7.033401,
+        "mean": 8.17614948,
+        "p50": 8.082363,
+        "p95": 9.138594,
+        "max": 9.335517
+      },
+      "from_newest": {
+        "n": 25,
+        "min": 5.740831,
+        "mean": 6.874036599999999,
+        "p50": 6.763379,
+        "p95": 7.838266,
+        "max": 7.915131
+      },
+      "by_disposition": {
+        "measured": 25
+      },
+      "events": [
+        {
+          "event_id": "99c6290f-0b97-5c4c-872a-9edcfa8387f3",
+          "metric_id": "3c693cfae0d253bc8631faf54f0f3501d19a0f4dc0c6a77dfe0f3178a009efb3",
+          "intersection_id": "1625834504",
+          "verified_applied_at_utc": "2026-12-13T08:46:31.695204+00:00",
+          "earliest_sample_utc": "2026-12-13T08:46:23.725810+00:00",
+          "newest_sample_utc": "2026-12-13T08:46:24.992649+00:00",
+          "window_end_s": 70,
+          "applied_simulation_time_s": 91.0,
+          "earliest_elapsed_s": 7.969394,
+          "newest_elapsed_s": 6.702555,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "722c867d-5d7c-5f22-ad4f-ac1a37f0d5eb",
+          "metric_id": "2226b9265988c6668f56d88302f125e6ba79ebb79c37bf01cd8e053a08ad1c4e",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:46:31.714281+00:00",
+          "earliest_sample_utc": "2026-12-13T08:46:23.725810+00:00",
+          "newest_sample_utc": "2026-12-13T08:46:24.992649+00:00",
+          "window_end_s": 70,
+          "applied_simulation_time_s": 91.0,
+          "earliest_elapsed_s": 7.988471,
+          "newest_elapsed_s": 6.721632,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "d6be0b36-0802-562d-ae47-922a12e47a23",
+          "metric_id": "2443e3958acff6a2c4cb467fe369b73e0d736d243baf17a79e6cc0b4ddbc96af",
+          "intersection_id": "donanma_joined",
+          "verified_applied_at_utc": "2026-12-13T08:46:35.865335+00:00",
+          "earliest_sample_utc": "2026-12-13T08:46:28.831934+00:00",
+          "newest_sample_utc": "2026-12-13T08:46:30.124504+00:00",
+          "window_end_s": 90,
+          "applied_simulation_time_s": 107.0,
+          "earliest_elapsed_s": 7.033401,
+          "newest_elapsed_s": 5.740831,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "b5090b7c-de7e-54ae-8bbe-65909fdf5772",
+          "metric_id": "5b65bf4fa7cf16deebe075e678dbb1612966940e1a8b02ae7ab0135ab297e597",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:46:54.951866+00:00",
+          "earliest_sample_utc": "2026-12-13T08:46:46.904622+00:00",
+          "newest_sample_utc": "2026-12-13T08:46:48.225503+00:00",
+          "window_end_s": 160,
+          "applied_simulation_time_s": 181.0,
+          "earliest_elapsed_s": 8.047244,
+          "newest_elapsed_s": 6.726363,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "fa1ca120-d060-59fb-9ba4-dc143aa1b0ab",
+          "metric_id": "ff168029b8fe7eef3e43dbc700fef3640bc03b51c2e2c601190cb275740f3eed",
+          "intersection_id": "donanma_joined",
+          "verified_applied_at_utc": "2026-12-13T08:47:03.328216+00:00",
+          "earliest_sample_utc": "2026-12-13T08:46:54.678145+00:00",
+          "newest_sample_utc": "2026-12-13T08:46:55.994446+00:00",
+          "window_end_s": 190,
+          "applied_simulation_time_s": 213.0,
+          "earliest_elapsed_s": 8.650071,
+          "newest_elapsed_s": 7.33377,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "3052545b-1633-528d-a07a-698592995b8b",
+          "metric_id": "e7630bf9d6d44ea93b0a278286846d174e7fc2bba3101a6565530c68f9639091",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:47:18.329032+00:00",
+          "earliest_sample_utc": "2026-12-13T08:47:10.350425+00:00",
+          "newest_sample_utc": "2026-12-13T08:47:11.631801+00:00",
+          "window_end_s": 250,
+          "applied_simulation_time_s": 271.0,
+          "earliest_elapsed_s": 7.978607,
+          "newest_elapsed_s": 6.697231,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "ad7b0c18-83b4-5e2d-bf25-058300fe3d6f",
+          "metric_id": "6b416a8b314a3e19f93cfb627a83560249f414571b87ab9436af7071b43a050b",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:47:41.710804+00:00",
+          "earliest_sample_utc": "2026-12-13T08:47:33.668530+00:00",
+          "newest_sample_utc": "2026-12-13T08:47:34.969708+00:00",
+          "window_end_s": 340,
+          "applied_simulation_time_s": 361.0,
+          "earliest_elapsed_s": 8.042274,
+          "newest_elapsed_s": 6.741096,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "390ed5ae-d328-5588-8b18-99dde2fd3c46",
+          "metric_id": "197e9aadaba9c967e41fe14324a8336fdb92df8211c4f5446f741ff86f110091",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:48:04.948067+00:00",
+          "earliest_sample_utc": "2026-12-13T08:47:56.895795+00:00",
+          "newest_sample_utc": "2026-12-13T08:47:58.201568+00:00",
+          "window_end_s": 430,
+          "applied_simulation_time_s": 451.0,
+          "earliest_elapsed_s": 8.052272,
+          "newest_elapsed_s": 6.746499,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "fea75847-40b6-5be7-bd16-214416a746bf",
+          "metric_id": "061188dc811c6e209d869168e053c1b925f5e93d2047e9c618b404e392f0ba4e",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:48:28.740972+00:00",
+          "earliest_sample_utc": "2026-12-13T08:48:20.595951+00:00",
+          "newest_sample_utc": "2026-12-13T08:48:21.897071+00:00",
+          "window_end_s": 520,
+          "applied_simulation_time_s": 541.0,
+          "earliest_elapsed_s": 8.145021,
+          "newest_elapsed_s": 6.843901,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "ae85a26f-e8c6-5934-b167-a2c28b638b84",
+          "metric_id": "9dee63b26e0275531b1c3b66ae4903be31eaaa33dff39b4fb6e28dfe5144e4c0",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:48:53.563601+00:00",
+          "earliest_sample_utc": "2026-12-13T08:48:44.228084+00:00",
+          "newest_sample_utc": "2026-12-13T08:48:45.648470+00:00",
+          "window_end_s": 610,
+          "applied_simulation_time_s": 631.0,
+          "earliest_elapsed_s": 9.335517,
+          "newest_elapsed_s": 7.915131,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "262e7968-293c-5bc9-aba4-6124a4af7ed7",
+          "metric_id": "755792eb6a878fcc7360582d7913db1c236ca69148cc12659500447a0bd0b1f4",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:49:17.116347+00:00",
+          "earliest_sample_utc": "2026-12-13T08:49:09.008057+00:00",
+          "newest_sample_utc": "2026-12-13T08:49:10.300113+00:00",
+          "window_end_s": 700,
+          "applied_simulation_time_s": 721.0,
+          "earliest_elapsed_s": 8.10829,
+          "newest_elapsed_s": 6.816234,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "a46723ef-4896-5210-8cd2-a71abd0438d8",
+          "metric_id": "954fa137a1b1ca34f973a4a6a1a2580fba9ec94fe6bf1131d4b47ca1fcd5aa80",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:49:40.588492+00:00",
+          "earliest_sample_utc": "2026-12-13T08:49:32.460578+00:00",
+          "newest_sample_utc": "2026-12-13T08:49:33.750763+00:00",
+          "window_end_s": 790,
+          "applied_simulation_time_s": 811.0,
+          "earliest_elapsed_s": 8.127914,
+          "newest_elapsed_s": 6.837729,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "0b79995a-19d6-5509-baa4-f3cfc6879521",
+          "metric_id": "dff9b2f7f4baa1957af72d36b7f15c9a3f81e83134bfa34cac0822225ec68eac",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:50:04.782721+00:00",
+          "earliest_sample_utc": "2026-12-13T08:49:56.025429+00:00",
+          "newest_sample_utc": "2026-12-13T08:49:57.389792+00:00",
+          "window_end_s": 880,
+          "applied_simulation_time_s": 901.0,
+          "earliest_elapsed_s": 8.757292,
+          "newest_elapsed_s": 7.392929,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "af7d5e8d-3f7b-5a27-bad5-170a39991346",
+          "metric_id": "4a9d0eebce64fae00ca6dceb7f8ab813055c6ab1f0d55b38e48c62dbe9fbb0b3",
+          "intersection_id": "donanma_joined",
+          "verified_applied_at_utc": "2026-12-13T08:50:18.841578+00:00",
+          "earliest_sample_utc": "2026-12-13T08:50:09.702984+00:00",
+          "newest_sample_utc": "2026-12-13T08:50:11.003312+00:00",
+          "window_end_s": 930,
+          "applied_simulation_time_s": 955.0,
+          "earliest_elapsed_s": 9.138594,
+          "newest_elapsed_s": 7.838266,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "6219f894-821d-5d03-9fc4-f1c1ca478fa5",
+          "metric_id": "6136083784a18454d3e8bcad9af4fcdaac582badcd4513998b99d3298bec20d7",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:50:28.152941+00:00",
+          "earliest_sample_utc": "2026-12-13T08:50:20.112075+00:00",
+          "newest_sample_utc": "2026-12-13T08:50:21.404139+00:00",
+          "window_end_s": 970,
+          "applied_simulation_time_s": 991.0,
+          "earliest_elapsed_s": 8.040866,
+          "newest_elapsed_s": 6.748802,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "3868a6c8-5814-555c-a84e-dea71aa801f4",
+          "metric_id": "15d5d73cfb46671283ec3a4b65aa63cd03f153791660b325d23fb11521581131",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:50:51.582781+00:00",
+          "earliest_sample_utc": "2026-12-13T08:50:43.500418+00:00",
+          "newest_sample_utc": "2026-12-13T08:50:44.822585+00:00",
+          "window_end_s": 1060,
+          "applied_simulation_time_s": 1081.0,
+          "earliest_elapsed_s": 8.082363,
+          "newest_elapsed_s": 6.760196,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "6bb1074f-33fa-5cdb-8c24-c9e7600d0d0d",
+          "metric_id": "3f4fd093b71fa30dbcaef545a4c8c4de9236eb28b3f512dc93868d020a72ca13",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:51:15.176136+00:00",
+          "earliest_sample_utc": "2026-12-13T08:51:06.948855+00:00",
+          "newest_sample_utc": "2026-12-13T08:51:08.255718+00:00",
+          "window_end_s": 1150,
+          "applied_simulation_time_s": 1171.0,
+          "earliest_elapsed_s": 8.227281,
+          "newest_elapsed_s": 6.920418,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "9329dcb3-f75d-5bd8-b5f1-10bb15a99766",
+          "metric_id": "d77113aad040ee1d58836be3aef24af9e3bfb6744dfd371aae5091d3093fc25a",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:51:38.590322+00:00",
+          "earliest_sample_utc": "2026-12-13T08:51:30.541789+00:00",
+          "newest_sample_utc": "2026-12-13T08:51:31.829360+00:00",
+          "window_end_s": 1240,
+          "applied_simulation_time_s": 1261.0,
+          "earliest_elapsed_s": 8.048533,
+          "newest_elapsed_s": 6.760962,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "6dd87525-b4f8-5595-86eb-676b8055f6f7",
+          "metric_id": "c75912e7832d8055cb1b998f5096f08a20e4a687a7193cf3c71f834709cd4596",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:52:02.001673+00:00",
+          "earliest_sample_utc": "2026-12-13T08:51:53.966388+00:00",
+          "newest_sample_utc": "2026-12-13T08:51:55.238539+00:00",
+          "window_end_s": 1330,
+          "applied_simulation_time_s": 1351.0,
+          "earliest_elapsed_s": 8.035285,
+          "newest_elapsed_s": 6.763134,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "739164f5-62b1-5223-8485-b3004e3c640f",
+          "metric_id": "6afea83d9bcc12f1c0dfe74cdf5eb0918e125e7a551768cdb20c42a4abc2cfdd",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:52:25.315840+00:00",
+          "earliest_sample_utc": "2026-12-13T08:52:17.203970+00:00",
+          "newest_sample_utc": "2026-12-13T08:52:18.502729+00:00",
+          "window_end_s": 1420,
+          "applied_simulation_time_s": 1441.0,
+          "earliest_elapsed_s": 8.11187,
+          "newest_elapsed_s": 6.813111,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "262cdee5-a395-5dc8-8b05-f81effddc365",
+          "metric_id": "b733cb4d49cfd93b9fb25481290458408a77a6d546564f158b5a0914db66fc40",
+          "intersection_id": "1625834504",
+          "verified_applied_at_utc": "2026-12-13T08:52:49.022503+00:00",
+          "earliest_sample_utc": "2026-12-13T08:52:40.904692+00:00",
+          "newest_sample_utc": "2026-12-13T08:52:42.186507+00:00",
+          "window_end_s": 1510,
+          "applied_simulation_time_s": 1531.0,
+          "earliest_elapsed_s": 8.117811,
+          "newest_elapsed_s": 6.835996,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "d85aecf9-5d5c-51ff-86b6-0f696b7d96ad",
+          "metric_id": "250691341aa968c7bbd458c50c705248698b4fa76492d0041f4ce78dfaecec8c",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:52:49.023551+00:00",
+          "earliest_sample_utc": "2026-12-13T08:52:40.904692+00:00",
+          "newest_sample_utc": "2026-12-13T08:52:42.186507+00:00",
+          "window_end_s": 1510,
+          "applied_simulation_time_s": 1531.0,
+          "earliest_elapsed_s": 8.118859,
+          "newest_elapsed_s": 6.837044,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "138f587d-108d-5f75-a36a-f9c11b90bcf6",
+          "metric_id": "72cc9cbf9778ab68375a8011c28b9661bca2f1211a7a6b75aaecf231453eef7e",
+          "intersection_id": "1625834504",
+          "verified_applied_at_utc": "2026-12-13T08:53:12.433863+00:00",
+          "earliest_sample_utc": "2026-12-13T08:53:04.370165+00:00",
+          "newest_sample_utc": "2026-12-13T08:53:05.671317+00:00",
+          "window_end_s": 1600,
+          "applied_simulation_time_s": 1621.0,
+          "earliest_elapsed_s": 8.063698,
+          "newest_elapsed_s": 6.762546,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "fbe16ce9-1ec9-58a3-b6a1-2ea5234ffd40",
+          "metric_id": "123058176f4b5071308daac1d29305a4b49013ff853b3c730e3518194b2ea763",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:53:12.434696+00:00",
+          "earliest_sample_utc": "2026-12-13T08:53:04.370165+00:00",
+          "newest_sample_utc": "2026-12-13T08:53:05.671317+00:00",
+          "window_end_s": 1600,
+          "applied_simulation_time_s": 1621.0,
+          "earliest_elapsed_s": 8.064531,
+          "newest_elapsed_s": 6.763379,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "d4a60ab4-aa55-5c3f-98cb-92b8a38a6664",
+          "metric_id": "0c4b540ce28c23605cf38b6045f9f5548cc6fc7190a0d03a6951b9310758d14b",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T08:53:35.835854+00:00",
+          "earliest_sample_utc": "2026-12-13T08:53:27.717576+00:00",
+          "newest_sample_utc": "2026-12-13T08:53:29.004694+00:00",
+          "window_end_s": 1690,
+          "applied_simulation_time_s": 1711.0,
+          "earliest_elapsed_s": 8.118278,
+          "newest_elapsed_s": 6.83116,
+          "disposition": "measured"
+        }
+      ]
+    },
+    "diagnostics": {
+      "raw": {},
+      "metrics": {},
+      "control": {}
+    },
+    "conflicting_record_ids": []
+  },
+  "eligible_live_metrics": 534,
+  "controller_reasons": {
+    "classified_level": 54,
+    "new_supporting_window": 164,
+    "superseded_by_new_window": 36,
+    "verified_cycle_boundary": 25,
+    "program_phase_and_clock_verified": 25,
+    "consecutive_high_windows": 4,
+    "consecutive_recovery_windows": 3,
+    "same_program": 1,
+    "simulation_finished": 2
+  },
+  "simulation_started_at_utc": "2026-12-13T08:46:07.525293+00:00",
+  "simulation_ended_at_utc": "2026-12-13T08:53:59.189547+00:00",
+  "simulation_process_wall_s": 471.66433401999984,
+  "observation_ended_at_utc": "2026-12-13T08:54:00.917049+00:00",
+  "input_sha256": {
+    "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+    "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+    "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+    "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+    "simulation/routes/side_road_surge-seed42.rou.xml": "b40c3be272fd926b14409309396acca618e339b17f40652075b0565fdf331bf6",
+    "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+    "simulation/scenarios/side_road_surge-seed42.sumocfg": "968e70c8b76a351b2fc0f38cbd80a432f3d800f34a4e7e125963fb6d1b51d9b5",
+    "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+  },
+  "protocol": {
+    "steps": 1800,
+    "simulation_step_s": 1,
+    "step_delay_s": 0.25,
+    "sample_every_steps": 5,
+    "window_s": 10,
+    "lateness_s": 5,
+    "spark": "live_both_modes"
+  }
+}

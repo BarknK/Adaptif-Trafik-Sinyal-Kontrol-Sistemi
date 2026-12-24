@@ -1,0 +1,168 @@
+{
+  "traffic": {
+    "arrived": 897,
+    "running_at_end": 9,
+    "undeparted_in_tripinfo": 0,
+    "pending_insertion_at_end": 0,
+    "removed_after_departure": 0,
+    "discarded_at_end": 0,
+    "departed": 906,
+    "network_arrivals_per_sim_hour": 1794.0,
+    "mean_arrived_trip_time_s": 213.6510590858417,
+    "mean_arrived_waiting_time_s": 28.460423634336678,
+    "mean_arrived_stops": 1.140468227424749,
+    "mean_arrived_trip_speed_mps": 10.654807064389495,
+    "arrived_trips_with_speed": 897,
+    "teleports": 0,
+    "collisions": 0
+  },
+  "intersections": {
+    "1625834504": {
+      "samples": 360,
+      "mean_queue_m": 20.39865956241287,
+      "peak_queue_m": 87.05636161923397,
+      "vehicle_observations": 1510,
+      "mean_waiting_s": 9.837086092715232,
+      "mean_speed_mps": 2.9739337710660663
+    },
+    "5553356464": {
+      "samples": 360,
+      "mean_queue_m": 30.035115370017184,
+      "peak_queue_m": 214.52989657063773,
+      "vehicle_observations": 5128,
+      "mean_waiting_s": 3.635140405616225,
+      "mean_speed_mps": 8.80568303844209
+    },
+    "donanma_joined": {
+      "samples": 360,
+      "mean_queue_m": 17.15800550768169,
+      "peak_queue_m": 47.10924073210415,
+      "vehicle_observations": 1237,
+      "mean_waiting_s": 17.843168957154404,
+      "mean_speed_mps": 1.9726795785728517
+    }
+  },
+  "pipeline": {
+    "schema_version": 1,
+    "run_id": "75225978-84d3-463a-9e26-6f5917e0944e",
+    "control_mode": "fixed_time",
+    "scenario_id": "main_road_surge",
+    "seed": 456,
+    "observation": {
+      "from_utc": "2026-12-13T08:27:17.176484+00:00",
+      "to_utc": "2026-12-13T08:35:12.230989+00:00",
+      "wall_seconds": 475.054505,
+      "first_step": 1,
+      "last_step": 1800,
+      "sample_every_steps": 5,
+      "include_final_step": false
+    },
+    "rates": {
+      "raw": {
+        "records": 12915,
+        "records_per_wall_second": 27.18635412161811
+      },
+      "metrics": {
+        "records": 537,
+        "records_per_wall_second": 1.1303966057536914
+      },
+      "control": {
+        "records": 0,
+        "records_per_wall_second": 0.0
+      }
+    },
+    "raw_by_type": {
+      "lane": 3600,
+      "vehicle": 7875,
+      "simulation": 360,
+      "intersection": 1080
+    },
+    "control_by_status": {},
+    "non_applied_control_records": 0,
+    "published_metric_ids_without_matched_verified_application": 537,
+    "continuity": {
+      "1625834504": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      },
+      "5553356464": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      },
+      "donanma_joined": {
+        "expected_samples": 360,
+        "observed_samples": 360,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 179
+      }
+    },
+    "latency_s": {
+      "max_accepted_earliest_elapsed_s": 120,
+      "from_earliest": {
+        "n": 0,
+        "min": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "from_newest": {
+        "n": 0,
+        "min": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "by_disposition": {},
+      "events": []
+    },
+    "diagnostics": {
+      "raw": {},
+      "metrics": {},
+      "control": {}
+    },
+    "conflicting_record_ids": []
+  },
+  "eligible_live_metrics": null,
+  "controller_reasons": {},
+  "simulation_started_at_utc": "2026-12-13T08:27:17.176484+00:00",
+  "simulation_ended_at_utc": "2026-12-13T08:35:10.182485+00:00",
+  "simulation_process_wall_s": 473.0061406740001,
+  "observation_ended_at_utc": "2026-12-13T08:35:12.230989+00:00",
+  "input_sha256": {
+    "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+    "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+    "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+    "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+    "simulation/routes/main_road_surge-seed456.rou.xml": "544e7ee43692cd8e9294bca85de0edc87c898ece6d127aa3e81dd7ac0da7d2e3",
+    "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+    "simulation/scenarios/main_road_surge-seed456.sumocfg": "1a481d4e458a3bb4ba8214f60559c8f73a2178436da216bc8a43835744601444",
+    "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+  },
+  "protocol": {
+    "steps": 1800,
+    "simulation_step_s": 1,
+    "step_delay_s": 0.25,
+    "sample_every_steps": 5,
+    "window_s": 10,
+    "lateness_s": 5,
+    "spark": "live_both_modes"
+  }
+}

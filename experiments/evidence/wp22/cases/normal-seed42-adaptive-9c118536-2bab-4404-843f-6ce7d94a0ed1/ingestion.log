@@ -1,0 +1,9 @@
+{"batch": 1, "rows": {"control_events": 100}}
+{"batch": 2, "rows": {"control_events": 100}}
+{"batch": 3, "rows": {"control_events": 100}}
+{"batch": 4, "rows": {"control_events": 17, "intersection_metrics": 83}}
+{"batch": 5, "rows": {"intersection_metrics": 100}}
+{"batch": 6, "rows": {"intersection_metrics": 100}}
+{"batch": 7, "rows": {"intersection_metrics": 100}}
+{"batch": 8, "rows": {"intersection_metrics": 100}}
+{"batch": 9, "rows": {"intersection_metrics": 54}}

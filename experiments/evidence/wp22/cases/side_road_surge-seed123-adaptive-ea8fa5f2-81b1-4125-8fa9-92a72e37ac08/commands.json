@@ -1,0 +1,130 @@
+[
+  {
+    "name": "kafka-format",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/kafka_2.13-4.1.2/bin/kafka-storage.sh",
+      "format",
+      "--standalone",
+      "-t",
+      "lpXZl24eRCOm_afs2LyAZA",
+      "-c",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/kafka.properties"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "kafka",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/kafka_2.13-4.1.2/bin/kafka-server-start.sh",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/kafka.properties"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "kafka-init",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "infrastructure.kafka.init_topics",
+      "--timeout",
+      "25"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "kafka-smoke",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "infrastructure.kafka.smoke_test",
+      "--timeout",
+      "15"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "clickhouse",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/wp16-clickhouse/clickhouse-common-static-25.8.33.6/usr/bin/clickhouse",
+      "server",
+      "--config-file",
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/infrastructure/clickhouse/server-local.xml",
+      "--",
+      "--http_port=18229",
+      "--tcp_port=19204"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/clickhouse"
+  },
+  {
+    "name": "clickhouse-init",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "infrastructure.clickhouse.ingest",
+      "--init-only"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "spark-adaptive",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "services.streaming.window_metrics",
+      "--run-id",
+      "ea8fa5f2-81b1-4125-8fa9-92a72e37ac08",
+      "--checkpoint",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/checkpoint-adaptive",
+      "--lateness-seconds",
+      "5",
+      "--ready-file",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/ready-adaptive"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "simulation",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "services.controller.run_adaptive",
+      "--scenario",
+      "side_road_surge",
+      "--seed",
+      "123",
+      "--run-id",
+      "ea8fa5f2-81b1-4125-8fa9-92a72e37ac08",
+      "--max-steps",
+      "1800",
+      "--sample-interval",
+      "5",
+      "--step-delay",
+      "0.25",
+      "--until-end",
+      "--tripinfo",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/trips.xml",
+      "--summary",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/summary.xml",
+      "--events",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/control.jsonl",
+      "--phase-trace",
+      "/workspace/scratch/7dcbf5894c1b/wp22-official/cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08/phases.jsonl"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  },
+  {
+    "name": "ingestion",
+    "argv": [
+      "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control/../wp10-env/bin/python",
+      "-m",
+      "infrastructure.clickhouse.ingest",
+      "--group",
+      "wp21-39d912bc-9c11-4170-9553-2aa83906f499",
+      "--batch-size",
+      "100",
+      "--idle-exit-seconds",
+      "5"
+    ],
+    "cwd": "/workspace/scratch/7dcbf5894c1b/adaptive-traffic-control"
+  }
+]

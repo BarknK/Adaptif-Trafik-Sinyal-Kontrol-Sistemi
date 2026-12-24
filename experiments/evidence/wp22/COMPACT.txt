@@ -1,0 +1,7 @@
+Python 3.12 ile proje kökünden çalıştırın.
+Kontrol         python -m experiments.verify_matrix experiments/evidence/wp22
+Tam kopya       python -m experiments.compact_evidence .local/wp22-full
+
+JSONL kayıtlarının özgün sırası .order dosyasındadır. Kafka arşivi her olayın içeriğini saklar.
+SUMO özeti XZ ile sıkıştırılmıştır. Açılan dosyaların SHA-256 değerleri özgün manifestle karşılaştırılır.
+Ayrıntılar docs/MATCHED_EXPERIMENTS.md dosyasındadır.

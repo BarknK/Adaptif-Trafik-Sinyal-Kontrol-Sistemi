@@ -1,0 +1,1 @@
+{"version": 1, "run_id": "9ca7257f-92c6-4bc6-895f-5f87ebc24702", "brokers": "127.0.0.1:22092", "source": "traffic.telemetry.raw", "sink": "traffic.intersection.metrics", "window_seconds": 10, "lateness_seconds": 5}

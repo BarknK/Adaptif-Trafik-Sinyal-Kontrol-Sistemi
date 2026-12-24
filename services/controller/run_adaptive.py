@@ -14,7 +14,7 @@ from services.controller.actuation import Audit, SafeActuator, load_catalog
 from services.controller.congestion import classify_window
 from services.controller.decision import DecisionEngine, load_rules
 from services.producer.kafka_publisher import PublishError, open_publisher, open_topic_publisher
-from services.producer.run_simulation import positive_int, run_steps, step_delay_seconds
+from services.producer.run_simulation import add_run_output_arguments, positive_int, run_steps, step_delay_seconds
 from services.producer.sumo_client import PROJECT_ROOT, SumoClient, SumoError, TRACI_ERRORS, load_project_config
 from services.producer.telemetry_collector import TelemetryCollector, load_telemetry_settings
 from services.producer.telemetry_schema import RunIdentity
@@ -144,6 +144,7 @@ def main():
     parser.add_argument("--replay-metrics", type=Path, help="Timed WP12 JSONL replay. Uses only local event output.")
     parser.add_argument("--events", type=Path, required=True, help="New JSONL file for the local control audit.")
     parser.add_argument("--phase-trace", type=Path, help="Optional new JSONL file for signal phase changes.")
+    add_run_output_arguments(parser)
     args = parser.parse_args()
     if args.replay_metrics and args.run_id is None:
         parser.error("--replay-metrics requires the input run ID")
@@ -178,7 +179,8 @@ def main():
                 publisher = stack.enter_context(open_topic_publisher(brokers, topics["control_events"]))
             audit = Audit(stream, run, publisher)
             simulation = stack.enter_context(SumoClient(project, args.scenario, args.seed, gui=False,
-                                                        additional_files=additional))
+                                                        additional_files=additional, tripinfo=args.tripinfo,
+                                                        summary=args.summary, until_end=args.until_end))
             print(f"Run ID: {run.run_id}", flush=True)
             print(f"SUMO: {simulation.version()}", flush=True)
             result, count = run_loop(simulation, project, run, rules, settings, args, source, audit, trace, telemetry)

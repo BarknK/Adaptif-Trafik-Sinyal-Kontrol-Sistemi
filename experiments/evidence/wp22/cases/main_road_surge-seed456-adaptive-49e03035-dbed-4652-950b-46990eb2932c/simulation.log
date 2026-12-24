@@ -1,0 +1,6 @@
+Run ID: 49e03035-dbed-4652-950b-46990eb2932c
+SUMO: SUMO 1.26.0
+Simulation time: 0 -> 1800 s
+Eligible metrics: 534
+Target programs: 1625834504=adaptive_low, 5553356464=adaptive_low, donanma_joined=adaptive_medium
+Status: completed

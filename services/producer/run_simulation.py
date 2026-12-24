@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 import logging
 import math
+from pathlib import Path
 import sys
 from time import sleep
 
@@ -31,6 +32,12 @@ def step_delay_seconds(value):
     if not math.isfinite(delay) or not 0 <= delay <= 2:
         raise argparse.ArgumentTypeError("expected seconds between 0 and 2")
     return delay
+
+
+def add_run_output_arguments(parser):
+    parser.add_argument("--tripinfo", type=Path, help="Write SUMO tripinfo to a new XML file, including unfinished demand.")
+    parser.add_argument("--summary", type=Path, help="Write SUMO per-step summary to a new XML file.")
+    parser.add_argument("--until-end", action="store_true", help="Continue to the configured SUMO end even if demand clears.")
 
 
 @dataclass(frozen=True)

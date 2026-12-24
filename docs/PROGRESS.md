@@ -1,6 +1,6 @@
 # İş paketi takibi
 
-WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan iş paketlerini işaretler. İlerideki paketlerin kapsamı kendi talimatlarında belirlenecek.
+WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan iş paketlerini işaretler.
 
 - [x] WP01 — Depo yapısı, yapılandırma temeli ve belgeler tamamlandı.
 - [x] WP02 — Gölcük D-130 koridorunda üç ayrı sinyalize kavşak ve araç bağlantıları doğrulandı. Ham OSM verisi eklendi (02-R1).
@@ -23,6 +23,6 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP19 — Özgün gecikme raporu korundu. Ham olay mutabakatı, pencere yayım gecikmesi ve sabit koşu pano denetimi eklendi. Docker ve Grafana eklenti çalıştırması açık. [Ölçüm ve kanıt](PIPELINE_MEASUREMENT.md)
 - [x] WP20 — Entegre Compose modeli hazırlandı. Resmî ayrıştırıcı ve bağımsız Kafka/SUMO/Spark/ClickHouse doğrulaması geçti. Docker build, konteyner ağı/kalıcılığı ve Grafana eklenti çalışma testleri açık. [Başlatma ve açık kontroller](COMPOSE_STACK.md)
 - [x] WP21 — İki kolda da canlı Spark ile sabit/adaptif eşleştirme, üç güvenli uygulama, faz denetimi, tekrar ve hata kontrolleri geçti. Altı pano sorgusu salt okunur ClickHouse kullanıcısıyla doğrulandı. Docker ve Grafana eklenti çalışma testleri açık. [Kontrol matrisi ve WP22 hazırlığı](INTEGRATION_MATRIX.md)
-- [ ] WP22 — Bekliyor.
+- [x] WP22 — Resmî matris 18/18 ve doğrulanmış çift 9/9. [Deney protokolü](MATCHED_EXPERIMENTS.md)
 - [ ] WP23 — Bekliyor.
 - [ ] WP24 — Bekliyor.

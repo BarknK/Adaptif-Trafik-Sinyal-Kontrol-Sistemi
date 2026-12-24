@@ -1,0 +1,949 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-13T03:27:58.063092+00:00",
+  "protocol": {
+    "stage": "matrix",
+    "steps": 1800,
+    "simulation_step_s": 1,
+    "step_delay_s": 0.25,
+    "sample_every_steps": 5,
+    "window_s": 10,
+    "lateness_s": 5,
+    "spark": "live_both_modes",
+    "spark_ready_settle_s": 5,
+    "runtime": {
+      "python": "3.12.16",
+      "pyspark": "4.0.1",
+      "traci": "1.26.0",
+      "sumo": "1.26.0",
+      "confluent_kafka": "2.12.2",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+      "kafka": {
+        "kafka_2.13-4.1.2.jar": "7bb9b7db4d7877d2ab4c0a7ae40ad2cf96a4c5735b9f68432cce30157f4aeabd"
+      },
+      "clickhouse_binary_sha256": "6a96266c0f00897225f9bb2ab0f965111298da75d7ec1b67465c6c9d5cf5ae81",
+      "spark_connector_jars": {
+        "commons-pool2-2.12.0.jar": "6d3bd18df8410f3e31b031aca582cc109342358a62a2759ebd0c4cdf30d06f8b",
+        "kafka-clients-3.9.1.jar": "7568b998572d256f0b7bc0afdc1b7a2588b8b08415c62ce314c864a6851ae9d9",
+        "spark-sql-kafka-0-10_2.13-4.0.1.jar": "a9c5366a61087e7e7ff903c3dc160e80b33d2ea04d365e0795cc4a58befc3a16",
+        "spark-token-provider-kafka-0-10_2.13-4.0.1.jar": "adaf5b803fdffc4d8d95dad73c11d26f991e590d81ce1b31aa429595aa1c4733"
+      },
+      "environment": "standalone_loopback"
+    },
+    "input_sha256": {
+      "normal/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed42.rou.xml": "75f116f67738d89f7b4126bfd6a75519427044be5c43928c55a93363bc354878",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed42.sumocfg": "669d3a553060e932f799b1f0d5e2b241b0923e7c70fc9ee295b82452e41e3029",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "normal/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed123.rou.xml": "1e9a177a46b0fade64db2f5184139787258b0de82bb78096f1f7d21286604744",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed123.sumocfg": "ae67d7ab70c4327961d03294003ee0b12aacbf33bda929f5473e0ab94fbf1b23",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "normal/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed456.rou.xml": "749451d45698545f435e4015cd14e16234bea0a2128184e919d321afed9d13a1",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed456.sumocfg": "09e5e95bc2a86a4f52699c0857fe54004cd919d47f0de96ee932df2b457d8fc8",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed42.rou.xml": "5a3ba829f11a530e18c186fe8017a05fa4ed892536e73b9ace0ea29a4b5d93a2",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed42.sumocfg": "78e83c1b2e8c798721a6768421eb689ad249307090c6fee7b082a35801ba7d64",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed123.rou.xml": "6f5896914fbe2da6ae443252b4a754106208de17b579b5c9183ba60517414a1d",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed123.sumocfg": "b18c00811444ed1ec634fd5fee1cd4e19887fbc931a0fcc80520e94809fa0ea9",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed456.rou.xml": "544e7ee43692cd8e9294bca85de0edc87c898ece6d127aa3e81dd7ac0da7d2e3",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed456.sumocfg": "1a481d4e458a3bb4ba8214f60559c8f73a2178436da216bc8a43835744601444",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed42.rou.xml": "b40c3be272fd926b14409309396acca618e339b17f40652075b0565fdf331bf6",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed42.sumocfg": "968e70c8b76a351b2fc0f38cbd80a432f3d800f34a4e7e125963fb6d1b51d9b5",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed123.rou.xml": "ed02d57b3c6c9f17227d9edfd43036aec4c04c71f82a931b9305c2e72d529342",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed123.sumocfg": "9944a08ac80455e2474b07d006b369420cad477c538acbb131d1301d5cc53fcd",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed456.rou.xml": "92b75166dbc6cecd84711c04627e51035d4c7787ea2865420b3fb846d638053f",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed456.sumocfg": "2e934f3193e5e4bf90bff2df8b098111ca814c54baadbfbf4391e6e48db78392",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      }
+    },
+    "cases": [
+      "normal/42/fixed_time",
+      "normal/42/adaptive",
+      "normal/123/adaptive",
+      "normal/123/fixed_time",
+      "normal/456/fixed_time",
+      "normal/456/adaptive",
+      "main_road_surge/42/adaptive",
+      "main_road_surge/42/fixed_time",
+      "main_road_surge/123/fixed_time",
+      "main_road_surge/123/adaptive",
+      "main_road_surge/456/adaptive",
+      "main_road_surge/456/fixed_time",
+      "side_road_surge/42/fixed_time",
+      "side_road_surge/42/adaptive",
+      "side_road_surge/123/adaptive",
+      "side_road_surge/123/fixed_time",
+      "side_road_surge/456/fixed_time",
+      "side_road_surge/456/adaptive"
+    ]
+  },
+  "cases": {
+    "normal/42/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 42,
+          "mode": "fixed_time",
+          "run_id": "58985d21-4f0c-4360-a784-8d3354faab25",
+          "directory": "cases/normal-seed42-fixed_time-58985d21-4f0c-4360-a784-8d3354faab25",
+          "started_at_utc": "2026-12-13T03:27:58.070115+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T03:36:24.807955+00:00",
+          "traffic": {
+            "arrived": 748,
+            "running_at_end": 8,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1496.0,
+            "mean_arrived_trip_time_s": 196.66711229946523,
+            "mean_arrived_waiting_time_s": 19.712566844919785,
+            "mean_arrived_stops": 0.8288770053475936,
+            "mean_arrived_trip_speed_mps": 11.138361970166374,
+            "arrived_trips_with_speed": 748,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "7bf87ae53282c37b276209caab2af03d984e796f1aa98dccd53844e710c16106",
+            "commands.json": "22125be620850d0b4ca45e85dfb6b5c5e329b7118f6d7e4e94559dbda37a59c5",
+            "trips.xml": "7361120198f239f9735ccfb238d89fc2d9317cab4b3f6fe93642ae6374e40b4c",
+            "summary.xml": "23be1030d9f551d5ded8a5eb8a522f817c848df202b3e6f8e2fc389d5e5fe123",
+            "kafka.jsonl.gz": "10140a153fa8bfaa856db102c974eb6a06a1cca6a910048415f912b5891071d9",
+            "simulation.log": "ccb6731d37bbb36e6b88d18abac46cdcbcb809e47d1282237ace6a676eea5088",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "3aa1569be2f27f9d2501c9c883ddb8cc26d232771d1cd10095e6101ffebb1f5c",
+            "checkpoint-fixed_time/wp12-query.json": "1fc070a619151cd95922548abc13128ae8231c21cb8b7270ca775fabd98a205e",
+            "raw-local.jsonl": "a0197a37c13e09136958945a59129ad1a27e702bad538d7bf8f14ab2f52c974f"
+          }
+        }
+      ]
+    },
+    "normal/42/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 42,
+          "mode": "adaptive",
+          "run_id": "9c118536-2bab-4404-843f-6ce7d94a0ed1",
+          "directory": "cases/normal-seed42-adaptive-9c118536-2bab-4404-843f-6ce7d94a0ed1",
+          "started_at_utc": "2026-12-13T03:36:25.885969+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T03:44:51.450979+00:00",
+          "traffic": {
+            "arrived": 746,
+            "running_at_end": 10,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1492.0,
+            "mean_arrived_trip_time_s": 195.9329758713137,
+            "mean_arrived_waiting_time_s": 19.142091152815013,
+            "mean_arrived_stops": 0.8096514745308311,
+            "mean_arrived_trip_speed_mps": 11.153074868333958,
+            "arrived_trips_with_speed": 746,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "f93348d828213dc1999203e957fd4ee391ac49e923f8955f60b74496e8c080b1",
+            "commands.json": "c2e7f2b51d005bbd9d28c52b1b4ddad2c3beb9e644f1b151f1c30ba956ac6cc1",
+            "trips.xml": "9f3e9400f753f6dbf499afc503fddb6232ca89b90b860a091cf1c3ae879a7d09",
+            "summary.xml": "37a276358c5fd039ee13a596b0ae31da1c663364f338e571f9e0e767ee3bc90a",
+            "kafka.jsonl.gz": "e24496bf4572d765a656342ef84be7d94c37eb5aaf9851979f9276339de7ae03",
+            "simulation.log": "dcae3426e56dcedb9d713b4956f0ffccf01610dfe8cbde81ff715af681e1126e",
+            "ingestion.log": "ea258051d87e7ab6a6f0fc24951146696fb5b2c4388c3a032b928aa894027eab",
+            "spark-adaptive.log": "f9bd7feb90848b0f71c367500f16627b73e459d4ed234ab8e56002509ec070d6",
+            "checkpoint-adaptive/wp12-query.json": "0c1d912dd561595d439889ada7cfee1f262518053542bf2fe9bc3cf91dbc52e5",
+            "control.jsonl": "eabe95aee153d33001bb2ac0ac6576346c1ee17e8cc4ffe76321da68ece872ce",
+            "phases.jsonl": "4222f3413d37e3746071132166ebfe068d46ff39b2f9146d7d619c3833dc1ccb"
+          }
+        }
+      ]
+    },
+    "normal/123/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 123,
+          "mode": "adaptive",
+          "run_id": "8ce0dad1-bdef-4d82-b32d-9ea5253f99db",
+          "directory": "cases/normal-seed123-adaptive-8ce0dad1-bdef-4d82-b32d-9ea5253f99db",
+          "started_at_utc": "2026-12-13T03:47:06.993358+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T03:55:32.684173+00:00",
+          "traffic": {
+            "arrived": 751,
+            "running_at_end": 5,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1502.0,
+            "mean_arrived_trip_time_s": 198.16111850865514,
+            "mean_arrived_waiting_time_s": 21.006657789613847,
+            "mean_arrived_stops": 0.8508655126498003,
+            "mean_arrived_trip_speed_mps": 11.053833648419577,
+            "arrived_trips_with_speed": 751,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "0380204dc24eac559233ce966a9a8315bb4262b43959d4f654e07914805b15cf",
+            "commands.json": "badf75a301562ee1938e2ae810a1799c7dfe070a44bb022885f6e8a3a50729d5",
+            "trips.xml": "638decf76a90b6aa0b634d7fcf87bdbd4343af203e11501154497c5577f8b0ac",
+            "summary.xml": "6c1233e21a30b7e0cd799e1868b8e0bd9413df4fe1eae15b4930e095ff974c5e",
+            "kafka.jsonl.gz": "c079b979015371dccb9fff67cb11302a8a09372ca32b4178b7848491b6246943",
+            "simulation.log": "93abd39d23cd00ea81171718f10cef667aececc28951bded7a8f274da4517f56",
+            "ingestion.log": "6e81d5de2356c10bf5af8934455f44ec87696f0f0c3c4d86cf72b76ac9c7914c",
+            "spark-adaptive.log": "725cba9dd979e85f559edc5e68fbe881ded03fa4d447d659511600e51f7c0e97",
+            "checkpoint-adaptive/wp12-query.json": "fc1348ea320eb164c012042dbd64ce441e1b7e2ee94b44555fee45153024b051",
+            "control.jsonl": "8f1fcf610c7b8269b762ab67f212c19f9d9426588375ae44749fbb94c194b7b7",
+            "phases.jsonl": "6caeabe73b6987dc0f3a36ef6c6cbc8754310ee8f317d589404c78ff102deb08"
+          }
+        }
+      ]
+    },
+    "normal/123/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 123,
+          "mode": "fixed_time",
+          "run_id": "f462e21d-9dc4-4c8f-bd0c-d36387f61716",
+          "directory": "cases/normal-seed123-fixed_time-f462e21d-9dc4-4c8f-bd0c-d36387f61716",
+          "started_at_utc": "2026-12-13T03:56:16.239841+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T04:04:36.143968+00:00",
+          "traffic": {
+            "arrived": 749,
+            "running_at_end": 7,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1498.0,
+            "mean_arrived_trip_time_s": 197.98531375166888,
+            "mean_arrived_waiting_time_s": 20.910547396528706,
+            "mean_arrived_stops": 0.835781041388518,
+            "mean_arrived_trip_speed_mps": 11.05719644214335,
+            "arrived_trips_with_speed": 749,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "93c9e56c0dc47b5a98710c1a1147e957a4cc8a1026bab125315cabbccf1d90d1",
+            "commands.json": "7c48b4aeac714ff65c376e06a526dcce3513edbc32dc5661f39c575b545806f6",
+            "trips.xml": "cb0fc2e93b0e0ecfe2fe0e1b5ebb81e8048d56985a77a4c6c0c4c3f05cc88df9",
+            "summary.xml": "24de76472abb0ba6aff2bda423765c062f86cb45c45a06514288cf0c3977b119",
+            "kafka.jsonl.gz": "ce400a880c136c8273c1bf00a6eb611e1a7c7c2b877d94b96bd8e33d9ca4da2a",
+            "simulation.log": "c68d188649c456cf44e10d5abe42bff13c501ec196379ee9d2ee3098ff2ce334",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "4b767c8eece441c7f1e1f9d80b326d8148cdfdf1f3518cd6c56f37ccda87b46a",
+            "checkpoint-fixed_time/wp12-query.json": "100cde0ae7f348fc7993529ba260c830cd846cdf4c9acfbc51647a2d4391c18f",
+            "raw-local.jsonl": "094fb2861f34c6eb7636dd08668dcc3608998cf5b11d790bb8ef615e990bdc08"
+          }
+        }
+      ]
+    },
+    "normal/456/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 456,
+          "mode": "fixed_time",
+          "run_id": "111e65ca-7253-4d60-8da2-a88600455b88",
+          "directory": "cases/normal-seed456-fixed_time-111e65ca-7253-4d60-8da2-a88600455b88",
+          "started_at_utc": "2026-12-13T04:05:26.269180+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T04:13:46.166661+00:00",
+          "traffic": {
+            "arrived": 747,
+            "running_at_end": 9,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1494.0,
+            "mean_arrived_trip_time_s": 197.19544846050871,
+            "mean_arrived_waiting_time_s": 20.001338688085674,
+            "mean_arrived_stops": 0.8326639892904953,
+            "mean_arrived_trip_speed_mps": 11.09320660951282,
+            "arrived_trips_with_speed": 747,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "eb8abded29dbf7fc4517802f466c52e3d1fdaa439a37595d9d5f90c776d33f7d",
+            "commands.json": "339d9af5d886d6b9a54104946f265e60b8bc7998aaf09ff015a77b3cd191f8ce",
+            "trips.xml": "794b00faad9ffece768703e4d4883d277ca70a79ace879c103ea2d51d11b8bbd",
+            "summary.xml": "f45a6019ba1744e7a52fde8610a823a18b40d54103f55fbc8474359c87fcd3b5",
+            "kafka.jsonl.gz": "0a8242a5e21d2b8fe89fe78f7f491fd4247fd32bedce2bc89a3b6ecea2277af9",
+            "simulation.log": "9b549150d543607d60735ef86ea540759e2c3a8310fb41d9ee6bf1f0a8767a5d",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "49120c90508a47f212c66193239766fc7e839f0fdd565e549b3604cb74cdb38f",
+            "checkpoint-fixed_time/wp12-query.json": "67c593b631aa464903f3a51818b7b2cb036b88f6ae06c6b9b0482f05181bcf70",
+            "raw-local.jsonl": "39a7aab67517b8f26014add7b74ac446f73154cca3e690fa1d02d59053fe988a"
+          }
+        }
+      ]
+    },
+    "normal/456/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 456,
+          "mode": "adaptive",
+          "run_id": "2ed6f26f-c2ad-49c8-ad54-f18f67952cc0",
+          "directory": "cases/normal-seed456-adaptive-2ed6f26f-c2ad-49c8-ad54-f18f67952cc0",
+          "started_at_utc": "2026-12-13T04:14:17.449098+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T04:22:45.176399+00:00",
+          "traffic": {
+            "arrived": 747,
+            "running_at_end": 9,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 756,
+            "network_arrivals_per_sim_hour": 1494.0,
+            "mean_arrived_trip_time_s": 196.1673360107095,
+            "mean_arrived_waiting_time_s": 19.092369477911646,
+            "mean_arrived_stops": 0.8165997322623829,
+            "mean_arrived_trip_speed_mps": 11.137886499893632,
+            "arrived_trips_with_speed": 747,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "ebb026616b98b9f7c39210a3fec70de87f41d4dd1b336b37401ee3eebbdfa2a9",
+            "commands.json": "6d1418883fb3f365b81d682b29281ba0649f1782e6b442488cbab66f6829926e",
+            "trips.xml": "d05cdad817f2f4b56df9559e31c41a1fd7f6d8423d5aaad0ca99a7a47e68c4a3",
+            "summary.xml": "431eabab0a34765b00bd3abd16c4daa3be5b091f9a90f4428b6a02991f701596",
+            "kafka.jsonl.gz": "ac7f9555ae132a5b0c61469937388af70c189261ca455345a3a0d730d715fd34",
+            "simulation.log": "5dd0e40638f464dba7b752a0c8edeb8b94df0365d05aead808873153e447b307",
+            "ingestion.log": "c849588c9ba8d801d2e2f410fad06037d836e2a921c0f14cf12b11f08d70fd60",
+            "spark-adaptive.log": "8b8475ff37baf966f4ef0b133a16ee0298ce328daacd9678b390d46023dc27c0",
+            "checkpoint-adaptive/wp12-query.json": "562794c9deb9f2112faf51e39b687e75abf1f768dc5bb18acfc65a72ebfcf308",
+            "control.jsonl": "e14335e9e92ac9773e309e2f724c23210d0b66b1226a7dfb511066c2522448f4",
+            "phases.jsonl": "bd5ce93fe498c1269d3fbed285e99e3fd3f1ace137899e68bfd5659eb217e2e2"
+          }
+        }
+      ]
+    },
+    "main_road_surge/42/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 42,
+          "mode": "adaptive",
+          "run_id": "9ca7257f-92c6-4bc6-895f-5f87ebc24702",
+          "directory": "cases/main_road_surge-seed42-adaptive-9ca7257f-92c6-4bc6-895f-5f87ebc24702",
+          "started_at_utc": "2026-12-13T07:39:56.906985+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T07:48:34.634797+00:00",
+          "traffic": {
+            "arrived": 900,
+            "running_at_end": 6,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1800.0,
+            "mean_arrived_trip_time_s": 211.43555555555557,
+            "mean_arrived_waiting_time_s": 26.843333333333334,
+            "mean_arrived_stops": 1.0677777777777777,
+            "mean_arrived_trip_speed_mps": 10.749570585735698,
+            "arrived_trips_with_speed": 900,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "05673a30b357e52857e2d4647539cf9ea1d07b38fb34e3e03e869d430617f95f",
+            "commands.json": "5b82f581393c60a4e253ca8d1bc73c26413ef71dbfcda2e4ed216d5f3787069a",
+            "trips.xml": "55399315552fac8cd071ec0967f052c0e7cd6049ba168c11d84e6a374ba714de",
+            "summary.xml": "66dc0ed65d9dd80a448ae733450b7f4a08b69874c6e448741e42cef6b82dcb50",
+            "kafka.jsonl.gz": "e6abf9b4e06b88df1e4fc15c2f613362315d07869c9b0a543cffd63f8705d19e",
+            "simulation.log": "38ead22694ff262a7cf0255f886ae657cdcb20f5fcbe5fb064fb2cb56f42bc18",
+            "ingestion.log": "527059ec408aeae58d65fe4e87ba26bab356910518219f865e59d33ed10cad77",
+            "spark-adaptive.log": "382fada2ab2b2d86d58f3c9880d2294051442104be2a4238ec453582fd0f2624",
+            "checkpoint-adaptive/wp12-query.json": "74b9e1b832322a61495efdec474a2e51924c9add9d7b87f283d0230e486ab2b1",
+            "control.jsonl": "4d84dbbd1e1a2d6e7e3292a0f2648bbc7eb2486ca844820d9700e89d2eadb9b7",
+            "phases.jsonl": "2c0549b8e1241829dc05b952275039727e784c4f658e4a78f9d4e6cb746ac081"
+          }
+        }
+      ]
+    },
+    "main_road_surge/42/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 42,
+          "mode": "fixed_time",
+          "run_id": "ed28b67d-707a-4b7f-b0fa-24653db3c3bb",
+          "directory": "cases/main_road_surge-seed42-fixed_time-ed28b67d-707a-4b7f-b0fa-24653db3c3bb",
+          "started_at_utc": "2026-12-13T07:49:30.242881+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T07:58:01.738573+00:00",
+          "traffic": {
+            "arrived": 898,
+            "running_at_end": 8,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1796.0,
+            "mean_arrived_trip_time_s": 214.54120267260578,
+            "mean_arrived_waiting_time_s": 28.93541202672606,
+            "mean_arrived_stops": 1.1525612472160356,
+            "mean_arrived_trip_speed_mps": 10.632455669826664,
+            "arrived_trips_with_speed": 898,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "3c2597a1322225947e6d7672909c5e4c318551d5a2d54f315cdfc7a79f7c25d3",
+            "commands.json": "9ceafb840ae3c6594897d62935330dd355d08cebcc3775a147546f5314c348b3",
+            "trips.xml": "68e3373172619f492a97441b1c4d02b97f7a8d56663b32e168f919bd564ba57c",
+            "summary.xml": "a42ce5d7ce64dbf89fb8c9e485faa4639005f61a3e5780009587e037808ffe58",
+            "kafka.jsonl.gz": "32b2a413a5a95bf1197e0fe3d3b63d664ec2a3124e9693ae19615735c7feb225",
+            "simulation.log": "5895f8973b5bab605b9f18ca7d63811f953d6f1f5a6d9dc0fd31031bf11bd1e3",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "90e8f15e5d1c5c744cf3650375621572ebbe8739492e41d55fb4292c161b2fb9",
+            "checkpoint-fixed_time/wp12-query.json": "ab55bd3ca93714fc9124c33bf98a9be50ea7fe9ae5e0b984396e800f870ff3d7",
+            "raw-local.jsonl": "68f23af659bf6fec4233715da9230cdd1f62c32c6d7f43dbde0987a4873a313e"
+          }
+        }
+      ]
+    },
+    "main_road_surge/123/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 123,
+          "mode": "fixed_time",
+          "run_id": "af1e6aa2-2ffd-4721-8e10-2445f016f303",
+          "directory": "cases/main_road_surge-seed123-fixed_time-af1e6aa2-2ffd-4721-8e10-2445f016f303",
+          "started_at_utc": "2026-12-13T07:58:53.262786+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:07:19.909154+00:00",
+          "traffic": {
+            "arrived": 899,
+            "running_at_end": 7,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1798.0,
+            "mean_arrived_trip_time_s": 216.33481646273637,
+            "mean_arrived_waiting_time_s": 30.77641824249166,
+            "mean_arrived_stops": 1.1735261401557286,
+            "mean_arrived_trip_speed_mps": 10.544304975169048,
+            "arrived_trips_with_speed": 899,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "10a67a59a7723509d6edab0679609391ee7315c39dffc58d17aeefe0c24601e8",
+            "commands.json": "03ca2839fc88b4544189d3f7585cb331198e3aa484cf5c2f329ee48333fdf77e",
+            "trips.xml": "1784618cd6a05eea025cdcb92d1009f4c561bb77afbeaf007c882c8e63d992aa",
+            "summary.xml": "23bf56fb231d53db6c127c3e01cb8070d47ab272993ab184debedce24d718e0c",
+            "kafka.jsonl.gz": "3763a7272a4e1adbe09ca5e13b45ce1e44c99a0e48b40a28ad8d97b3e893ac76",
+            "simulation.log": "d1ff0c79cf63a6ee270da85955394f555b0642d5378f20dd75373cd63f397f80",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "1439783fdcafd06996f4fd634ad922a1d21aecf8a5117b564fd059f610d67953",
+            "checkpoint-fixed_time/wp12-query.json": "bcc4b15c1e8def06c45603f6aea430ca17fe0a0be3f15e4f63ad3328063a67bd",
+            "raw-local.jsonl": "7d98564ba005700f81c500c962d40c73e1585718dab1e1cb66e0e6c57ccf154f"
+          }
+        }
+      ]
+    },
+    "main_road_surge/123/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 123,
+          "mode": "adaptive",
+          "run_id": "51ec28e7-080d-4073-92ed-ec4743371291",
+          "directory": "cases/main_road_surge-seed123-adaptive-51ec28e7-080d-4073-92ed-ec4743371291",
+          "started_at_utc": "2026-12-13T08:08:10.077625+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:16:42.702373+00:00",
+          "traffic": {
+            "arrived": 901,
+            "running_at_end": 5,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1802.0,
+            "mean_arrived_trip_time_s": 214.69367369589344,
+            "mean_arrived_waiting_time_s": 29.375138734739178,
+            "mean_arrived_stops": 1.1576026637069923,
+            "mean_arrived_trip_speed_mps": 10.619840918745139,
+            "arrived_trips_with_speed": 901,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "a82ce54239b01fc0e22f6ceba95b0a330a390f1db4bac19664b2e2cd34d8d4e5",
+            "commands.json": "0e77a19099f8dff398e6d692098091f70dd1879d5c96e9cff63a1baf5350ebb6",
+            "trips.xml": "6839f7582bfa4b4eb8d7c12949d7ac1fc821ce5a5057c071131c9d786d36854b",
+            "summary.xml": "9a6e0e18849cd329ea20b12f3c15f4e99307b545b0122619d310bf00b83788b0",
+            "kafka.jsonl.gz": "2a0fa53aca848872e75d94071d5d338628fba6af30b91c8f09fa9b3ec40d17ef",
+            "simulation.log": "1f5439874ae8a1ecfb261bcbe4072c3d5421784e923b155d28aa38cb5d6b3314",
+            "ingestion.log": "450e749a3cf974392c770ada81acb6ff46408ff44a51b9e4dcb5e4cc46c06b07",
+            "spark-adaptive.log": "35bfe001b46d6f17ecd266457974567a72091095159208b8f22e5eef42428aa7",
+            "checkpoint-adaptive/wp12-query.json": "2ede0ede5c00c4f7b11415029f1942e81f98deb40ae97d0ca5d8bea8f0f0f7ba",
+            "control.jsonl": "13b76dfa24e88496180ae5d0d8c03ab3c174d70a86c6286f618002f8755e56cf",
+            "phases.jsonl": "70ca79fdd81b4584bd8408f68c404ff2c41d9a25951c83a1a7f85db41bd266d3"
+          }
+        }
+      ]
+    },
+    "main_road_surge/456/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 456,
+          "mode": "adaptive",
+          "run_id": "49e03035-dbed-4652-950b-46990eb2932c",
+          "directory": "cases/main_road_surge-seed456-adaptive-49e03035-dbed-4652-950b-46990eb2932c",
+          "started_at_utc": "2026-12-13T08:17:29.582444+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:25:56.792406+00:00",
+          "traffic": {
+            "arrived": 897,
+            "running_at_end": 9,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1794.0,
+            "mean_arrived_trip_time_s": 216.81047937569676,
+            "mean_arrived_waiting_time_s": 30.816053511705686,
+            "mean_arrived_stops": 1.1661092530657748,
+            "mean_arrived_trip_speed_mps": 10.528780048322366,
+            "arrived_trips_with_speed": 897,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "3f2018753b18f16fd1ace2055e44ad3eb1e1758f232c02d1ad3c1b6f61bb6a83",
+            "commands.json": "e188b1d464dc60544dbf5aed7dd6b96005170d0d4bab0dbc513be302a53ce588",
+            "trips.xml": "bb785dee8f3e012cbc3b01e8594fb8aaaf66155841d35fc3bc81cd938e3f081e",
+            "summary.xml": "4b60d8db172f3f2092b2831405ca32dee6d4eafaee1782414a64334389cb450d",
+            "kafka.jsonl.gz": "f16aa5a30ebe61bf9da11842501540641aac0d6869b303f756e8d72e5192a2c1",
+            "simulation.log": "cf0f9c61d5b16c7f4a008093c56857d0cdb8bcff9fb49cc582650faa40566af0",
+            "ingestion.log": "fcb671fe8a94d7258a1040e48637783873bcc8280197cedb3c37007eb52ba732",
+            "spark-adaptive.log": "71d89c202c9897717f6594022be9f6d346a3f50a7bca0fab6ad044d437540724",
+            "checkpoint-adaptive/wp12-query.json": "7b7ffcc2a82ffe1d45ec3726f798ce6c99d8d58adae18edecfff7f577e040778",
+            "control.jsonl": "feecf8260d69a59d6f98531bb02d22e5e0e52413e008cf70b02830a53eadd59b",
+            "phases.jsonl": "ce00013cfff9c82b58126dc643366a89e4c2341fa4855579a0bda82b4df19541"
+          }
+        }
+      ]
+    },
+    "main_road_surge/456/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "main_road_surge",
+          "seed": 456,
+          "mode": "fixed_time",
+          "run_id": "75225978-84d3-463a-9e26-6f5917e0944e",
+          "directory": "cases/main_road_surge-seed456-fixed_time-75225978-84d3-463a-9e26-6f5917e0944e",
+          "started_at_utc": "2026-12-13T08:26:49.365458+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:35:21.982810+00:00",
+          "traffic": {
+            "arrived": 897,
+            "running_at_end": 9,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 906,
+            "network_arrivals_per_sim_hour": 1794.0,
+            "mean_arrived_trip_time_s": 213.6510590858417,
+            "mean_arrived_waiting_time_s": 28.460423634336678,
+            "mean_arrived_stops": 1.140468227424749,
+            "mean_arrived_trip_speed_mps": 10.654807064389495,
+            "arrived_trips_with_speed": 897,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "30a252db8c1638c5da65f881694f339a39ff2c7f12b0e4dc5db99fd321a13c95",
+            "commands.json": "82ace8796befbb7819760a99b043a507cfcabbd5ab674373a8760c07bf9b5cad",
+            "trips.xml": "503e07f6d11bb7b913ebeef3e2ad1480abfef527e4c046ca6a268ab0e13e3f14",
+            "summary.xml": "34f156f71d662df3bebc43a79eca77fd4d034b350710ac30a0918fc0adb0c338",
+            "kafka.jsonl.gz": "022f81586428db657358dcdfdd45029cdb4c1a0c756fbd7a20958daafe5e813c",
+            "simulation.log": "ad381d8cbf38f654a2b5a5dfc62a51a92af95a2734f4c19348cbf451a9680955",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "70a1ec2b22f26f5563220289cfec39a07c66b691c17f2e63688064b9965d4ad5",
+            "checkpoint-fixed_time/wp12-query.json": "15fe33036813a956397d428cbd5c83995393d04f9fce72986fb5778e47060df2",
+            "raw-local.jsonl": "38c59d6dcd10f3469a7e2f29f299548ae90a2640227e745a10de9ad2d7dd03d3"
+          }
+        }
+      ]
+    },
+    "side_road_surge/42/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 42,
+          "mode": "fixed_time",
+          "run_id": "dbc5dffe-e60e-4358-a0dc-33f2a27e5570",
+          "directory": "cases/side_road_surge-seed42-fixed_time-dbc5dffe-e60e-4358-a0dc-33f2a27e5570",
+          "started_at_utc": "2026-12-13T08:36:19.647340+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:44:45.871796+00:00",
+          "traffic": {
+            "arrived": 828,
+            "running_at_end": 8,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1656.0,
+            "mean_arrived_trip_time_s": 198.6243961352657,
+            "mean_arrived_waiting_time_s": 28.6219806763285,
+            "mean_arrived_stops": 0.9384057971014492,
+            "mean_arrived_trip_speed_mps": 10.515189538309368,
+            "arrived_trips_with_speed": 828,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "fbcc071484b969d53beea2489edaff90455733d2e6a8317f94fc6fb33a75ed60",
+            "commands.json": "ef261e2c7ced5f2936978bb852e4df5f8490ed494acd4375951e5cd40e20ebbc",
+            "trips.xml": "23a50a4d02352749d20a2347e02565b2edd293f819e6169fb0d5e88c5448b595",
+            "summary.xml": "8041d541e75a0ef5c0c4625d64f26d0b0305e4f586c5cea176d7cc8a45954877",
+            "kafka.jsonl.gz": "bdf8363a905057c3752e31a39ade8876e23977b87a04e86675ffe20b3815f495",
+            "simulation.log": "c7f42a10371bf8a0e98295007b8201d832ee85397d32a544c927c92f0062775b",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "8e3b239eb012c6317f01efeba445706a085627e21ef573d2f4d014572a30e3a7",
+            "checkpoint-fixed_time/wp12-query.json": "7f0d13fb7684356110310107fd287aa4ae0bfc29c9642db9f1fc4fb4de884a8c",
+            "raw-local.jsonl": "576a8c411ae183001e2953f84f570fda27a8872826976010c0d38a39df01feb2"
+          }
+        }
+      ]
+    },
+    "side_road_surge/42/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 42,
+          "mode": "adaptive",
+          "run_id": "7574a1c7-7e42-4972-add2-f7a91a56d65f",
+          "directory": "cases/side_road_surge-seed42-adaptive-7574a1c7-7e42-4972-add2-f7a91a56d65f",
+          "started_at_utc": "2026-12-13T08:45:42.280739+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T08:54:09.952344+00:00",
+          "traffic": {
+            "arrived": 818,
+            "running_at_end": 18,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1636.0,
+            "mean_arrived_trip_time_s": 201.05012224938875,
+            "mean_arrived_waiting_time_s": 29.61369193154034,
+            "mean_arrived_stops": 0.9095354523227384,
+            "mean_arrived_trip_speed_mps": 10.616162595835025,
+            "arrived_trips_with_speed": 818,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "0fa7b7be4dc85cca9a648d08581da51de4f7a6a0e77ea22cd5707d09a6bd6122",
+            "commands.json": "ce159390f91f62902f61598e06c68443fd92ddb244a26f51f54fc2f1f92d6843",
+            "trips.xml": "87fafd4b16f9a09df2797a5c5634715cca5d87e95b359683a2e14f3df581a0de",
+            "summary.xml": "dde2417df2f54d7b726e4a085a6849bbaf9b122366afc0b8cd90e4b1b68d1c05",
+            "kafka.jsonl.gz": "7e33ed52a9828a7ec3bfc190d76ba30e488da71fee5d14617606cc5fff23c07b",
+            "simulation.log": "d6124ac5c8e4f96230f70d1f954576dffed571c2a9a1e2128a08300f9cde9d2e",
+            "ingestion.log": "b8f806e13c69212b263b02f78ba0141b7ed3c49ae15824c885e11856cf50b2a4",
+            "spark-adaptive.log": "8247cbde230da6196092b25bceca22621b89d61b93c168dd8d944017711afb8a",
+            "checkpoint-adaptive/wp12-query.json": "9fbde2db70fe4db44f75662cbfc2b48f5f2a29cf2fc24330911fc0ddca620f7f",
+            "control.jsonl": "6ed8cb2c88b5e6bd7fd34e28a0b4017b22bffb837dbea4ca1e1ffdac748e0d61",
+            "phases.jsonl": "8be988087fc847d007724ab090feb6d4a5e21ebff27c131f7fb387f56e467909"
+          }
+        }
+      ]
+    },
+    "side_road_surge/123/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 123,
+          "mode": "adaptive",
+          "run_id": "ea8fa5f2-81b1-4125-8fa9-92a72e37ac08",
+          "directory": "cases/side_road_surge-seed123-adaptive-ea8fa5f2-81b1-4125-8fa9-92a72e37ac08",
+          "started_at_utc": "2026-12-13T08:55:07.936175+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T09:03:33.138281+00:00",
+          "traffic": {
+            "arrived": 819,
+            "running_at_end": 17,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1638.0,
+            "mean_arrived_trip_time_s": 202.03418803418805,
+            "mean_arrived_waiting_time_s": 30.632478632478634,
+            "mean_arrived_stops": 0.9413919413919414,
+            "mean_arrived_trip_speed_mps": 10.557718443692881,
+            "arrived_trips_with_speed": 819,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "c79dc62be02e33b7129e6151c6764339559a382b936f09894e02491937d269a2",
+            "commands.json": "bf4a48bc721006447cb08c1bd0f5e9c9ddef1fa4b1d85c831219550cc24567eb",
+            "trips.xml": "8235ed6e08e7d1f27646d960eb1bd5293a7d48cc513a1c7c04e9045a52bd66eb",
+            "summary.xml": "8f908b3dcf828747725fae576c78d58a497ba417e9a1197e20f8a0ecfc796c3f",
+            "kafka.jsonl.gz": "d88742c5ab1991c7e90f09ab8709c78d2401214cad2008a19bc6eafd0785dc29",
+            "simulation.log": "720737c19e422d793be9996abdefdcb144d659de136710542e9d653b915d0669",
+            "ingestion.log": "885e9d9f719016cb75406a2b51dc33f34a63ef8e66788f1b38afb338e2f5c6c6",
+            "spark-adaptive.log": "34f363685d4c352a8dc13a423dec8cf5f4948b94064498dda4572d49c8ffbdf7",
+            "checkpoint-adaptive/wp12-query.json": "9114e783a3ca637f2af81c6d063662e0edda04e507c83bee9bc5891d15bffe4a",
+            "control.jsonl": "1975e1ea9b8a734c11b452ad0f13638555dd9cdf7f99ed24ad5eab8b95101921",
+            "phases.jsonl": "2e521cb6a4bb35edd4105b31cfdbdfd2701522465bcbedb27f4ad7e507484659"
+          }
+        }
+      ]
+    },
+    "side_road_surge/123/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 123,
+          "mode": "fixed_time",
+          "run_id": "f823773c-0915-412c-99c5-adbb5040d309",
+          "directory": "cases/side_road_surge-seed123-fixed_time-f823773c-0915-412c-99c5-adbb5040d309",
+          "started_at_utc": "2026-12-13T09:04:31.887489+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T09:12:56.323083+00:00",
+          "traffic": {
+            "arrived": 829,
+            "running_at_end": 7,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1658.0,
+            "mean_arrived_trip_time_s": 197.96139927623642,
+            "mean_arrived_waiting_time_s": 27.981905910735826,
+            "mean_arrived_stops": 0.9348612786489746,
+            "mean_arrived_trip_speed_mps": 10.526996375956394,
+            "arrived_trips_with_speed": 829,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "0038fea6312bba839fb1f80619988f9476ed8ae8b882f6b96995e8d2562ec31b",
+            "commands.json": "b0999164c071511c3849c04f26e68d6b178e21f059815c3a1bf2cc82fc4db8c7",
+            "trips.xml": "9812cc73d2476c8b837aa754ef7cd00166bbe1293d8efe3ab9cee9f0270df3e8",
+            "summary.xml": "924d6f8fe0c2b45cf39c08ff5964280871178c9568a5038937ae3f28370faa4b",
+            "kafka.jsonl.gz": "20b669f16b08f800b337b63dac64997b145a2ebf02b02a3375de30f9b71d028a",
+            "simulation.log": "7c72f73d4e463981d83327b94bbb27b1a98e8b356b700f44f930e8b1dfd2ab22",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "ebd33c379ef14110d704327e3e2d67b77892e47d60e0b36f9fd6335c02e71c30",
+            "checkpoint-fixed_time/wp12-query.json": "89716b3a706d43379ecf18454be9c060ab0001aa888df174c549211ee87afc91",
+            "raw-local.jsonl": "9bf7923c340dad627df1994d758138d651b6ca23de42bd137d9bcf087b6eb5f8"
+          }
+        }
+      ]
+    },
+    "side_road_surge/456/fixed_time": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 456,
+          "mode": "fixed_time",
+          "run_id": "49a592e5-8136-45ae-9d59-35483e055399",
+          "directory": "cases/side_road_surge-seed456-fixed_time-49a592e5-8136-45ae-9d59-35483e055399",
+          "started_at_utc": "2026-12-13T09:14:01.904214+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T09:22:26.952273+00:00",
+          "traffic": {
+            "arrived": 827,
+            "running_at_end": 9,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1654.0,
+            "mean_arrived_trip_time_s": 197.63966142684401,
+            "mean_arrived_waiting_time_s": 27.50665054413543,
+            "mean_arrived_stops": 0.9262394195888755,
+            "mean_arrived_trip_speed_mps": 10.537221202610164,
+            "arrived_trips_with_speed": 827,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "2d6fdca6881ae2981604abacd0890e4978d403d4c146e54834f5ee6540c038b9",
+            "commands.json": "461c3065fff4bcc100791ff88645001f4cc669fde50db8d7707c6f1be6340135",
+            "trips.xml": "26d07d7e03d24d6994dab3f83708a9ff74627f2aa2551f51f3e3f4f2d0873c4d",
+            "summary.xml": "9291a7230952f23b42674688eff8fd4ffbf461af336a8bb5c54343a9490d0dd4",
+            "kafka.jsonl.gz": "032f31ef0c718d1796080385f9bb0f192014b188121c58d95d1038283c342218",
+            "simulation.log": "3b018ffd825e7c49931259fe6d8ad44483def3a116c28bae5f73da7009eb8151",
+            "ingestion.log": "3dc927e0b9e4b5c3e3c134956dffb5d8833898d0d9de8a3405e64c53fab832a2",
+            "spark-fixed_time.log": "f20e351249ca68f95b7a4b0e5042429c50e05a8571a1aa008265b82850020523",
+            "checkpoint-fixed_time/wp12-query.json": "6b1a7d5f790280c81c56332b428a7c2efc26fd82065222eb16df2b13e27acc7f",
+            "raw-local.jsonl": "11d05d939d43b782c13339afe36b7ea9f619b41556faf273947aa9d8819b42a9"
+          }
+        }
+      ]
+    },
+    "side_road_surge/456/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "side_road_surge",
+          "seed": 456,
+          "mode": "adaptive",
+          "run_id": "42aad01a-2f0c-4111-ae1a-628e84521524",
+          "directory": "cases/side_road_surge-seed456-adaptive-42aad01a-2f0c-4111-ae1a-628e84521524",
+          "started_at_utc": "2026-12-13T09:23:30.869980+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T09:32:01.403415+00:00",
+          "traffic": {
+            "arrived": 814,
+            "running_at_end": 22,
+            "undeparted_in_tripinfo": 0,
+            "pending_insertion_at_end": 0,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 836,
+            "network_arrivals_per_sim_hour": 1628.0,
+            "mean_arrived_trip_time_s": 200.32432432432432,
+            "mean_arrived_waiting_time_s": 28.893120393120395,
+            "mean_arrived_stops": 0.902948402948403,
+            "mean_arrived_trip_speed_mps": 10.665203292399852,
+            "arrived_trips_with_speed": 814,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "b7191c374973e55a0fd7ce3a3b9216a2dacd61412a693cff93fd22b59b9c0137",
+            "commands.json": "c2501b52a3c289dca202f7a4b28261b9cf420728234d80a548b16e9864829a86",
+            "trips.xml": "a5ec223eeeca9e25a46987bc4cc0aa7f5b6cb3a2c1636b8f622b2b79374a1677",
+            "summary.xml": "009fabbba9603b0e56d6d4675cd0cbaf94dad458e83fe3a116334784a9d0dfc3",
+            "kafka.jsonl.gz": "d8437afa6747d1b61f0749b2a41b67302a21a5dc777e26f5fa615adff5c12727",
+            "simulation.log": "f27d772ecdd6bb5c67154c5b2af41dc8e09e833b07a3ee91360849f17af9d656",
+            "ingestion.log": "7d8159216075179dafaa3fb1c63b7bebe299c83302e487dd7a69b2f887d7adda",
+            "spark-adaptive.log": "2be041baf0e7de71f2c591a29fb73664c4d4073ca9d0525fb8d99f8bac703056",
+            "checkpoint-adaptive/wp12-query.json": "319327d9af0d3fa24fbec16bc71f4d5dc653cc1d4c17b9fde9ea8a711029ade1",
+            "control.jsonl": "3409eb124b1288fef7906a1bb048ca99242ffaa4dba6cec4a3f3275bcde44f8c",
+            "phases.jsonl": "ec113488f0df66449bb22c5c7f58f0aa8308cdab694fe0b09a78fe37b4ba893c"
+          }
+        }
+      ]
+    }
+  }
+}

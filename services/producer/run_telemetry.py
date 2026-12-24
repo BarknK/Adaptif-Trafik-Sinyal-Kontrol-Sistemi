@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 from xml.etree.ElementTree import ParseError
 
 from .kafka_publisher import PublishError, open_publisher
-from .run_simulation import positive_int, run_steps, step_delay_seconds
+from .run_simulation import add_run_output_arguments, positive_int, run_steps, step_delay_seconds
 from .sumo_client import SumoClient, SumoError, TRACI_ERRORS, load_project_config
 from .telemetry_collector import TelemetryCollector, load_telemetry_settings
 from .telemetry_schema import EVENT_TYPES, RunIdentity
@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kafka", action="store_true", help="Publish raw telemetry to Kafka.")
     parser.add_argument("--bootstrap-servers", help="Kafka bootstrap endpoint override.")
     parser.add_argument("--internal", action="store_true", help="Use the Compose-network endpoint.")
+    add_run_output_arguments(parser)
     args = parser.parse_args(argv)
     try:
         settings = load_telemetry_settings(
@@ -48,7 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     counts = Counter()
     collector = None
     try:
-        with SumoClient(project, args.scenario, args.seed, gui=False) as simulation:
+        with SumoClient(project, args.scenario, args.seed, gui=False, tripinfo=args.tripinfo,
+                        summary=args.summary, until_end=args.until_end) as simulation:
             output = args.jsonl.open("x", encoding="utf-8") if args.jsonl else nullcontext()
             with output as stream, (
                 open_publisher(project.root, args.bootstrap_servers, args.internal)

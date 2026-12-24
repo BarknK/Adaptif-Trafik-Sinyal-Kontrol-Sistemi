@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-13T03:24:43.383760+00:00",
+  "protocol": {
+    "stage": "pilot",
+    "steps": 180,
+    "simulation_step_s": 1,
+    "step_delay_s": 0.25,
+    "sample_every_steps": 5,
+    "window_s": 10,
+    "lateness_s": 5,
+    "spark": "live_both_modes",
+    "spark_ready_settle_s": 5,
+    "runtime": {
+      "python": "3.12.16",
+      "pyspark": "4.0.1",
+      "traci": "1.26.0",
+      "sumo": "1.26.0",
+      "confluent_kafka": "2.12.2",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+      "kafka": {
+        "kafka_2.13-4.1.2.jar": "7bb9b7db4d7877d2ab4c0a7ae40ad2cf96a4c5735b9f68432cce30157f4aeabd"
+      },
+      "clickhouse_binary_sha256": "6a96266c0f00897225f9bb2ab0f965111298da75d7ec1b67465c6c9d5cf5ae81",
+      "spark_connector_jars": {
+        "commons-pool2-2.12.0.jar": "6d3bd18df8410f3e31b031aca582cc109342358a62a2759ebd0c4cdf30d06f8b",
+        "kafka-clients-3.9.1.jar": "7568b998572d256f0b7bc0afdc1b7a2588b8b08415c62ce314c864a6851ae9d9",
+        "spark-sql-kafka-0-10_2.13-4.0.1.jar": "a9c5366a61087e7e7ff903c3dc160e80b33d2ea04d365e0795cc4a58befc3a16",
+        "spark-token-provider-kafka-0-10_2.13-4.0.1.jar": "adaf5b803fdffc4d8d95dad73c11d26f991e590d81ce1b31aa429595aa1c4733"
+      },
+      "environment": "standalone_loopback"
+    },
+    "input_sha256": {
+      "normal/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed42.rou.xml": "75f116f67738d89f7b4126bfd6a75519427044be5c43928c55a93363bc354878",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed42.sumocfg": "669d3a553060e932f799b1f0d5e2b241b0923e7c70fc9ee295b82452e41e3029",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "normal/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed123.rou.xml": "1e9a177a46b0fade64db2f5184139787258b0de82bb78096f1f7d21286604744",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed123.sumocfg": "ae67d7ab70c4327961d03294003ee0b12aacbf33bda929f5473e0ab94fbf1b23",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "normal/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/normal-seed456.rou.xml": "749451d45698545f435e4015cd14e16234bea0a2128184e919d321afed9d13a1",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/normal-seed456.sumocfg": "09e5e95bc2a86a4f52699c0857fe54004cd919d47f0de96ee932df2b457d8fc8",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed42.rou.xml": "5a3ba829f11a530e18c186fe8017a05fa4ed892536e73b9ace0ea29a4b5d93a2",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed42.sumocfg": "78e83c1b2e8c798721a6768421eb689ad249307090c6fee7b082a35801ba7d64",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed123.rou.xml": "6f5896914fbe2da6ae443252b4a754106208de17b579b5c9183ba60517414a1d",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed123.sumocfg": "b18c00811444ed1ec634fd5fee1cd4e19887fbc931a0fcc80520e94809fa0ea9",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "main_road_surge/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/main_road_surge-seed456.rou.xml": "544e7ee43692cd8e9294bca85de0edc87c898ece6d127aa3e81dd7ac0da7d2e3",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/main_road_surge-seed456.sumocfg": "1a481d4e458a3bb4ba8214f60559c8f73a2178436da216bc8a43835744601444",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/42": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed42.rou.xml": "b40c3be272fd926b14409309396acca618e339b17f40652075b0565fdf331bf6",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed42.sumocfg": "968e70c8b76a351b2fc0f38cbd80a432f3d800f34a4e7e125963fb6d1b51d9b5",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/123": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed123.rou.xml": "ed02d57b3c6c9f17227d9edfd43036aec4c04c71f82a931b9305c2e72d529342",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed123.sumocfg": "9944a08ac80455e2474b07d006b369420cad477c538acbb131d1301d5cc53fcd",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      },
+      "side_road_surge/456": {
+        "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+        "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+        "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+        "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+        "simulation/routes/side_road_surge-seed456.rou.xml": "92b75166dbc6cecd84711c04627e51035d4c7787ea2865420b3fb846d638053f",
+        "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+        "simulation/scenarios/side_road_surge-seed456.sumocfg": "2e934f3193e5e4bf90bff2df8b098111ca814c54baadbfbf4391e6e48db78392",
+        "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+      }
+    },
+    "cases": [
+      "normal/42/adaptive"
+    ]
+  },
+  "cases": {
+    "normal/42/adaptive": {
+      "status": "success",
+      "attempts": [
+        {
+          "scenario": "normal",
+          "seed": 42,
+          "mode": "adaptive",
+          "run_id": "8115a920-f228-4873-8fda-08ea7f7cd545",
+          "directory": "cases/normal-seed42-adaptive-8115a920-f228-4873-8fda-08ea7f7cd545",
+          "started_at_utc": "2026-12-13T03:24:43.386626+00:00",
+          "status": "failed",
+          "error": "tripinfo and SUMO summary disagree on running vehicles",
+          "ended_at_utc": "2026-12-13T03:25:58.479958+00:00"
+        },
+        {
+          "scenario": "normal",
+          "seed": 42,
+          "mode": "adaptive",
+          "run_id": "7790a017-96b9-4094-ae6d-9cd6c93a1ab5",
+          "directory": "cases/normal-seed42-adaptive-7790a017-96b9-4094-ae6d-9cd6c93a1ab5",
+          "started_at_utc": "2026-12-13T03:26:20.694575+00:00",
+          "status": "success",
+          "ended_at_utc": "2026-12-13T03:27:40.197305+00:00",
+          "traffic": {
+            "arrived": 6,
+            "running_at_end": 77,
+            "undeparted_in_tripinfo": 1,
+            "pending_insertion_at_end": 1,
+            "removed_after_departure": 0,
+            "discarded_at_end": 0,
+            "departed": 83,
+            "network_arrivals_per_sim_hour": 120.0,
+            "mean_arrived_trip_time_s": 97.0,
+            "mean_arrived_waiting_time_s": 14.333333333333334,
+            "mean_arrived_stops": 0.6666666666666666,
+            "mean_arrived_trip_speed_mps": 10.175050934202433,
+            "arrived_trips_with_speed": 6,
+            "teleports": 0,
+            "collisions": 0
+          },
+          "evidence_sha256": {
+            "result.json": "200cb352201725f4bbd257a215694ee671d3f49ba63b5bd586c7e925b3e0f8b6",
+            "commands.json": "48a16ec97738267dd9d90f3104553b8880cb7e00a2e2e3794037161b4698a32b",
+            "trips.xml": "8b24a67c920b3991841a54d9352264da1733869226707d32c1b733e3c25a3977",
+            "summary.xml": "c3fc79354932f353115126bbaaede8d0dddabf0893c3bf41d53b62338d517a5f",
+            "kafka.jsonl.gz": "676bae25ec190422805f0f81031593a7ed9895a9d3562e9db4b5064f24b6f3a5",
+            "simulation.log": "b336c83769db7ce9c58e6ca5dc754fc042468be92296bb238a97214b857677d2",
+            "ingestion.log": "1df1b21dcb714b25f354b57ae7bc80d309a934fbafeb02d75389e30310cfeae9",
+            "spark-adaptive.log": "3e4d8a97c2e58f1a01d82da90677ec515bc028a808d4f2068b10261f3ef86dea",
+            "checkpoint-adaptive/wp12-query.json": "fbfa63b9c11806b3e7222f74ffb25999fd768524eaf080e40e9532566ec1df74",
+            "control.jsonl": "100a8e4cf35b4a6b2eb695e4f44d3bca7093546dcccd810fbc58183c697cc89d",
+            "phases.jsonl": "a657e3ccc41159bf9f6f2914bf584ae4f654a9d3560328ee46f2103791ea73c2"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -34,6 +34,9 @@ Thumbs.db
 *~
 /tmp/
 *.log
+# The packaged WP22 manifest hashes these selected experiment logs.
+!/experiments/evidence/wp22/cases/**/*.log
+!/experiments/evidence/wp22-pilot/cases/**/*.log
 /logs/
 
 # Simülasyon çıktıları, ham koşu verileri ve yerel servis verileri

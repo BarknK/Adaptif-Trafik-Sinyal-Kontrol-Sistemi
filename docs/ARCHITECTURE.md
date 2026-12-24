@@ -1,17 +1,17 @@
-# Ön mimari
+# Sistem mimarisi
 
-Bu belge hedef bileşenleri ve veri akışını tanımlar. WP08 ile üretici katmanı, mevcut Python TraCI oturumundan yapılandırılabilir aralıklarla yerel telemetri kayıtları üretiyor. WP10 bu kayıtları isteğe bağlı olarak Kafka’ya yayımlar. WP11 Spark ile ham telemetriyi okur. WP12 simülasyon zamanına göre kavşak pencerelerini hesaplar. [Pencere sözleşmesi](WINDOW_METRICS.md)
+Aşağıdaki adlar birleşik Compose yapılandırmasında kullanılır. SUMO ve TraCI aynı konteynerde çalışır. WP08 ile üretici katmanı, mevcut Python TraCI oturumundan yapılandırılabilir aralıklarla yerel telemetri kayıtları üretiyor. WP10 bu kayıtları isteğe bağlı olarak Kafka’ya yayımlar. WP11 Spark ile ham telemetriyi okur. WP12 simülasyon zamanına göre kavşak pencerelerini hesaplar. [Pencere sözleşmesi](WINDOW_METRICS.md)
 
 ## Bileşen sorumlulukları
 
-| Bileşen | Önerilen ad | Sorumluluk |
+| Bileşen | Compose servisi | Sorumluluk |
 | --- | --- | --- |
-| SUMO | `sumo` | OpenStreetMap tabanlı yol ağında trafik ve sinyal durumlarını simüle eder. |
-| Python veri üreticisi | `traffic-producer` | TraCI istemcisi SUMO oturumunu yönetir. WP08 toplayıcısı araç, şerit, kavşak ve simülasyon kayıtları üretir. WP10 isteğe bağlı Kafka yayını sağlar. |
+| SUMO | `baseline` / `adaptive` | OpenStreetMap tabanlı yol ağında trafik ve sinyal durumlarını simüle eder. |
+| Python veri üreticisi | `baseline` / `adaptive` | TraCI istemcisi SUMO oturumunu yönetir. WP08 toplayıcısı araç, şerit, kavşak ve simülasyon kayıtları üretir. WP10 isteğe bağlı Kafka yayını sağlar. |
 | Kafka | `kafka` | Ham gözlemleri, pencere metriklerini ve kontrol olaylarını taşır. |
 | Spark | `spark` | Structured Streaming işini yürütmek için kullanılacak işlem altyapısıdır. |
-| Akış analizi | `traffic-streaming` | Kuyruk uzunluğu, ortalama bekleme süresi, ortalama hız ve doluluğu kısa pencerelerde kavşak bazında hesaplar. |
-| Karar ve kontrol | `traffic-controller` | Kavşak metriklerini eşiklerle değerlendirir. Yüksek yoğunluk belirlenen sayıda ardışık pencere boyunca sürerse uygun ön tanımlı planı seçer ve güvenli faz geçişiyle TraCI üzerinden uygular. |
+| Akış analizi | `spark` | Kuyruk uzunluğu, ortalama bekleme süresi, ortalama hız ve doluluğu kısa pencerelerde kavşak bazında hesaplar. |
+| Karar ve kontrol | `adaptive` | Kavşak metriklerini eşiklerle değerlendirir. Yüksek yoğunluk belirlenen sayıda ardışık pencere boyunca sürerse uygun ön tanımlı planı seçer ve güvenli faz geçişiyle TraCI üzerinden uygular. |
 | ClickHouse | `clickhouse` | Pencere metriklerini ve kontrol olaylarını saklar. |
 | Grafana | `grafana` | ClickHouse verileriyle kavşakların anlık durumunu, seçili planı, kuyruk ve bekleme göstergelerini ve kontrol değişikliklerinin zaman çizelgesini gösterir. |
 
@@ -21,7 +21,7 @@ SUMO çalıştırıcısı simülasyonu ilerletir ve adım bilgilerini salt okunu
 
 ## Yerel Kafka altyapısı
 
-Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu tanımlar. Host istemcileri `localhost:9092`, gelecekteki Compose servisleri `kafka:29092` üzerinden bağlanır. Üç konu proje yapılandırmasından okunur, eksik olanlar başlangıç komutuyla oluşturulur. Altyapı testi proje konularından ayrı bir deneme konusu kullanır. [Konu ayarları, çalışma ve doğrulama](KAFKA.md)
+Kök Compose dosyası tek KRaft broker’ını ve kalıcı Kafka volume’unu tanımlar. Host istemcileri `localhost:9092`, Compose servisleri `kafka:29092` üzerinden bağlanır. Üç konu proje yapılandırmasından okunur, eksik olanlar başlangıç komutuyla oluşturulur. Altyapı testi proje konularından ayrı bir deneme konusu kullanır. [Konu ayarları, çalışma ve doğrulama](KAFKA.md)
 
 ## Uçtan uca veri akışı
 
@@ -41,5 +41,5 @@ WP20, Kafka-only Compose tabanını Spark, SUMO, ClickHouse ve Grafana ile geni�
 ## Yapılandırma kuralları
 
 - [`config/project.json`](../config/project.json) depoda sürümlenen ortak ayarları içerir. Servis ve Kafka topic adlarının kaynağı bu dosyadır. JSON’daki `null` bekleyen bir kararı gösterir. Dosya yolları depo köküne göre, süre anahtarları saniye cinsinden tanımlanır.
-- [`.env.example`](../.env.example) ortama bağlı değişkenleri belgeler. Boş değerler ileride yerel ortama göre doldurulur. Gelecekteki yerel `.env` dosyası Git dışında tutulur. Kimlik bilgileri ve gizli anahtarlar sürümlenmez. WP01’de bu ayarları okuyan bir servis mevcut değildir.
-- Ağ, rota ve senaryo tanımları `simulation/` altında sürümlenebilir. Ham simülasyon çıktıları `simulation/output/`, ham deney çıktıları `results/raw/`, diğer yerel servis verileri `.local/` altında tutulur. Sürümlenecek nihai deney sonuçlarına `results/` altında yer verilir.
+- [`.env.example`](../.env.example) ortama bağlı değişkenleri belgeler. Boş değerler ileride yerel ortama göre doldurulur. Gelecekteki yerel `.env` dosyası Git dışında tutulur. Kimlik bilgileri ve gizli anahtarlar sürümlenmez. Yerel çalıştırıcı `.local/compose.env` kullanır.
+- Ağ, rota ve senaryo tanımları `simulation/` altında sürümlenebilir. Ham simülasyon çıktıları `simulation/output/`, ham deney çıktıları `results/raw/`, diğer yerel servis verileri `.local/` altında tutulur. Deney kanıtları `experiments/evidence/wp22/` altında saklanır.

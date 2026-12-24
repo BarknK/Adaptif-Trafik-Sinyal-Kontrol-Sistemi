@@ -170,8 +170,12 @@ class SumoClient:
     """Use as a context manager, or pair start() with close() in a finally block."""
 
     def __init__(self, config: ProjectConfig, scenario: str, seed: int, *, gui: bool | None = None,
-                 additional_files: tuple[Path, ...] = ()):
+                 additional_files: tuple[Path, ...] = (), tripinfo: Path | None = None,
+                 summary: Path | None = None, until_end: bool = False):
         self._additional_files = additional_files
+        self._tripinfo = tripinfo
+        self._summary = summary
+        self._until_end = until_end
         self.config_file = config.scenario_file(scenario, seed)
         self.target_traffic_lights = config.target_traffic_lights
         self.baseline_program = config.baseline_program
@@ -210,6 +214,14 @@ class SumoClient:
         ]
         if self._additional_files:
             command.extend(("--additional-files", ",".join(str(path) for path in self._additional_files)))
+        for option, output in (("--tripinfo-output", self._tripinfo), ("--summary-output", self._summary)):
+            if output is not None:
+                if output.exists():
+                    raise FileExistsError(output)
+                command.extend((option, str(output.resolve())))
+        if self._tripinfo is not None:
+            command.extend(("--tripinfo-output.write-unfinished", "true",
+                            "--tripinfo-output.write-undeparted", "true"))
         if self.gui:
             command.append("--start")
 
@@ -232,6 +244,8 @@ class SumoClient:
                 raise SumoError(f"Expected {self.baseline_program!r} before the first step, got {programs}.")
             end_time = self._session.simulation.getEndTime()
             self._end_time = end_time if end_time >= 0 else None
+            if self._until_end and self._end_time is None:
+                raise SumoError("A configured end time is required for --until-end.")
         except (OSError, *TRACI_ERRORS) as error:
             self._close_after_error()
             raise SumoError(f"Could not start SUMO with {self.config_file.name}: {error}") from error
@@ -281,7 +295,7 @@ class SumoClient:
         simulation = self._session.simulation
         return (
             self._end_time is not None and simulation.getTime() >= self._end_time
-            or simulation.getMinExpectedNumber() == 0
+            or (not self._until_end and simulation.getMinExpectedNumber() == 0)
         )
 
     def simulation_info(self) -> SimulationInfo:

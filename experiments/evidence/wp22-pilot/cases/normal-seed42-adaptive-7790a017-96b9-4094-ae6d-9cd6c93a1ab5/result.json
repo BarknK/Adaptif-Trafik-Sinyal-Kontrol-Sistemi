@@ -1,0 +1,224 @@
+{
+  "traffic": {
+    "arrived": 6,
+    "running_at_end": 77,
+    "undeparted_in_tripinfo": 1,
+    "pending_insertion_at_end": 1,
+    "removed_after_departure": 0,
+    "discarded_at_end": 0,
+    "departed": 83,
+    "network_arrivals_per_sim_hour": 120.0,
+    "mean_arrived_trip_time_s": 97.0,
+    "mean_arrived_waiting_time_s": 14.333333333333334,
+    "mean_arrived_stops": 0.6666666666666666,
+    "mean_arrived_trip_speed_mps": 10.175050934202433,
+    "arrived_trips_with_speed": 6,
+    "teleports": 0,
+    "collisions": 0
+  },
+  "intersections": {
+    "1625834504": {
+      "samples": 36,
+      "mean_queue_m": 7.960503614955033,
+      "peak_queue_m": 42.00790287131289,
+      "vehicle_observations": 74,
+      "mean_waiting_s": 5.783783783783784,
+      "mean_speed_mps": 3.3947541153840333
+    },
+    "5553356464": {
+      "samples": 36,
+      "mean_queue_m": 11.418863545424875,
+      "peak_queue_m": 79.51241340026638,
+      "vehicle_observations": 199,
+      "mean_waiting_s": 4.874371859296482,
+      "mean_speed_mps": 8.859989234913996
+    },
+    "donanma_joined": {
+      "samples": 36,
+      "mean_queue_m": 5.710073525309848,
+      "peak_queue_m": 21.01567173951046,
+      "vehicle_observations": 41,
+      "mean_waiting_s": 13.512195121951219,
+      "mean_speed_mps": 2.031462311796872
+    }
+  },
+  "pipeline": {
+    "schema_version": 1,
+    "run_id": "7790a017-96b9-4094-ae6d-9cd6c93a1ab5",
+    "control_mode": "adaptive",
+    "scenario_id": "normal",
+    "seed": 42,
+    "observation": {
+      "from_utc": "2026-12-13T03:26:44.005742+00:00",
+      "to_utc": "2026-12-13T03:27:33.441711+00:00",
+      "wall_seconds": 49.435969,
+      "first_step": 1,
+      "last_step": 180,
+      "sample_every_steps": 5,
+      "include_final_step": false
+    },
+    "rates": {
+      "raw": {
+        "records": 818,
+        "records_per_wall_second": 16.54665654475186
+      },
+      "metrics": {
+        "records": 51,
+        "records_per_wall_second": 1.031637510736363
+      },
+      "control": {
+        "records": 43,
+        "records_per_wall_second": 0.869812018856149
+      }
+    },
+    "raw_by_type": {
+      "lane": 360,
+      "simulation": 36,
+      "vehicle": 314,
+      "intersection": 108
+    },
+    "control_by_status": {
+      "proposed": 9,
+      "refreshed": 21,
+      "declined": 6,
+      "applying": 3,
+      "applied": 3,
+      "finished": 1
+    },
+    "non_applied_control_records": 40,
+    "published_metric_ids_without_matched_verified_application": 48,
+    "continuity": {
+      "1625834504": {
+        "expected_samples": 36,
+        "observed_samples": 36,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 17
+      },
+      "5553356464": {
+        "expected_samples": 36,
+        "observed_samples": 36,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 17
+      },
+      "donanma_joined": {
+        "expected_samples": 36,
+        "observed_samples": 36,
+        "missing_samples": 0,
+        "coverage_fraction": 1.0,
+        "missing_steps_first_50": [],
+        "longest_missing_streak": 0,
+        "off_schedule_samples": 0,
+        "finalized_metric_records": 17
+      }
+    },
+    "latency_s": {
+      "max_accepted_earliest_elapsed_s": 120,
+      "from_earliest": {
+        "n": 3,
+        "min": 6.887205,
+        "mean": 7.598576333333334,
+        "p50": 7.954096,
+        "p95": 7.954428,
+        "max": 7.954428
+      },
+      "from_newest": {
+        "n": 3,
+        "min": 5.615982,
+        "mean": 6.31531,
+        "p50": 6.664808,
+        "p95": 6.66514,
+        "max": 6.66514
+      },
+      "by_disposition": {
+        "measured": 3
+      },
+      "events": [
+        {
+          "event_id": "6e20c173-7bc1-5454-88a6-5f2b97ab8914",
+          "metric_id": "c05c09338d3026f33666c67f43126a82ec7d3d779fc3b129389065de4352cc63",
+          "intersection_id": "1625834504",
+          "verified_applied_at_utc": "2026-12-13T03:27:08.112647+00:00",
+          "earliest_sample_utc": "2026-12-13T03:27:00.158551+00:00",
+          "newest_sample_utc": "2026-12-13T03:27:01.447839+00:00",
+          "window_end_s": 70,
+          "applied_simulation_time_s": 91.0,
+          "earliest_elapsed_s": 7.954096,
+          "newest_elapsed_s": 6.664808,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "4902d15a-3bcd-50a4-8c91-ecf0727d46c2",
+          "metric_id": "65e689e18642eb144e0db171c37c9da9d49b0389e28234cd8983723574f35242",
+          "intersection_id": "5553356464",
+          "verified_applied_at_utc": "2026-12-13T03:27:08.112979+00:00",
+          "earliest_sample_utc": "2026-12-13T03:27:00.158551+00:00",
+          "newest_sample_utc": "2026-12-13T03:27:01.447839+00:00",
+          "window_end_s": 70,
+          "applied_simulation_time_s": 91.0,
+          "earliest_elapsed_s": 7.954428,
+          "newest_elapsed_s": 6.66514,
+          "disposition": "measured"
+        },
+        {
+          "event_id": "f68fa89a-1324-5e41-a8ef-fa1656fa89ef",
+          "metric_id": "bbd9721ad4f4d39c85d91b2ffbe6045a308f0f4b82cf66b4aa6846d7cd222a11",
+          "intersection_id": "donanma_joined",
+          "verified_applied_at_utc": "2026-12-13T03:27:12.202042+00:00",
+          "earliest_sample_utc": "2026-12-13T03:27:05.314837+00:00",
+          "newest_sample_utc": "2026-12-13T03:27:06.586060+00:00",
+          "window_end_s": 90,
+          "applied_simulation_time_s": 107.0,
+          "earliest_elapsed_s": 6.887205,
+          "newest_elapsed_s": 5.615982,
+          "disposition": "measured"
+        }
+      ]
+    },
+    "diagnostics": {
+      "raw": {},
+      "metrics": {},
+      "control": {}
+    },
+    "conflicting_record_ids": []
+  },
+  "eligible_live_metrics": 48,
+  "controller_reasons": {
+    "classified_level": 9,
+    "new_supporting_window": 21,
+    "superseded_by_new_window": 4,
+    "verified_cycle_boundary": 3,
+    "program_phase_and_clock_verified": 3,
+    "simulation_finished": 3
+  },
+  "simulation_started_at_utc": "2026-12-13T03:26:44.005742+00:00",
+  "simulation_ended_at_utc": "2026-12-13T03:27:31.352660+00:00",
+  "simulation_process_wall_s": 47.34747013700007,
+  "observation_ended_at_utc": "2026-12-13T03:27:33.441711+00:00",
+  "input_sha256": {
+    "config/project.json": "8ba18e959c012b5f8067eb3187718933ad6c3b8b75daaed35bc506e82b8a17c4",
+    "simulation/network/kocaeli-golcuk-d130.osm": "4abc3557ea76a900b338fe75e490dfcc57fde044cab9ced546323509dc1f088a",
+    "simulation/network/traffic-lights.add.xml": "feb06d8f336ef36617590f8f0d5e03c21f4ccd134795efe1c1fa503aaaa0dcf5",
+    "simulation/network/kocaeli-golcuk-d130.net.xml": "964a0b936fa621e8b2dfea72fa7972d19a8e2fae35aebe2c819169b63f37af4f",
+    "simulation/routes/normal-seed42.rou.xml": "75f116f67738d89f7b4126bfd6a75519427044be5c43928c55a93363bc354878",
+    "simulation/scenarios/fixed-normal.add.xml": "65d4074541acfb4ab7026b2d5f3b7f2949ad2a1a27937aeba64c5cb99a6344a8",
+    "simulation/scenarios/normal-seed42.sumocfg": "669d3a553060e932f799b1f0d5e2b241b0923e7c70fc9ee295b82452e41e3029",
+    "simulation/scenarios/traffic-demand.json": "43321f6c7ab02b75ee66f90f369b953333872032a5d2911eed39ef1cd3ceaa3f"
+  },
+  "protocol": {
+    "steps": 180,
+    "simulation_step_s": 1,
+    "step_delay_s": 0.25,
+    "sample_every_steps": 5,
+    "window_s": 10,
+    "lateness_s": 5,
+    "spark": "live_both_modes"
+  }
+}

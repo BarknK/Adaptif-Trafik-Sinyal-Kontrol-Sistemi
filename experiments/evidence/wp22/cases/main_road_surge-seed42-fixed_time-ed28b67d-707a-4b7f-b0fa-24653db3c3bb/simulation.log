@@ -1,0 +1,9 @@
+Scenario: main_road_surge (seed 42)
+Run ID: ed28b67d-707a-4b7f-b0fa-24653db3c3bb
+Simulation time: 0 -> 1800 s (1800 steps)
+Vehicles: 906 departed, 898 arrived
+Samples: 360
+Records: vehicle=7869, lane=3600, intersection=1080, simulation=360
+Observed intersections: 1625834504, 5553356464, donanma_joined
+Target signal programs: 1625834504=fixed_normal, 5553356464=fixed_normal, donanma_joined=fixed_normal
+Status: completed

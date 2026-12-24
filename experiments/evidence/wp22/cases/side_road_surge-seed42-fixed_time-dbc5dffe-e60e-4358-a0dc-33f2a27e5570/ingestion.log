@@ -1,0 +1,6 @@
+{"batch": 1, "rows": {"intersection_metrics": 100}}
+{"batch": 2, "rows": {"intersection_metrics": 100}}
+{"batch": 3, "rows": {"intersection_metrics": 100}}
+{"batch": 4, "rows": {"intersection_metrics": 100}}
+{"batch": 5, "rows": {"intersection_metrics": 100}}
+{"batch": 6, "rows": {"intersection_metrics": 37}}

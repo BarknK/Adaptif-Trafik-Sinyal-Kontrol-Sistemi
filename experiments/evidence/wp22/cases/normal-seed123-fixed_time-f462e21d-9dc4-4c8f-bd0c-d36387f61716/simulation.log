@@ -1,0 +1,9 @@
+Scenario: normal (seed 123)
+Run ID: f462e21d-9dc4-4c8f-bd0c-d36387f61716
+Simulation time: 0 -> 1800 s (1800 steps)
+Vehicles: 756 departed, 749 arrived
+Samples: 360
+Records: vehicle=5329, lane=3600, intersection=1080, simulation=360
+Observed intersections: 1625834504, 5553356464, donanma_joined
+Target signal programs: 1625834504=fixed_normal, 5553356464=fixed_normal, donanma_joined=fixed_normal
+Status: completed

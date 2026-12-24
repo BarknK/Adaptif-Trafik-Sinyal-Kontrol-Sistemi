@@ -1,0 +1,5 @@
+# The WP22 manifest and WP23 report regeneration use these exact bytes.
+/config/project.json -text
+/simulation/** -text
+/experiments/evidence/** -text
+/docs/wp23/** -text
