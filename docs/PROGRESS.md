@@ -24,5 +24,5 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP20 — Entegre Compose modeli hazırlandı. Resmî ayrıştırıcı ve bağımsız Kafka/SUMO/Spark/ClickHouse doğrulaması geçti. Docker build, konteyner ağı/kalıcılığı ve Grafana eklenti çalışma testleri açık. [Başlatma ve açık kontroller](COMPOSE_STACK.md)
 - [x] WP21 — İki kolda da canlı Spark ile sabit/adaptif eşleştirme, üç güvenli uygulama, faz denetimi, tekrar ve hata kontrolleri geçti. Altı pano sorgusu salt okunur ClickHouse kullanıcısıyla doğrulandı. Docker ve Grafana eklenti çalışma testleri açık. [Kontrol matrisi ve WP22 hazırlığı](INTEGRATION_MATRIX.md)
 - [x] WP22 — Resmî matris 18/18 ve doğrulanmış çift 9/9. [Deney protokolü](MATCHED_EXPERIMENTS.md)
-- [ ] WP23 — Bekliyor.
+- [x] WP23 — Dokuz eşleştirilmiş deney çiftinin analizi, beş şekil ve Türkçe akademik rapor tamamlandı. [Rapor](wp23/report.md)
 - [ ] WP24 — Bekliyor.

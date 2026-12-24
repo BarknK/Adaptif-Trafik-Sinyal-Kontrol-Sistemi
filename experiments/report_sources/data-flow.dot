@@ -1,0 +1,23 @@
+digraph flow {
+  graph [bgcolor="#ffffff", pad=0.20, rankdir=TB, nodesep=0.35, ranksep=0.44, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, margin="0.14,0.09",
+        color="#91a7b5", fillcolor="#f2f6fa", fontcolor="#182839"];
+  edge [fontname="DejaVu Sans", fontsize=10.5, color="#526774", arrowsize=0.7];
+  obs [label="SUMO örneği • 5 sim. sn\nrun_id + event_id + kaynak UTC"];
+  raw [label="Kafka: traffic.telemetry.raw"];
+  win [label="Spark • 10 sim. sn pencere\n5 sn lateness + metric_id"];
+  met [label="Kafka: traffic.intersection.metrics"];
+  decide [label="Adaptif sınıflandırma\nve program önerisi"];
+  fixed [label="Sabit mod\nfixed_normal"];
+  boundary [label="Doğal tüm-kırmızı → faz 0 sınırı\nProgramı uygula ve TraCI’dan geri oku", fillcolor="#e5f4ed"];
+  audit [label="Kafka: traffic.control.events\nÖneri ve doğrulanmış uygulama ayrı"];
+  timer [label="WP19 • uygulama UTC eksi kaynak UTC\nYalnız doğrulanmış uygulamalar", fillcolor="#e5f4ed"];
+  obs -> raw -> win -> met;
+  met -> decide [label="Adaptif koşu"];
+  obs -> fixed [label="Sabit koşuda plan korunur"];
+  {rank=same; met; fixed;}
+  decide -> boundary [label="Uygun öneri"];
+  boundary -> audit [label="Olay kimliği + kaynak metric_id"];
+  audit -> timer;
+  win -> timer [label="En eski / en yeni katkı UTC", constraint=false, color="#00796d"];
+}

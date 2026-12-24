@@ -1,0 +1,24 @@
+digraph architecture {
+  graph [bgcolor="#ffffff", pad=0.22, rankdir=TB, nodesep=0.36, ranksep=0.48, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=14, margin="0.15,0.10",
+        color="#9aabb8", fillcolor="#f2f6fa", fontcolor="#182839"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#526774", fontcolor="#30485d", arrowsize=0.7];
+  subgraph cluster_sumo {
+    label="Simülasyon ve tek TraCI bağlantısı"; color="#a8bbc9"; style=rounded;
+    sumo [label="SUMO\nGölcük D-130 ağı", fillcolor="#e4eef9"];
+    python [label="Python üretici / denetleyici\nSabit veya adaptif koşu"];
+    {rank=same; sumo; python;}
+    sumo -> python [label="TraCI", dir=both];
+  }
+  kafka [label="Apache Kafka\nHam telemetri • Pencereler • Kontrol olayları", fillcolor="#e4eef9"];
+  spark [label="Spark Structured Streaming\nKavşak ve koşu başına pencere"];
+  ch [label="ClickHouse\nPencereler ve kontrol olayları"];
+  g [label="Grafana\nKavşak ve kontrol panosu"];
+  python -> kafka [label="Telemetri\nve olay"];
+  kafka -> python [label="Pencere\n(adaptif)", constraint=false, color="#00796d"];
+  kafka -> spark [label="Ham telemetri"];
+  spark -> kafka [label="Kapanmış pencere", constraint=false, color="#00796d"];
+  kafka -> ch [label="Analitik aktarım"];
+  ch -> g [label="Pano sorgusu"];
+  {rank=same; spark; ch;}
+}
