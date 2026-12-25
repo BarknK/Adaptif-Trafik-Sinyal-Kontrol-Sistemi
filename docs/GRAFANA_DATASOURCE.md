@@ -1,5 +1,9 @@
 # Grafana ClickHouse veri kaynağı
 
+**25 Aralık 2026 güncellemesi.** Sabit ve adaptif Docker Compose koşuları Grafana API kontrolünü geçti. İki koşu tarayıcıda incelendi ve konteynerler yeniden oluşturulduktan sonra tekrar görüntülendi. [Canlı test kayıtları ve sınırlar](FINAL_AUDIT.md#canlı-doğrulama)
+
+Aşağıdaki önceki aşamalara ait test durumları, ilgili çalıştırmanın yapıldığı ortamı yansıtır.
+
 WP17, ClickHouse’taki WP16 raporlama görünümlerini Grafana’ya bağlar. Veri kaynağının adı **Traffic ClickHouse**, sabit UID’si `traffic-clickhouse`. Kurulum Grafana OSS **13.4.0**, resmî `grafana-clickhouse-datasource` **4.25.0** ve ClickHouse **25.8.33.6 LTS** kullanır. Grafana loopback üzerinde HTTP 3000, ClickHouse yerelde native TCP 9000 ve WP16 için HTTP 8123 kullanır. Grafana arayüzü oturum açmayı gerektirir. [Grafana OSS indirmesi](https://grafana.com/grafana/download/13.4.0?edition=oss&platform=linux) · [Eklenti ve uyumluluk](https://grafana.com/grafana/plugins/grafana-clickhouse-datasource/)
 
 ## ClickHouse okuma hesabı

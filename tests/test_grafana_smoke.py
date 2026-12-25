@@ -32,3 +32,20 @@ class GrafanaSmokeTests(unittest.TestCase):
             inspect_frames(empty, "event_id")
         with self.assertRaisesRegex(ValueError, "expected no rows"):
             inspect_frames(response({"time": [1000], "event_id": ["one"]}), "event_id", expect_empty=True)
+
+    def test_signal_history_must_match_confirmed_transitions(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from infrastructure.grafana.smoke import check_dashboard
+        args = SimpleNamespace(url="http://localhost", run_id="demo", intersection=["x"],
+                               initial_program="fixed_normal")
+        target = {"rawSql": "SELECT 1"}
+        doc = {"dashboard": {"panels": [{"id": 1, "targets": [target]},
+               {"id": 7, "type": "state-timeline", "targets": [target]}]}}
+        summary = response({"Kavşak": ["Site"], "Etkin plan": ["adaptive_medium"]})
+        history = response({"time": [1, 2, 3], "Site": ["fixed_normal", "adaptive_medium", "adaptive_medium"]})
+        with patch("infrastructure.grafana.smoke.request", return_value=doc), \
+             patch("infrastructure.grafana.smoke.query_rows", side_effect=[summary, history] * 2):
+            self.assertEqual(check_dashboard(args, "", "'x'", 1), 1)
+            with self.assertRaisesRegex(ValueError, "history differs"):
+                check_dashboard(args, "", "'x'", 2)

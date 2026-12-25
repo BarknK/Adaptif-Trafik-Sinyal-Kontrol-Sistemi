@@ -1,5 +1,9 @@
 # Entegre Docker Compose çalıştırması
 
+**25 Aralık 2026 güncellemesi.** Sabit ve adaptif Docker Compose koşuları Grafana API kontrolünü geçti. İki koşu tarayıcıda incelendi ve konteynerler yeniden oluşturulduktan sonra tekrar görüntülendi. [Canlı test kayıtları ve sınırlar](FINAL_AUDIT.md#canlı-doğrulama)
+
+Aşağıdaki önceki aşamalara ait test durumları, ilgili çalıştırmanın yapıldığı ortamı yansıtır.
+
 WP20, Kafka-only `compose.yaml` dosyasını `compose.stack.yaml` ile genişletir. İlk dosya tek başına WP09 iş akışına hizmet eder. Entegre model Linux amd64 konteynerleri, Docker Engine ve Compose v2 destekli bir ortam hedefler. Statik doğrulama resmî Compose v2.40.3 ile yapıldı. Docker Desktop’ta Linux konteyner modu gerekir. ARM ana makinelerde amd64 emülasyonu ve Linux wheel’leri çalıştırmaya elverişli bir kurulum gerekir. [Compose başlangıç ve bağımlılık koşulları](https://docs.docker.com/compose/how-tos/startup-order/)
 
 | Servis | Çalıştırma ve hazır olma koşulu |
@@ -43,7 +47,7 @@ dc run --build --rm baseline
 
 Bir UUID için bu iki komuttan birini seç. Ayrı koşu komutu, bir `up` veya servis yeniden başlatmasının simülasyonu kendiliğinden tekrar üretmesini önler. Bir sonraki koşuda `python -m infrastructure.compose.local_env new-run` ile yalnız koşu UUID’sini yenile ve `dc up -d --build --wait --wait-timeout 180` çağrısını tekrarla. Spark yeni UUID için ayrı checkpoint kullanır. Aynı UUID ile Spark yeniden başlatıldığında aynı checkpoint’ten devam eder. Koşu artefakt dizini var ise SUMO işi yeniden başlatmayı reddeder.
 
-`.local/compose-runs/<UUID>/` altında sabit koşu ham JSONL, adaptif koşu kontrol ve faz izleri üretir. `TRAFFIC_RUNS_DIR` bind mount yolu gerekirse değiştirilebilir. Yerel dosyalar imaj bağlamına ve Git’e girmez. Ortam dosyası sır içerir. Docker yönetici erişimi olan kullanıcılar konteyner ortamını görebileceğinden `config --quiet` veya `config --services` kullan. Dosyayı paylaşma. ClickHouse yazım hesabı `traffic_ingest`, Grafana okuyucusu `grafana_reader` ve Grafana oturum hesabı ayrıdır. Okuyucu WP17’nin salt okunur izinlerini iki görünüme ve onların iki temel tablosuna uygular. Ingestion’ın yerel WP16 yapılandırması ayrı kalır.
+`.local/compose-runs/<UUID>/` altında sabit koşu ham JSONL, adaptif koşu kontrol ve faz izleri üretir. `TRAFFIC_RUNS_DIR` bind mount yolu gerekirse değiştirilebilir. Yerel dosyalar imaj bağlamına ve Git’e girmez. Ortam dosyası sır içerir. Docker yönetici erişimi olan kullanıcılar konteyner ortamını görebileceğinden `config --quiet` veya `config --services` kullan. Dosyayı paylaşma. ClickHouse yazım hesabı `traffic_ingest`, Grafana okuyucusu `grafana_reader` ve Grafana oturum hesabı ayrıdır. Okuyucu WP17’nin salt okunur izinlerini üç görünüme ve ilgili temel tablolara uygular. Ingestion’ın yerel WP16 yapılandırması ayrı kalır.
 
 Grafana hostta `127.0.0.1:3000` adresine açılır (`GRAFANA_HOST_PORT` değiştirilebilir). ClickHouse, Spark ve TraCI hosta port açmaz. Kafka host istemcileri `localhost:9092`, konteynerler `kafka:29092` kullanır. İlgili portlar `KAFKA_HOST_PORT` ve `KAFKA_INTERNAL_PORT` ile taşınabilir. `kafka_data`, `clickhouse_data`, `spark_checkpoints` ve `grafana_data` Compose proje adıyla ayrılır ve disk üzerinde kalır. `dc down` konteynerleri ve ağını durdurup kaldırır. Verileri korumak için `-v` kullanma. [Compose ağları](https://docs.docker.com/compose/how-tos/networking/) · [Grafana panosu](GRAFANA_DASHBOARD.md)
 

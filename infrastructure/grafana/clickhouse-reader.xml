@@ -22,6 +22,8 @@
             <profile>grafana_reader</profile>
             <quota>default</quota>
             <grants>
+                <query>GRANT SELECT ON traffic_analytics.signal_history</query>
+                <query>GRANT SELECT ON traffic_analytics.signal_observations</query>
                 <query>GRANT SELECT ON traffic_analytics.intersection_metrics_unique</query>
                 <query>GRANT SELECT ON traffic_analytics.control_events_unique</query>
                 <!-- WP16 normal views execute with the reader's permissions. -->

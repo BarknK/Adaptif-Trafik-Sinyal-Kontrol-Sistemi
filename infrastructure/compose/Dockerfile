@@ -6,6 +6,7 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 TZ=UTC
 COPY infrastructure/kafka/requirements.txt /tmp/kafka-requirements.txt
 RUN python -m pip install --no-cache-dir -r /tmp/kafka-requirements.txt
 COPY config/ config/
+COPY infrastructure/compose/local_env.py infrastructure/compose/local_env.py
 COPY infrastructure/kafka/ infrastructure/kafka/
 COPY infrastructure/clickhouse/ infrastructure/clickhouse/
 COPY infrastructure/grafana/smoke.py infrastructure/grafana/smoke.py

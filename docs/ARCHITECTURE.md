@@ -12,7 +12,7 @@ Aşağıdaki adlar birleşik Compose yapılandırmasında kullanılır. SUMO ve 
 | Spark | `spark` | Structured Streaming işini yürütmek için kullanılacak işlem altyapısıdır. |
 | Akış analizi | `spark` | Kuyruk uzunluğu, ortalama bekleme süresi, ortalama hız ve doluluğu kısa pencerelerde kavşak bazında hesaplar. |
 | Karar ve kontrol | `adaptive` | Kavşak metriklerini eşiklerle değerlendirir. Yüksek yoğunluk belirlenen sayıda ardışık pencere boyunca sürerse uygun ön tanımlı planı seçer ve güvenli faz geçişiyle TraCI üzerinden uygular. |
-| ClickHouse | `clickhouse` | Pencere metriklerini ve kontrol olaylarını saklar. |
+| ClickHouse | `clickhouse` | Pencere metriklerini, kavşakların TraCI plan gözlemlerini ve kontrol olaylarını saklar. |
 | Grafana | `grafana` | ClickHouse verileriyle kavşakların anlık durumunu, seçili planı, kuyruk ve bekleme göstergelerini ve kontrol değişikliklerinin zaman çizelgesini gösterir. |
 
 ## Yerel telemetri akışı

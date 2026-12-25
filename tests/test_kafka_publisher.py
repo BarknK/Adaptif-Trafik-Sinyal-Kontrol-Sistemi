@@ -55,3 +55,15 @@ class PublisherTests(unittest.TestCase):
         publisher = open_publisher(ROOT, "example:1234", False)
         self.assertEqual(publisher.topic, "traffic.telemetry.raw")
         self.assertEqual(producer.call_args.args[0]["bootstrap.servers"], "example:1234")
+
+    @patch("confluent_kafka.Producer")
+    def test_configurable_topic(self, _producer):
+        import tempfile
+        import os
+        with tempfile.TemporaryDirectory() as temp:
+            config = json.loads((ROOT / "config/project.json").read_text())
+            config["kafka_topics"]["raw_telemetry"] = "demo.road.raw"
+            file = Path(temp) / "cfg.json"
+            file.write_text(json.dumps(config))
+            with patch.dict(os.environ, TRAFFIC_CONFIG_PATH=str(file)):
+                self.assertEqual(open_publisher(ROOT, "localhost:9092", False).topic, "demo.road.raw")

@@ -6,4 +6,3 @@ WHERE run_id = toUUID('__RUN_ID__')
   AND status = 'applied'
   AND $__timeFilter_ms(applied_at_utc)
 ORDER BY time, sequence
-LIMIT 1000

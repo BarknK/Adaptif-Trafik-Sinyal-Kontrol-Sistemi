@@ -1,12 +1,18 @@
 """Create a private local Compose env file or assign a fresh run UUID."""
 
 import argparse
+import json
 from hashlib import sha256
 import os
 from pathlib import Path
 from secrets import token_hex
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
+
+
+def demo_defaults():
+    config = Path(__file__).resolve().parents[2] / "config/demo.json"
+    return json.loads(config.read_text(encoding="utf-8"))
 
 
 def initialize(path):
@@ -20,12 +26,7 @@ def initialize(path):
         "GRAFANA_CLICKHOUSE_PASSWORD_SHA256": sha256(reader.encode()).hexdigest(),
         "GF_SECURITY_ADMIN_PASSWORD": token_hex(24),
         "GF_SECURITY_SECRET_KEY": token_hex(32),
-        "TRAFFIC_SCENARIO": "normal",
-        "TRAFFIC_SEED": 42,
-        "TRAFFIC_MAX_STEPS": 145,
-        "TRAFFIC_SAMPLE_SECONDS": 5,
-        "TRAFFIC_STEP_DELAY": 0.45,
-        "TRAFFIC_LATENESS_SECONDS": 5,
+        **demo_defaults(),
         "KAFKA_HOST_PORT": 9092,
         "KAFKA_INTERNAL_PORT": 29092,
         "KAFKA_CONTROLLER_PORT": 29093,

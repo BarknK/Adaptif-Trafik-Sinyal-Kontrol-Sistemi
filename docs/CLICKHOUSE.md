@@ -1,6 +1,6 @@
 # ClickHouse analitik depolama
 
-WP16, Kafka’daki kapanmış WP12 kavşak pencerelerini ve WP15 kontrol olaylarını ClickHouse’a aktarır. Varsayılan veritabanı `traffic_analytics`. Ham WP10 konusu okunmaz. Uygulama zamanını ve kaynak zamanını taşıyan alanlar sonraki gecikme ölçümlerine temel sağlar.
+WP16, Kafka’daki kapanmış WP12 kavşak pencerelerini ve WP15 kontrol olaylarını ClickHouse’a aktarır. Varsayılan veritabanı `traffic_analytics`. Güncel tüketici ham telemetri konusunu da okur. Yalnız kavşak örneklerinin plan, kimlik ve zaman alanlarını `signal_observations` tablosuna ekler. `signal_history` görünümü bu gözlemleri doğrulanmış kontrol olaylarıyla birleştirir. Araç, şerit ve simülasyon kayıtları bu tabloya yazılmaz. Uygulama zamanını ve kaynak zamanını taşıyan alanlar sonraki gecikme ölçümlerine temel sağlar.
 
 ## Yerel başlatma
 

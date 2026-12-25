@@ -6,8 +6,11 @@ from pathlib import Path
 import sys
 from uuid import UUID
 
+from .local_env import demo_defaults
+
 
 def command(service, env):
+    env = {**{k: str(v) for k, v in demo_defaults().items()}, **env}
     run_value = env.get("TRAFFIC_RUN_ID")
     if not run_value:
         raise ValueError("TRAFFIC_RUN_ID must be set to the shared run UUID")
@@ -17,15 +20,15 @@ def command(service, env):
     if service == "spark":
         return "services.streaming.window_metrics", [
             "--run-id", run_id, "--checkpoint", f"/checkpoints/{run_id}",
-            "--lateness-seconds", env.get("TRAFFIC_LATENESS_SECONDS", "5"),
+            "--lateness-seconds", env["TRAFFIC_LATENESS_SECONDS"],
             "--ready-file", "/tmp/traffic-spark-ready",
         ]
     output = Path("/runs") / run_id
     arguments = [
-        "--run-id", run_id, "--scenario", env.get("TRAFFIC_SCENARIO", "normal"),
-        "--seed", env.get("TRAFFIC_SEED", "42"), "--max-steps", env.get("TRAFFIC_MAX_STEPS", "145"),
-        "--sample-interval", env.get("TRAFFIC_SAMPLE_SECONDS", "5"),
-        "--step-delay", env.get("TRAFFIC_STEP_DELAY", "0.45"),
+        "--run-id", run_id, "--scenario", env["TRAFFIC_SCENARIO"],
+        "--seed", env["TRAFFIC_SEED"], "--max-steps", env["TRAFFIC_MAX_STEPS"],
+        "--sample-interval", env["TRAFFIC_SAMPLE_SECONDS"],
+        "--step-delay", env["TRAFFIC_STEP_DELAY"],
     ]
     if service == "baseline":
         return "services.producer.run_telemetry", [*arguments, "--kafka", "--jsonl", str(output / "raw.jsonl")]

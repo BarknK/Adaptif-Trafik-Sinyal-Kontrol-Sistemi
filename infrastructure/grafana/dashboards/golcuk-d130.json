@@ -1,9 +1,9 @@
 {
   "uid": "golcuk-d130-traffic",
   "title": "Gölcük D-130 Trafik İzleme",
-  "description": "Kapanmış trafik pencereleri ve doğrulanmış sinyal uygulamaları.",
+  "description": "TraCI sinyal gözlemleri, doğrulanmış plan geçişleri ve Spark ölçümleri.",
   "schemaVersion": 41,
-  "version": 1,
+  "version": 2,
   "editable": false,
   "tags": [
     "trafik",
@@ -14,7 +14,7 @@
     "from": "now-30m",
     "to": "now"
   },
-  "refresh": "10s",
+  "refresh": "5s",
   "timepicker": {
     "refresh_intervals": [
       "5s",
@@ -91,7 +91,7 @@
       "id": 1,
       "title": "Kavşak özeti",
       "type": "table",
-      "description": "Ölçüler seçilen aralıktaki son kapanmış pencereye aittir. Gözlem yaşı, aralık bitişine göre saniyedir. Program, aralık bitişine kadar doğrulanan son uygulamadır.",
+      "description": "Etkin plan son TraCI gözlemini veya daha yeni doğrulanmış geçişi gösterir. Ölçümler son kapanmış Spark penceresine aittir.",
       "datasource": {
         "type": "grafana-clickhouse-datasource",
         "uid": "traffic-clickhouse"
@@ -110,7 +110,7 @@
             "uid": "traffic-clickhouse"
           },
           "editorType": "sql",
-          "rawSql": "WITH\nselected AS (\n    SELECT intersection_id, tupleElement(site, 2) AS display_name\n    FROM (SELECT arrayJoin([('1625834504', 'İskele Yolu'), ('5553356464', 'Belediye Önü'), ('donanma_joined', 'Donanma')]) AS site,\n                 tupleElement(site, 1) AS intersection_id)\n    WHERE intersection_id IN (${intersection:sqlstring})\n),\nlatest_metrics AS (\n    SELECT intersection_id, toUInt8(1) AS present, last_produced_at_utc, window_end_s,\n           mean_queue_length_m, mean_waiting_time_s, mean_speed_mps, mean_occupancy_pct\n    FROM intersection_metrics_unique\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n      AND $__timeFilter_ms(last_produced_at_utc)\n    ORDER BY window_end_s DESC, metric_id DESC\n    LIMIT 1 BY intersection_id\n),\nlatest_confirmed AS (\n    SELECT intersection_id, applied_at_utc, new_program\n    FROM control_events_unique\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n      AND status = 'applied' AND applied_at_utc <= $__toTime_ms\n    ORDER BY sequence DESC\n    LIMIT 1 BY intersection_id\n)\nSELECT\n    s.display_name AS `Kavşak`,\n    if(m.present = 1, m.last_produced_at_utc, NULL) AS `Son gözlem (UTC)`,\n    if(m.present = 1, greatest(0, dateDiff('second', m.last_produced_at_utc, $__toTime_ms)), NULL) AS `Gözlem yaşı`,\n    if(m.present = 1, m.window_end_s, NULL) AS `Pencere sonu (sim. s)`,\n    if(m.present = 1, m.mean_queue_length_m, NULL) AS `Kuyruk (m)`,\n    m.mean_waiting_time_s AS `Bekleme (s)`,\n    m.mean_speed_mps AS `Hız (m/s)`,\n    if(m.present = 1, m.mean_occupancy_pct, NULL) AS `Doluluk (%)`,\n    coalesce(a.new_program, 'Doğrulanmadı') AS `Son doğrulanan program`,\n    a.applied_at_utc AS `Uygulama (UTC)`\nFROM selected AS s\nLEFT JOIN latest_metrics AS m ON m.intersection_id = s.intersection_id\nLEFT JOIN latest_confirmed AS a ON a.intersection_id = s.intersection_id\nORDER BY indexOf(['1625834504', '5553356464', 'donanma_joined'], s.intersection_id)",
+          "rawSql": "WITH\nselected AS (\n    SELECT intersection_id, tupleElement(site, 2) AS display_name\n    FROM (SELECT arrayJoin([('1625834504', 'İskele Yolu'), ('5553356464', 'Belediye Önü'), ('donanma_joined', 'Donanma')]) AS site,\n                 tupleElement(site, 1) AS intersection_id)\n    WHERE intersection_id IN (${intersection:sqlstring})\n),\nlatest_metrics AS (\n    SELECT intersection_id, toUInt8(1) AS present, last_produced_at_utc, window_end_s,\n           mean_queue_length_m, mean_waiting_time_s, mean_speed_mps, mean_occupancy_pct\n    FROM intersection_metrics_unique\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n      AND $__timeFilter_ms(last_produced_at_utc)\n    ORDER BY window_end_s DESC, metric_id DESC\n    LIMIT 1 BY intersection_id\n),\nlatest_signal AS (\n    SELECT intersection_id, toUInt8(1) AS seen, moment, program_id\n    FROM signal_history\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n      AND moment <= $__toTime_ms\n    ORDER BY moment DESC, confirmed_change DESC, seq DESC\n    LIMIT 1 BY intersection_id\n)\nSELECT\n    s.display_name AS `Kavşak`,\n    if(a.seen = 1, a.program_id, 'Veri yok') AS `Etkin plan`,\n    if(a.seen = 1, a.moment, NULL) AS `Plan zamanı (UTC)`,\n    if(m.present = 1, m.last_produced_at_utc, NULL) AS `Son gözlem (UTC)`,\n    if(m.present = 1, greatest(0, dateDiff('second', m.last_produced_at_utc, $__toTime_ms)), NULL) AS `Gözlem yaşı`,\n    if(m.present = 1, m.window_end_s, NULL) AS `Pencere sonu (sim. s)`,\n    if(m.present = 1, m.mean_queue_length_m, NULL) AS `Kuyruk (m)`,\n    m.mean_waiting_time_s AS `Bekleme (s)`,\n    m.mean_speed_mps AS `Hız (m/s)`,\n    if(m.present = 1, m.mean_occupancy_pct, NULL) AS `Doluluk (%)`\nFROM selected AS s\nLEFT JOIN latest_metrics AS m ON m.intersection_id = s.intersection_id\nLEFT JOIN latest_signal AS a ON a.intersection_id = s.intersection_id\nORDER BY indexOf(['1625834504', '5553356464', 'donanma_joined'], s.intersection_id)",
           "queryType": "table",
           "format": 1
         }
@@ -163,7 +163,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Son doğrulanan program"
+              "options": "Etkin plan"
             },
             "properties": [
               {
@@ -432,14 +432,14 @@
       "id": 6,
       "title": "Kontrol olayları",
       "type": "table",
-      "description": "Seçili aralıktaki son 200 olay. Uygulama zamanı yalnız TraCI tarafından doğrulanan olayda bulunur.",
+      "description": "Seçili aralıktaki kontrol olayları en yeniden en eskiye sıralanır. Yalnız uygulanan değişiklikler doğrulanmış sayılır.",
       "datasource": {
         "type": "grafana-clickhouse-datasource",
         "uid": "traffic-clickhouse"
       },
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 32,
         "w": 24,
         "h": 11
       },
@@ -451,7 +451,7 @@
             "uid": "traffic-clickhouse"
           },
           "editorType": "sql",
-          "rawSql": "SELECT\n    recorded_at_utc AS `Olay zamanı (UTC)`,\n    transform(intersection_id, ['1625834504', '5553356464', 'donanma_joined'], ['İskele Yolu', 'Belediye Önü', 'Donanma'], intersection_id) AS `Kavşak`,\n    transform(status,\n        ['applied', 'proposed', 'applying', 'refreshed', 'deferred', 'declined', 'expired', 'failed'],\n        ['Uygulandı', 'Önerildi', 'Uygulama başlatıldı', 'Yenilendi', 'Ertelendi', 'Reddedildi', 'Süresi doldu', 'Başarısız'],\n        status) AS `Durum`,\n    simulation_time_s AS `Simülasyon (s)`,\n    old_program AS `Önceki program`,\n    new_program AS `Hedef program`,\n    applied_at_utc AS `Doğrulanan uygulama (UTC)`,\n    reason AS `Neden`\nFROM control_events_unique\nWHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n  AND $__timeFilter_ms(recorded_at_utc)\nORDER BY recorded_at_utc DESC, sequence DESC\nLIMIT 200",
+          "rawSql": "SELECT\n    recorded_at_utc AS `Olay zamanı (UTC)`,\n    transform(intersection_id, ['1625834504', '5553356464', 'donanma_joined'], ['İskele Yolu', 'Belediye Önü', 'Donanma'], intersection_id) AS `Kavşak`,\n    transform(status,\n        ['applied', 'proposed', 'applying', 'refreshed', 'deferred', 'declined', 'expired', 'failed'],\n        ['Uygulandı', 'Önerildi', 'Uygulama başlatıldı', 'Yenilendi', 'Ertelendi', 'Reddedildi', 'Süresi doldu', 'Başarısız'],\n        status) AS `Durum`,\n    simulation_time_s AS `Simülasyon (s)`,\n    old_program AS `Önceki program`,\n    new_program AS `Hedef program`,\n    applied_at_utc AS `Doğrulanan uygulama (UTC)`,\n    reason AS `Neden`\nFROM control_events_unique\nWHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring})\n  AND $__timeFilter_ms(recorded_at_utc)\nORDER BY recorded_at_utc DESC, sequence DESC",
           "queryType": "table",
           "format": 1
         }
@@ -518,6 +518,109 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Sinyal planı geçmişi",
+      "type": "state-timeline",
+      "description": "İlk TraCI örneğinden itibaren gözlenen planlar ve doğrulanmış değişiklikler. Öneriler uygulanana kadar görünmez.",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "traffic-clickhouse"
+      },
+      "targets": [
+        {
+          "refId": "T1",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT time, argMax(program_id, tuple(moment, confirmed_change, seq)) AS `İskele Yolu`\nFROM (\n    SELECT greatest(toDateTime64($__fromTime_ms, 3), toDateTime64(moment, 3)) AS time,\n           moment, confirmed_change, seq, program_id\n    FROM signal_history\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring}) AND intersection_id = '1625834504'\n      AND ($__timeFilter_ms(moment) OR moment < $__fromTime_ms)\n      AND moment <= $__toTime_ms\n)\nGROUP BY time\nORDER BY time",
+          "queryType": "table",
+          "format": 1
+        },
+        {
+          "refId": "T2",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT time, argMax(program_id, tuple(moment, confirmed_change, seq)) AS `Belediye Önü`\nFROM (\n    SELECT greatest(toDateTime64($__fromTime_ms, 3), toDateTime64(moment, 3)) AS time,\n           moment, confirmed_change, seq, program_id\n    FROM signal_history\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring}) AND intersection_id = '5553356464'\n      AND ($__timeFilter_ms(moment) OR moment < $__fromTime_ms)\n      AND moment <= $__toTime_ms\n)\nGROUP BY time\nORDER BY time",
+          "queryType": "table",
+          "format": 1
+        },
+        {
+          "refId": "T3",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "traffic-clickhouse"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT time, argMax(program_id, tuple(moment, confirmed_change, seq)) AS `Donanma`\nFROM (\n    SELECT greatest(toDateTime64($__fromTime_ms, 3), toDateTime64(moment, 3)) AS time,\n           moment, confirmed_change, seq, program_id\n    FROM signal_history\n    WHERE run_id = toUUIDOrNull(${run_id:sqlstring})\n      AND intersection_id IN (${intersection:sqlstring}) AND intersection_id = 'donanma_joined'\n      AND ($__timeFilter_ms(moment) OR moment < $__fromTime_ms)\n      AND moment <= $__toTime_ms\n)\nGROUP BY time\nORDER BY time",
+          "queryType": "table",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "spanNulls": false
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "fixed_normal": {
+                  "text": "fixed_normal",
+                  "color": "blue",
+                  "index": 0
+                },
+                "adaptive_low": {
+                  "text": "adaptive_low",
+                  "color": "green",
+                  "index": 1
+                },
+                "adaptive_medium": {
+                  "text": "adaptive_medium",
+                  "color": "orange",
+                  "index": 2
+                },
+                "adaptive_high": {
+                  "text": "adaptive_high",
+                  "color": "red",
+                  "index": 3
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "rowHeight": 0.85,
+        "alignValue": "center",
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
       }
     }
   ]

@@ -104,3 +104,16 @@ class IngestionTests(unittest.TestCase):
         query, payload = database.execute.call_args.args
         self.assertEqual(query, "INSERT INTO traffic.intersection_metrics FORMAT JSONEachRow")
         self.assertIsNone(json.loads(payload)["mean_speed_mps"])
+
+    def test_observed_program_and_skipped_offsets(self):
+        from infrastructure.clickhouse.records import SIGNALS
+        rows = json.loads((ROOT / "docs/examples/telemetry-sumo-seed42.json").read_text())
+        data = next(r for r in rows if r["event_type"] == "intersection")
+        skip = next(r for r in rows if r["event_type"] == "vehicle")
+        sink, commit = Mock(), Mock()
+        counts = process_batch([message("raw", data, 1), message("raw", skip, 2)],
+                               {"raw": SIGNALS}, sink, commit, Mock())
+        self.assertEqual(counts, {SIGNALS: 1})
+        self.assertEqual(sink.insert.call_args.args[1][0]["program_id"], data["program_id"])
+        commit.assert_called_once_with({("raw", 0): 3})
+        self.assertEqual(route_record(message("raw", dict(data, program_id="")), SIGNALS)[0], REJECTIONS)

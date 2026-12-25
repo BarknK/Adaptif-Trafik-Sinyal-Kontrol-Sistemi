@@ -96,3 +96,29 @@ FROM __DATABASE__.control_events FINAL;
 
 CREATE VIEW IF NOT EXISTS __DATABASE__.ingestion_rejections_unique AS
 SELECT * FROM __DATABASE__.ingestion_rejections FINAL;
+
+CREATE TABLE IF NOT EXISTS __DATABASE__.signal_observations
+(
+    run_id UUID,
+    event_id UUID,
+    intersection_id String,
+    program_id String,
+    observed_at_utc DateTime64(6, 'UTC'),
+    simulation_step UInt64,
+    kafka_topic LowCardinality(String),
+    kafka_partition UInt32,
+    kafka_offset UInt64,
+    kafka_timestamp_utc Nullable(DateTime64(3, 'UTC'))
+)
+ENGINE = ReplacingMergeTree
+ORDER BY (run_id, intersection_id, simulation_step, event_id);
+
+CREATE OR REPLACE VIEW __DATABASE__.signal_history AS
+SELECT run_id, intersection_id, observed_at_utc AS moment, program_id,
+       toUInt8(0) AS confirmed_change, simulation_step AS seq
+FROM __DATABASE__.signal_observations FINAL
+UNION ALL
+SELECT run_id, assumeNotNull(intersection_id), recorded_at_utc, assumeNotNull(new_program),
+       toUInt8(1), sequence
+FROM __DATABASE__.control_events FINAL
+WHERE status = 'applied' AND intersection_id IS NOT NULL AND new_program IS NOT NULL;

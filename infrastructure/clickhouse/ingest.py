@@ -15,7 +15,7 @@ from urllib.parse import urlencode, urlsplit
 
 from infrastructure.kafka.connection import bootstrap_servers
 from services.streaming.read_telemetry import load_project_settings
-from .records import EVENTS, METRICS, REJECTIONS, route_record
+from .records import EVENTS, METRICS, REJECTIONS, SIGNALS, route_record
 
 
 class StorageError(RuntimeError):
@@ -61,7 +61,7 @@ class ClickHouse:
                 self.execute(statement.strip())
 
     def insert(self, table, rows):
-        if table not in (METRICS, EVENTS, REJECTIONS):
+        if table not in (METRICS, EVENTS, REJECTIONS, SIGNALS):
             raise ValueError(f"unknown analytics table {table}")
         body = "\n".join(json.dumps(row, ensure_ascii=False, allow_nan=False) for row in rows).encode()
         self.execute(f"INSERT INTO {self.database}.{table} FORMAT JSONEachRow", body)
@@ -76,7 +76,8 @@ def process_batch(messages, topics, sink, commit, report):
             raise StorageError(f"Kafka consume failed: {message.error()}")
         location = (message.topic(), message.partition())
         table, row = route_record(message, topics[message.topic()])
-        batches[table].append(row)
+        if table is not None:
+            batches[table].append(row)
         offsets[location] = max(offsets.get(location, 0), message.offset() + 1)
     for table, rows in batches.items():
         sink.insert(table, rows)
@@ -192,9 +193,10 @@ def main():
         if not args.init_only:
             config = load_project_settings()["kafka_topics"]
             topics = {config[table]: table for table in (METRICS, EVENTS)}
-            if (len(topics) != 2 or config["raw_telemetry"] in topics
+            topics[config["raw_telemetry"]] = SIGNALS
+            if (len(topics) != 3
                     or not all(re.fullmatch(r"[A-Za-z0-9._-]{1,249}", topic) for topic in topics)):
-                raise ValueError("analytics requires two distinct valid topics separate from raw telemetry")
+                raise ValueError("analytics requires three distinct valid topics")
             consume(sink, topics, args)
     except KeyboardInterrupt:
         return 130

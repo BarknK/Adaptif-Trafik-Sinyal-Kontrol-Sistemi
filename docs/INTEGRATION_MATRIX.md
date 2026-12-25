@@ -1,5 +1,9 @@
 # Entegrasyon ve regresyon matrisi
 
+**25 Aralık 2026 güncellemesi.** Sabit ve adaptif Docker Compose koşuları Grafana API kontrolünü geçti. İki koşu tarayıcıda incelendi ve konteynerler yeniden oluşturulduktan sonra tekrar görüntülendi. [Canlı test kayıtları ve sınırlar](FINAL_AUDIT.md#canlı-doğrulama)
+
+Aşağıdaki önceki aşamalara ait test durumları, ilgili çalıştırmanın yapıldığı ortamı yansıtır.
+
 WP21, normal senaryo ve seed 42 için kısa bir sabit zamanlı/adaptif çift çalıştırır. Her koşu 145 SUMO adımı, beş adımda bir telemetri, aynı ağ, aynı senaryo dosyası ve aynı rota kullanır. İki süreç aynı isteğe bağlı duvar saati temposunu kullanır. Her koşunun Kafka kayıtları ayrı UUID ile tanınır. Revizyonda Spark iki kolda da SUMO başlamadan canlı açılır. İki kol da beklenen kapanmış pencerelerin Kafka’da görülmesiyle tamamlanır. Sabit sorgu aynı checkpoint ile `available-now` modunda tekrar açılarak tekrar yayımı denetlenir. Bu düzen, veri sözleşmesi ve geri besleme doğrulaması içindir. Pencerelerin yayımlanma gecikmesi hakkında modlar arası deney sonucu üretmez.
 
 ## Bağımsız çalışma
@@ -31,7 +35,7 @@ python -m scripts.wp21_integration --output .local/wp21-new \
 | Broker kapalı | Adaptif giriş noktası SUMO’yu başlatmadan sınırlı sürede hata verir. |
 | Grafana | Gerçek provisioning API, sabit UID’yi ve altı paneli döndürür. |
 
-## Docker ve Grafana eklentisi için açık kontroller
+## WP21 sırasında açık kalan Docker ve Grafana kontrolleri
 
 WP20’de mevcut Docker CLI ve daemon bulunmadığı doğrulandı. WP21 bu blok için yeniden kontrol veya geçici bir çalışma ortamı kurmadı. Docker destekli makinede yeni proje adı, boş portlar ve yeni koşu UUID’siyle [WP20 kurulumunu](COMPOSE_STACK.md) yap. Orada tanımlanan `dc` yardımcı komutuyla temel adımlar:
 

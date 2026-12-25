@@ -64,16 +64,15 @@ class Publisher:
 
 def open_publisher(root, explicit, internal):
     try:
-        from infrastructure.kafka.admin import bootstrap_servers
+        from infrastructure.kafka.admin import bootstrap_servers, load_topics
     except ImportError as error:
         raise PublishError("Install infrastructure/kafka/requirements.txt for --kafka") from error
     path = root / Path(os.environ.get("TRAFFIC_CONFIG_PATH") or "config/project.json")
     try:
+        load_topics(path)
         topic = json.loads(path.read_text(encoding="utf-8"))["kafka_topics"]["raw_telemetry"]
-    except (KeyError, TypeError) as error:
-        raise PublishError(f"Missing raw telemetry topic in {path}") from error
-    if topic != "traffic.telemetry.raw":
-        raise PublishError(f"Unexpected raw telemetry topic in {path}")
+    except (KeyError, TypeError, ValueError) as error:
+        raise PublishError(f"Invalid Kafka settings in {path}") from error
     return open_topic_publisher(bootstrap_servers(explicit, internal), topic)
 
 

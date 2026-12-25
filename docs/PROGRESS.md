@@ -1,5 +1,9 @@
 # İş paketi takibi
 
+**25 Aralık 2026 güncellemesi.** Sabit ve adaptif Docker Compose koşuları Grafana API kontrolünü geçti. İki koşu tarayıcıda incelendi ve konteynerler yeniden oluşturulduktan sonra tekrar görüntülendi. [Canlı test kayıtları ve sınırlar](FINAL_AUDIT.md#canlı-doğrulama)
+
+Aşağıdaki önceki aşamalara ait test durumları, ilgili çalıştırmanın yapıldığı ortamı yansıtır.
+
 WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan iş paketlerini işaretler.
 
 - [x] WP01 — Depo yapısı, yapılandırma temeli ve belgeler tamamlandı.
@@ -25,4 +29,4 @@ WP00’da resmî şartname incelendi. Aşağıdaki liste yalnızca tamamlanan i�
 - [x] WP21 — İki kolda da canlı Spark ile sabit/adaptif eşleştirme, üç güvenli uygulama, faz denetimi, tekrar ve hata kontrolleri geçti. Altı pano sorgusu salt okunur ClickHouse kullanıcısıyla doğrulandı. Docker ve Grafana eklenti çalışma testleri açık. [Kontrol matrisi ve WP22 hazırlığı](INTEGRATION_MATRIX.md)
 - [x] WP22 — Resmî matris 18/18 ve doğrulanmış çift 9/9. [Deney protokolü](MATCHED_EXPERIMENTS.md)
 - [x] WP23 — Dokuz eşleştirilmiş deney çiftinin analizi, beş şekil ve Türkçe akademik rapor tamamlandı. [Rapor](wp23/report.md)
-- [ ] WP24 — Bekliyor.
+- [x] WP24 — Son paket, README ve ders gereksinimleri denetimi tamamlandı. Windows üzerinde iki kısa Compose koşusu, Grafana API ve tarayıcı doğrulaması ile örnek kalıcılık kontrolü tamamlandı. [Teslim kontrol listesi](FINAL_AUDIT.md)

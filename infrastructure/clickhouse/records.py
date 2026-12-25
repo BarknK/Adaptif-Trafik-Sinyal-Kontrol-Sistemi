@@ -8,6 +8,7 @@ from uuid import UUID, uuid5
 
 from services.controller.congestion import COUNTS, INDICATORS, identity_error, metadata_error, number
 
+SIGNALS = "signal_observations"
 METRICS = "intersection_metrics"
 EVENTS = "control_events"
 REJECTIONS = "ingestion_rejections"
@@ -150,6 +151,16 @@ def route_record(message, table):
         row = json.loads(payload.decode("utf-8"))
         if not isinstance(row, dict):
             raise ValueError("expected a JSON object")
+        if table == SIGNALS:
+            # Only intersection snapshots carry a measured active program.
+            if row.get("event_type") in ("vehicle", "lane", "simulation"):
+                return None, None
+            from services.producer.telemetry_schema import validate_record
+            validate_record(row)
+            return SIGNALS, dict(metadata, run_id=canonical_uuid(row["run_id"]),
+                                 event_id=canonical_uuid(row["event_id"]), intersection_id=row["intersection_id"],
+                                 program_id=row["program_id"], observed_at_utc=utc(row["produced_at_utc"]),
+                                 simulation_step=uint(row["simulation_step"]))
         validated = {METRICS: normalize_metric, EVENTS: normalize_event}[table](row)
     except (ValueError, KeyError, TypeError, OverflowError, RecursionError) as error:
         # Error messages from field values may contain escaped control characters.

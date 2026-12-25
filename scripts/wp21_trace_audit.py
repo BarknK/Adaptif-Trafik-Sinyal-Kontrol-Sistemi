@@ -9,20 +9,20 @@ from xml.etree import ElementTree as ET
 from scripts.wp21_checks import MODES, TLS, check, jsonl, pair
 
 
-def audit_phases(traces, catalog_file):
+def audit_phases(traces, catalog_file, tls_ids=TLS, baseline="fixed_normal"):
     catalog = {
         (logic.get("id"), logic.get("programID")): [
             (phase.get("state"), float(phase.get("duration"))) for phase in logic.findall("phase")
         ]
         for logic in ET.parse(catalog_file).findall("tlLogic")
-        if logic.get("id") in TLS
+        if logic.get("id") in tls_ids
     }
     by_tls = defaultdict(list)
     for trace in traces:
         by_tls[trace["intersection_id"]].append(trace)
-    check(set(by_tls) == set(TLS), "unexpected phase trace intersections")
+    check(set(by_tls) == set(tls_ids), "unexpected phase trace intersections")
     results = {}
-    for tls in TLS:
+    for tls in tls_ids:
         previous = None
         greens = []
         phases = set()
@@ -39,7 +39,7 @@ def audit_phases(traces, catalog_file):
             boundary = moment if stage == "initial" else moment - 1
             check(row["next_switch_s"] - boundary == duration, f"{tls}: incorrect scheduled phase duration")
             if previous is None:
-                check((stage, moment, program, index) == ("initial", 0, "fixed_normal", 0),
+                check((stage, moment, program, index) == ("initial", 0, baseline, 0),
                       f"{tls}: unexpected initial phase")
             elif stage == "applied":
                 check(previous["kind"] == "phase" and moment == previous["simulation_time_s"]
@@ -55,7 +55,7 @@ def audit_phases(traces, catalog_file):
                 greens.append(duration)
                 phases.add(index)
             previous = row
-        required = {i for i, (state, _) in enumerate(catalog[tls, "fixed_normal"]) if "G" in state}
+        required = {i for i, (state, _) in enumerate(catalog[tls, baseline]) if "G" in state}
         check(phases == required, f"{tls}: a configured green phase was not observed")
         results[tls] = dict(observed_green_phases=sorted(phases), scheduled_green_min_s=min(greens),
                             scheduled_green_max_s=max(greens), trace_rows=len(by_tls[tls]))

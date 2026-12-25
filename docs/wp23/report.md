@@ -28,7 +28,7 @@ Talep sentetiktir. Normal senaryoda sabit talep profili kullanıldı. 600–1.20
 
 ![SUMO ile Python tek TraCI bağlantısını paylaşır. Kafka, Spark ve ClickHouse’a veri dağıtır. Spark pencereleri Kafka’ya verir. Adaptif Python koşusu pencereleri okur. Grafana ClickHouse’u sorgular.](fig-architecture.png)
 
-*Şekil 1. Projeye özgü servis mimarisi. Grafana, teknik mimariyi göstermek için yer alır.*
+*Şekil 1. Projeye özgü servis mimarisi. Grafana, ClickHouse üzerinden ölçümleri ve plan değişikliklerini gösterir.*
 
 SUMO/TraCI 1.26.0 ve Python 3.12 telemetriyi üretir. Confluent Kafka istemcisi 2.12.2, kayıtları Apache Kafka 4.1.2’ye gönderir. PySpark 4.0.1, Java 21 üzerinde Kafka akışını işler. ClickHouse 25.8.33.6 analitik pencereleri ve kontrol olaylarını depolar. Grafana’ya ait pano ve Compose yapılandırması proje arşivindedir. Resmî koşular bağımsız servis süreçleriyle yürütüldü. [Teknik mimari](../ARCHITECTURE.md) · [Akış pencereleri](../WINDOW_METRICS.md) · [Compose](../COMPOSE_STACK.md)
 
@@ -142,7 +142,7 @@ Ortalama bekleme süresi normal trafikte %2,28 azaldı, ana yol talebi arttığ�
 
 Yan yol talep artışında, adaptif modun tamamlanan yolculuklarda ortalama hızı yükselirken varış hızı düştü. 1.800 saniyede biten yolculukların kümesi iki modda farklı olabildiğinden daha yüksek ortalama hız tek başına ağdaki tüm talebin daha iyi karşılandığını göstermez. Yolda kalan araç sayıları, tamamlanan yolculuk ortalamalarıyla birlikte okunmalıdır. Akış hızlarındaki farklar ölçüm süresine ve üretilen kayıt hacmine bağlıdır. Akış sürekliliği planlı ham örnekleri kapsar. Son Spark penceresinin kapanışı ve kararın trafik etkisi ayrı ölçümlerdir.
 
-Her senaryoda üç tohum bulunur. Farklar ve standart sapmalar bu deney setinin betimleyici özeti olarak değerlendirilmelidir. Gölcük geometrisi gerçek haritadan, talep ve başlangıç denetim planları proje varsayımlarından gelir. Saha trafik sayımı, saha gecikmesi ve gerçek denetleyici uygulaması ölçülmedi. 0,25 sn adım beklemesi, tek bilgisayar ve bağımsız servis yerleşimi, özellikle duvar saati gecikmesinin hangi ortam için geçerli olduğunu sınırlar. Docker servis başlangıcı, Kafka listener/ağ ve volume kalıcılığı, Grafana ClickHouse eklentisi ile tarayıcıda pano çalışma kontrolleri açık kalmıştır. [Açık entegrasyon kontrolleri](../INTEGRATION_MATRIX.md)
+Her senaryoda üç tohum bulunur. Farklar ve standart sapmalar bu deney setinin betimleyici özeti olarak değerlendirilmelidir. Gölcük geometrisi gerçek haritadan, talep ve başlangıç denetim planları proje varsayımlarından gelir. Saha trafik sayımı, saha gecikmesi ve gerçek denetleyici uygulaması ölçülmedi. 0,25 sn adım beklemesi, tek bilgisayar ve bağımsız servis yerleşimi, özellikle duvar saati gecikmesinin hangi ortam için geçerli olduğunu sınırlar. Bölüm 8, farklı bir bilgisayarda yapılan kısa servis testlerini ve kapsamlarını açıklar.
 
 ## 7. Yeniden üretim ve kanıt
 
@@ -162,7 +162,46 @@ python -m experiments.build_report --output docs/wp23
 
 Doğrulayıcı yalnızca Python 3.12 standart kütüphanesini kullanır. [Kayıpsız saklama ve özgün dosyaları açma](../MATCHED_EXPERIMENTS.md)
 
- Rapor için Matplotlib yanı sıra `dot` ve `pandoc` gerekir. Üretim Linux üzerinde Matplotlib 3.10.8, Graphviz 2.42.4 ve Pandoc 3.1.11.1 ile sınandı. `report.html` resimleri ve stili gömülü olarak saklar.
+Rapor için Matplotlib’in yanı sıra `dot` ve `pandoc` gerekir. Üretim Linux üzerinde Matplotlib 3.10.8, Graphviz 2.42.4 ve Pandoc 3.1.11.1 ile sınandı. `report.html` resimleri ve stili gömülü olarak saklar.
+
+## 8. Docker Compose ve Grafana ile canlı doğrulama
+
+25 Aralık 2026’da Windows üzerinde Docker Desktop ve WSL 2 kullanarak normal trafik senaryosunu iki kez çalıştırdık. İki koşuda da aynı güzergâhları ve 42 numaralı tohumu kullandık. Her koşu 145 simülasyon saniyesi sürdü. Bu kısa testler servislerin birlikte çalışmasını ve sinyal planlarının panoya yansımasını sınadı. Bölüm 5’teki karşılaştırmalar yalnızca 1.800 saniyelik 18 deneye dayanır.
+
+### 8.1. Sinyal planlarının karşılaştırılması
+
+`python -m scripts.demo verify` komutu önce sabit, ardından adaptif koşuyu başlattı. Grafana API’si her koşuda üç kavşak için toplam 42 tamamlanmış zaman penceresi döndürdü. TraCI kayıtlarıyla karşılaştırıldığında sabit koşuda plan değişikliği görülmedi. Adaptif koşuda üç kavşak da birer kez plan değiştirdi.
+
+| Kavşak | Sabit koşuda son plan | Adaptif koşuda son plan |
+| --- | --- | --- |
+| İskele Yolu | `fixed_normal` | `adaptive_medium` |
+| Belediye Önü | `fixed_normal` | `adaptive_low` |
+| Donanma | `fixed_normal` | `adaptive_low` |
+
+<figure>
+<embed type="image/webp" src="../../docs/live/fixed.webp" style="display:block;width:100%;height:auto;aspect-ratio:1600/900" title="Şekil 6. Sabit koşuda üç kavşak da başlangıç planını korudu. Kontrol olayları tablosu boş kaldı." aria-label="Şekil 6. Sabit koşuda üç kavşak da başlangıç planını korudu. Kontrol olayları tablosu boş kaldı." />
+<figcaption><a href="../../docs/live/fixed.webp">Şekil 6. Sabit koşuda üç kavşak da başlangıç planını korudu. Kontrol olayları tablosu boş kaldı.</a></figcaption>
+</figure>
+
+<figure>
+<embed type="image/webp" src="../../docs/live/adaptive.webp" style="display:block;width:100%;height:auto;aspect-ratio:1600/899" title="Şekil 7. Adaptif koşuda İskele Yolu orta yoğunluk planına, Belediye Önü ve Donanma düşük yoğunluk planına geçti." aria-label="Şekil 7. Adaptif koşuda İskele Yolu orta yoğunluk planına, Belediye Önü ve Donanma düşük yoğunluk planına geçti." />
+<figcaption><a href="../../docs/live/adaptive.webp">Şekil 7. Adaptif koşuda İskele Yolu orta yoğunluk planına, Belediye Önü ve Donanma düşük yoğunluk planına geçti.</a></figcaption>
+</figure>
+
+Grafana’daki mavi bölüm başlangıç planını, turuncu ve yeşil bölümler uygulanan yeni planları gösterir. Öneri, yenileme ve ret kayıtları uygulama sayısına girmez. Pano 30 dakikalık bir aralığı gösterdiği için kısa koşular grafiklerin yalnızca bir bölümünü kaplar. Son planın sağa uzanması, simülasyonun bu aralık boyunca sürdüğü anlamına gelmez.
+
+### 8.2. Konteynerler yeniden oluşturulduğunda kayıtların durumu
+
+Servisleri kapatıp Docker birimlerini koruduk. Aynı proje adı ve ayarlarla konteynerleri yeniden oluşturduk. Yeni bir simülasyon başlatmadan iki eski koşuyu kimlikleriyle Grafana’da seçtik. ClickHouse’tan gelen ölçümlerde son tamamlanmış pencere her iki koşu için de 140. saniyeydi. Örneğin Donanma’da 9,8 m kuyruk ve 14,2 sn ortalama bekleme görüntülendi.
+
+<figure>
+<embed type="image/webp" src="../../docs/live/up.webp" style="display:block;width:100%;height:auto;aspect-ratio:1400/512" title="Şekil 8. Yeniden kurulumdan sonra servislerin durumu, Kafka bölüm sonları ve Spark kayıt dizinleri." aria-label="Şekil 8. Yeniden kurulumdan sonra servislerin durumu, Kafka bölüm sonları ve Spark kayıt dizinleri." />
+<figcaption><a href="../../docs/live/up.webp">Şekil 8. Yeniden kurulumdan sonra servislerin durumu, Kafka bölüm sonları ve Spark kayıt dizinleri.</a></figcaption>
+</figure>
+
+Kafka’daki üç trafik konusunun bölüm sonu değerleri değişmedi. Spark’ta her iki koşunun kayıt dizinleri korundu. Kontrol, seçilen verilerin tekrar okunabildiğini gösterir. Tüm mesajların içeriği, Spark’ın kesinti anından devam etmesi ve Grafana’ya özgü kullanıcı ayarlarının kalıcılığı ayrıca sınanmadı.
+
+[Koşu kimlikleri, komut çıktıları ve önceki değerler](../FINAL_AUDIT.md#canlı-doğrulama) · [Sabit koşunun yeniden açılan panosu](../../docs/live/fixed-after.webp) · [Adaptif koşunun yeniden açılan panosu](../../docs/live/adaptive-after.webp)
 
 ## Kaynaklar
 

@@ -6,4 +6,3 @@ WHERE run_id = toUUID('__RUN_ID__')
   AND intersection_id IN (__INTERSECTIONS__)
   AND $__timeFilter_ms(last_produced_at_utc)
 ORDER BY time, intersection_id, window_end_s
-LIMIT 1000
